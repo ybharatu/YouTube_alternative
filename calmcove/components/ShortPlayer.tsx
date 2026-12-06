@@ -1,0 +1,225 @@
+'use client';
+
+import Link from 'next/link';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { loadYouTubeApi, type YTPlayer } from '@/lib/youtube-iframe';
+import { CloseIcon, NextIcon, PauseIcon, PlayIcon, PrevIcon } from '@/components/icons';
+
+export interface ShortNeighbour {
+  youtubeId: string;
+  title: string;
+  /** Destination of the next/previous link, including the window it belongs to. */
+  href: string;
+}
+
+/**
+ * Full-screen Shorts player.
+ *
+ * Deliberately not a YouTube clone: there is **no autoplay** unless the viewer
+ * has turned it on in settings, and next/previous are explicit buttons rather
+ * than an endless swipe. The list always ends, and nothing starts on its own —
+ * which is the whole point of CalmCove.
+ *
+ * Closing calls `router.back()` so the grid you came from is restored from
+ * Next's client cache, showing the same shorts you were looking at.
+ */
+export function ShortPlayer({
+  youtubeId,
+  title,
+  channelTitle,
+  autoplay,
+  prev,
+  next,
+  position,
+  total,
+}: {
+  youtubeId: string;
+  title: string;
+  channelTitle: string;
+  autoplay: boolean;
+  prev: ShortNeighbour | null;
+  next: ShortNeighbour | null;
+  position: number;
+  total: number;
+}) {
+  const router = useRouter();
+  const hostRef = useRef<HTMLDivElement | null>(null);
+  const playerRef = useRef<YTPlayer | null>(null);
+  const [ready, setReady] = useState(false);
+  const [playing, setPlaying] = useState(autoplay);
+  const [failed, setFailed] = useState(false);
+
+  // The close button should return to the grid. If this page was opened directly
+  // (no history to go back to), fall back to the grid URL.
+  const close = useCallback(() => {
+    if (typeof window !== 'undefined' && window.history.length > 1) router.back();
+    else router.push('/shorts');
+  }, [router]);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    loadYouTubeApi()
+      .then((api) => {
+        if (cancelled || !hostRef.current) return;
+        playerRef.current = new api.Player(hostRef.current, {
+          videoId: youtubeId,
+          playerVars: {
+            autoplay: autoplay ? 1 : 0,
+            rel: 0,
+            modestbranding: 1,
+            playsinline: 1,
+          },
+          events: {
+            onReady: (event: { target: YTPlayer }) => {
+              if (cancelled) return;
+              setReady(true);
+              if (autoplay) event.target.playVideo();
+            },
+            onStateChange: (event: { data: number }) => {
+              if (cancelled) return;
+              setPlaying(event.data === api.PlayerState.PLAYING);
+            },
+          },
+        });
+      })
+      .catch(() => {
+        if (!cancelled) setFailed(true);
+      });
+
+    return () => {
+      cancelled = true;
+      try {
+        playerRef.current?.destroy();
+      } catch {
+        /* the iframe may already be gone */
+      }
+      playerRef.current = null;
+    };
+  }, [youtubeId, autoplay]);
+
+  // Escape closes, and the arrow keys move between shorts — the same shortcuts
+  // the buttons expose, so the keyboard and the pointer agree.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowRight' && next) router.push(next.href);
+      if (e.key === 'ArrowLeft' && prev) router.push(prev.href);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [close, next, prev, router]);
+
+  // Scroll position is irrelevant behind a fixed overlay, and letting the page
+  // scroll underneath makes the close feel broken.
+  useEffect(() => {
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, []);
+
+  const toggle = () => {
+    const player = playerRef.current;
+    if (!player) return;
+    if (playing) player.pauseVideo();
+    else player.playVideo();
+  };
+
+  return (
+    <div className="cc-short-full" data-testid="short-fullscreen">
+      <div className="cc-short-full__bar">
+        <button
+          type="button"
+          className="cc-icon-btn cc-short-full__close"
+          onClick={close}
+          aria-label="Close and go back to the grid"
+          data-testid="short-close"
+        >
+          <CloseIcon />
+        </button>
+        <span className="cc-short-full__count">
+          {position + 1} / {total}
+        </span>
+      </div>
+
+      <div className="cc-short-full__stage">
+        <div className="cc-short-full__frame">
+          {/*
+            The IFrame API *replaces* the element it is given with its own
+            <iframe>. Handing it a React-managed node means React later tries to
+            remove a node that is already gone, so the API gets this inner child
+            and the outer element stays under React's control.
+          */}
+          <div className="cc-short-full__host">
+            <div ref={hostRef} />
+          </div>
+          {!ready && !failed ? <span className="cc-field__hint">Loading player…</span> : null}
+          {failed ? (
+            <p className="cc-field__hint" style={{ padding: 16, textAlign: 'center' }}>
+              The YouTube player could not load. Check your connection or any content blocker.
+            </p>
+          ) : null}
+        </div>
+
+        {/* Nothing plays by itself: this is the only way to start. */}
+        {ready && !playing ? (
+          <button
+            type="button"
+            className="cc-short-full__play"
+            onClick={toggle}
+            aria-label={`Play ${title}`}
+            data-testid="short-play"
+          >
+            <PlayIcon size={34} />
+          </button>
+        ) : null}
+        {ready && playing ? (
+          <button
+            type="button"
+            className="cc-short-full__pause"
+            onClick={toggle}
+            aria-label="Pause"
+            data-testid="short-pause"
+          >
+            <PauseIcon size={22} />
+          </button>
+        ) : null}
+      </div>
+
+      <div className="cc-short-full__foot">
+        <p className="cc-short-full__title">{title}</p>
+        <p className="cc-field__hint" style={{ margin: '4px 0 0' }}>{channelTitle}</p>
+
+        {/* Explicit neighbours. There is no wrap, so the list always ends. */}
+        <div className="cc-short-full__nav">
+          {prev ? (
+            <Link href={prev.href} className="cc-btn" data-testid="short-prev" prefetch={false}>
+              <PrevIcon /> Previous
+            </Link>
+          ) : (
+            <span className="cc-btn cc-btn--disabled" aria-disabled="true" data-testid="short-prev-none">
+              <PrevIcon /> Previous
+            </span>
+          )}
+          {next ? (
+            <Link href={next.href} className="cc-btn" data-testid="short-next" prefetch={false}>
+              Next <NextIcon />
+            </Link>
+          ) : (
+            <span className="cc-btn cc-btn--disabled" aria-disabled="true" data-testid="short-next-none">
+              Next <NextIcon />
+            </span>
+          )}
+        </div>
+        <p className="cc-field__hint" style={{ margin: '10px 0 0' }}>
+          {next
+            ? 'Nothing else plays on its own, and this set ends rather than looping.'
+            : 'This is the last one in this set.'}
+        </p>
+      </div>
+    </div>
+  );
+}

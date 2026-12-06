@@ -2,48 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { formatClock } from '@/lib/format';
-
-/* Minimal typings for the official IFrame Player API. */
-interface YTPlayer {
-  playVideo(): void;
-  pauseVideo(): void;
-  getCurrentTime(): number;
-  getDuration(): number;
-  destroy(): void;
-}
-interface YTNamespace {
-  Player: new (el: HTMLElement | string, opts: Record<string, unknown>) => YTPlayer;
-  PlayerState: { PLAYING: number; PAUSED: number; ENDED: number };
-}
-declare global {
-  interface Window {
-    YT?: YTNamespace;
-    onYouTubeIframeAPIReady?: () => void;
-  }
-}
-
-let apiPromise: Promise<YTNamespace> | null = null;
-
-/** Loads the official IFrame API exactly once per document. */
-function loadYouTubeApi(): Promise<YTNamespace> {
-  if (typeof window === 'undefined') return Promise.reject(new Error('no window'));
-  if (window.YT?.Player) return Promise.resolve(window.YT);
-  if (apiPromise) return apiPromise;
-  apiPromise = new Promise<YTNamespace>((resolve, reject) => {
-    const prev = window.onYouTubeIframeAPIReady;
-    window.onYouTubeIframeAPIReady = () => {
-      prev?.();
-      if (window.YT?.Player) resolve(window.YT);
-      else reject(new Error('IFrame API loaded without YT.Player'));
-    };
-    const script = document.createElement('script');
-    script.src = 'https://www.youtube.com/iframe_api';
-    script.async = true;
-    script.onerror = () => reject(new Error('Could not load the YouTube IFrame API'));
-    document.head.appendChild(script);
-  });
-  return apiPromise;
-}
+import { loadYouTubeApi, type YTPlayer } from '@/lib/youtube-iframe';
 
 const STORAGE_KEY = 'calmcove:watchtime';
 

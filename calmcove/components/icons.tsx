@@ -90,3 +90,14 @@ export const CheckIcon = (p: IconProps) => (
 export const WaveIcon = (p: IconProps) => (
   <Base {...p}><path d="M3 14c2.5 0 2.5-4 5-4s2.5 4 5 4 2.5-4 5-4 2.5 4 3 4" /></Base>
 );
+
+/* Added for the full-screen Shorts player: explicit pause / next / previous. */
+export const PauseIcon = (p: IconProps) => (
+  <Base {...p}><path d="M9 5v14M15 5v14" /></Base>
+);
+export const NextIcon = (p: IconProps) => (
+  <Base {...p}><path d="m9 5 7 7-7 7" /></Base>
+);
+export const PrevIcon = (p: IconProps) => (
+  <Base {...p}><path d="m15 5-7 7 7 7" /></Base>
+);

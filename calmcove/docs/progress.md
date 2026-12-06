@@ -590,6 +590,41 @@ visible, the masthead search is correctly hidden, the form is `GET /results` wit
 input name `q`, and `/results?q=whale facts` renders 12 results with the field
 still present and pre-filled.
 
+### Full-screen Shorts, and a grid layout
+
+The Shorts page was a single vertical column, and tapping a short opened the
+ordinary watch page. It is now a responsive **grid** — two per row on a phone
+(matching the YouTube app), three at 700px, four at 1100px — and tapping a tile
+opens a **full-screen player** at `/shorts/[id]`.
+
+Per the user's decision, the player deliberately is not a YouTube Shorts clone:
+
+- **No autoplay** unless it is enabled in settings. The iframe is requested with
+  `autoplay=0` and a large play button is the only way to start.
+- **Explicit Previous / Next buttons, no infinite swipe.** There is no wrap
+  around: the first item disables "Previous" and the last disables "Next", and the
+  footer says the set ends rather than looping.
+
+The `w` query parameter carries the rotation window the viewer came from, so
+Previous/Next walk the exact set they were looking at rather than a freshly
+rotated one. Closing calls `router.back()`, which restores the grid from Next's
+client cache.
+
+Also extracted `lib/youtube-iframe.ts`, so the IFrame API is injected once per
+document and shared with the watch-page player, and added `PauseIcon`, `NextIcon`
+and `PrevIcon`.
+
+**Verified at 390x844:** overlay covers the viewport; play button and close button
+present; `autoplay=0` in the iframe `src`; iframe is 306x544 (9:16) inside the
+frame; counter reads "11 / 12"; "Previous" is disabled on the first item;
+**grid to player to close returns the same three shorts** (`sameGrid: true`,
+landing back on `/shorts`).
+
+One implementation note worth keeping: the IFrame API **replaces** the element it
+is handed with its own `<iframe>`. Passing a React-managed node means React later
+tries to remove a node that is already gone, so the API is given an inner child
+and the outer element stays under React's control.
+
 ## Known problems and limitations
 
 - **Demo-mode ranking spread is modest.** The fixture catalogue uses real public video IDs

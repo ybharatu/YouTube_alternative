@@ -100,7 +100,11 @@ export default async function ShortsPage({
                 data-testid="short-frame"
                 data-youtube-id={card.youtubeId}
               >
-                <Link href={`/watch?v=${card.youtubeId}&source=shorts`} aria-label={card.title} className="cc-shorts__link">
+                <Link
+                  href={`/shorts/${card.youtubeId}?w=${rotation}`}
+                  aria-label={`Play ${card.title}`}
+                  className="cc-shorts__link"
+                >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={card.thumbnailUrl ?? ''} alt="" loading="lazy" />
                   <span className="cc-shorts__play" aria-hidden="true"><PlayIcon size={26} /></span>
