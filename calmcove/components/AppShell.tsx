@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState, useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { signOutAction } from '@/lib/actions';
 import {
   BellIcon, HistoryIcon, HomeIcon, LikeIcon, MenuIcon, PlaylistIcon, SaveIcon, SearchIcon,
@@ -47,6 +47,28 @@ function persistGuideCollapsed(next: boolean) {
   guideListeners.forEach((listener) => listener());
 }
 
+/*
+ * Below 793px the guide is off-canvas and the masthead menu button opens it as a
+ * drawer; at wider widths the same button collapses the guide to its mini form.
+ * Those are different actions, so the button needs to know which it is.
+ *
+ * `useSyncExternalStore` with a server snapshot of `false` keeps hydration
+ * consistent: the server renders the desktop meaning and the client corrects it.
+ */
+const MOBILE_QUERY = '(max-width: 792px)';
+
+function subscribeMobile(callback: () => void) {
+  const mql = window.matchMedia(MOBILE_QUERY);
+  mql.addEventListener('change', callback);
+  return () => mql.removeEventListener('change', callback);
+}
+function getMobileSnapshot(): boolean {
+  return window.matchMedia(MOBILE_QUERY).matches;
+}
+function getMobileServerSnapshot(): boolean {
+  return false;
+}
+
 const PRIMARY = [
   { href: '/', label: 'Home', icon: HomeIcon },
   { href: '/shorts', label: 'Shorts', icon: ShortsIcon },
@@ -79,8 +101,31 @@ export function AppShell({
   const pathname = usePathname();
   const collapsed = useSyncExternalStore(subscribeGuide, getGuideSnapshot, getGuideServerSnapshot);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const isMobile = useSyncExternalStore(subscribeMobile, getMobileSnapshot, getMobileServerSnapshot);
 
-  const toggleGuide = () => persistGuideCollapsed(!collapsed);
+  /*
+   * On a phone this opens the drawer. It used to flip the desktop collapse
+   * preference, which is invisible below 793px — so the menu button did nothing
+   * at all on mobile.
+   */
+  const toggleGuide = () => {
+    if (isMobile) {
+      setMobileOpen((open) => !open);
+      return;
+    }
+    persistGuideCollapsed(!collapsed);
+  };
+
+  // Escape closes the drawer, and only the drawer: the desktop collapse is a
+  // stored preference, not something a key press should silently change.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [mobileOpen]);
 
   const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
 
@@ -91,8 +136,12 @@ export function AppShell({
           <button
             type="button"
             className="cc-icon-btn"
-            aria-label={collapsed ? 'Expand navigation' : 'Collapse navigation'}
-            aria-expanded={!collapsed}
+            aria-label={
+              isMobile
+                ? mobileOpen ? 'Close navigation' : 'Open navigation'
+                : collapsed ? 'Expand navigation' : 'Collapse navigation'
+            }
+            aria-expanded={isMobile ? mobileOpen : !collapsed}
             onClick={toggleGuide}
             data-testid="guide-toggle"
           >
@@ -154,6 +203,16 @@ export function AppShell({
           </form>
         </div>
       </header>
+
+      {/* Tapping the page behind the drawer closes it. */}
+      {isMobile && mobileOpen ? (
+        <div
+          className="cc-guide-backdrop"
+          onClick={() => setMobileOpen(false)}
+          aria-hidden="true"
+          data-testid="guide-backdrop"
+        />
+      ) : null}
 
       {/* One click handler closes the mobile drawer for any link inside it. */}
       <nav

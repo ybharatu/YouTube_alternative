@@ -738,6 +738,9 @@ button {
     transition: transform 160ms ease-out;
     width: var(--cc-guide-w) !important;
     padding: 12px !important;
+    /* Above the masthead (40) and the bottom nav (35) so the open drawer is
+       not overlapped, with the backdrop just beneath it. */
+    z-index: 45;
   }
   .cc-guide[data-collapsed="true"] {
     width: var(--cc-guide-w) !important;
@@ -1157,4 +1160,12 @@ button {
 .cc-btn--disabled {
   opacity: 0.4;
   pointer-events: none;
+}
+
+/* Tapping anywhere behind the open drawer closes it. Mobile only. */
+.cc-guide-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 44;
+  background: rgba(0, 0, 0, 0.55);
 }

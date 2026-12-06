@@ -625,6 +625,33 @@ is handed with its own `<iframe>`. Passing a React-managed node means React late
 tries to remove a node that is already gone, so the API is given an inner child
 and the outer element stays under React's control.
 
+### Fix: the menu button did nothing on mobile
+
+A user reported that the three dashes in the top-left corner did nothing on their
+phone. It was a genuine break, and the cause was simple: the button called
+`toggleGuide()`, which flips the **desktop collapse** preference
+(`localStorage` → `data-collapsed`). Below 793px the guide is off-canvas and
+`data-collapsed` has no visual effect, so the button appeared dead.
+
+The mobile drawer state existed but **nothing ever set it to `true`** — the only
+assignment was `setMobileOpen(false)` on a link click. The drawer could close but
+never open.
+
+Fixed by making the button viewport-aware: below 793px it opens and closes the
+drawer, at wider widths it collapses the guide as before. The viewport is read
+through `useSyncExternalStore` with a server snapshot of `false`, matching the
+existing guide store so hydration stays consistent.
+
+Also added the dismissals the drawer was missing: a **backdrop** that closes it on
+tap, and **Escape**. The drawer was raised to `z-index: 45` (above the masthead at
+40 and the bottom nav at 35) with the backdrop just beneath at 44, so the open
+drawer is never overlapped.
+
+**Verified at 390x844:** off-screen at rest (`left: -240`), button opens it
+(`left: 0`, backdrop present, `aria-expanded="true"`, label "Close navigation"),
+and the backdrop closes it again. **At 1440px** the same button still collapses the
+guide 240px → 72px with no backdrop, so desktop behaviour is unchanged.
+
 ## Known problems and limitations
 
 - **Demo-mode ranking spread is modest.** The fixture catalogue uses real public video IDs
