@@ -255,6 +255,44 @@ play. Playback starts normally on a real click.
 The API key is read server-side only and is never printed by these scripts;
 `scripts/api-smoke.mjs` outputs lengths and results, never the credential.
 
+### Hindi and Marathi support
+
+Added after the live-API test showed the English-only lexicon letting Indic content through
+untouched (a Hindi news video in the Education chart received no language penalty).
+
+**Ranking (`lib/rank/lexicon.devanagari.ts`)**
+
+- Hindi and Marathi lexicons for outrage, fear, clickbait and positive signals, plus
+  topic keywords for news, politics, crime, nature, music, food, craft, learning, calm,
+  space, technology, sport, comedy and gaming.
+- Devanagari matching is **script-aware**: English entries match as substrings, Devanagari
+  single words match as a *prefix of a whole token*. That catches inflections
+  (`खतर` → खतरनाक) while avoiding mid-word false positives (`डर` inside `अंडर`).
+- Hindi and Marathi share the script, so both lists are applied to Devanagari text and the
+  matched phrases are de-duplicated, which prevents double counting.
+- `guessLanguage()` scores Hindi vs Marathi function words. It is a heuristic and is
+  reported as a guess; a tie resolves to `hi`.
+- Two genuine false positives were caught by the new tests and fixed: the Hindi postposition
+  `में` ("in") was a politics keyword and matched nearly every Hindi sentence, and Marathi
+  `पक्ष` ("party") is a prefix of `पक्षी` ("bird").
+
+**Scope note.** The interface is deliberately **not** translated. The request was for the
+ranking algorithm to understand these languages, so the UI stays English and only the
+scoring is language-aware.
+
+**Tests**: `tests/rank.i18n.test.ts` adds 15 tests (36 total) covering Hindi and Marathi
+calm scoring, Devanagari matching precision, script and language detection, topic
+inference, the sensitive-content allowance in Hindi, and determinism on Devanagari input.
+
+**Removed during the scope correction.** A UI-translation layer (cookie locale,
+`LocaleProvider`, a masthead language switcher) and a language-preference setting with
+locale-aware search queries were built and then reverted, because the ask was only for the
+algorithm to understand the words. What remains is the lexicon, the script-aware matching,
+the topic keywords and the tests. One consequence worth knowing: Indic content reaches the
+ranker through your own Hindi/Marathi searches, your subscriptions and the up-next pool —
+CalmCove does not yet *search* in those languages on its own. That is the natural next step
+if the feed itself should surface Indic content.
+
 ## Known problems and limitations
 
 - **Demo-mode ranking spread is modest.** The fixture catalogue uses real public video IDs
@@ -284,5 +322,13 @@ The API key is read server-side only and is never printed by these scripts;
   a real `commentThreads.list` call, which was not run with the live key.
 - The optional toxicity and LLM classifiers exist in the scoring contract but are disabled
   by default and are not covered end-to-end.
+- **Only three languages are supported.** English, Hindi and Marathi have lexicons; other
+  languages still fall through to a neutral calm score. Adding one means adding a lexicon
+  file — `lib/rank/lexicon.devanagari.ts` is the template.
+- **Hinglish is not handled.** Hindi written in Latin script ("khatarnak", "bardabad") is
+  not matched, because the Latin lists are English-only.
+- **`guessLanguage` misclassifies short or code-mixed text.** This only affects the small
+  relevance boost, never a penalty, but the language shown in the "Why this video?" panel
+  can be wrong for a mixed title.
 - `next dev` prints a cross-origin note for `/_next/hmr` unless `allowedDevOrigins` includes
   the host; that is already configured, so restart the dev server if you see it.

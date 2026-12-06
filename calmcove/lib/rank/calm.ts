@@ -18,6 +18,30 @@ import {
   STRICTNESS_MULTIPLIER,
   TOPIC_RULES,
 } from './lexicon';
+import {
+  CLICKBAIT_PATTERNS_HI, CLICKBAIT_PATTERNS_MR,
+  FEAR_WORDS_HI, FEAR_WORDS_MR,
+  OUTRAGE_WORDS_HI, OUTRAGE_WORDS_MR,
+  POSITIVE_WORDS_HI, POSITIVE_WORDS_MR,
+  TOPIC_KEYWORDS_HI_MR,
+  detectScript, devanagariTokens, guessLanguage, matchEntries, mergeDevanagari,
+} from './lexicon.devanagari';
+
+/*
+ * One merged list per signal. `matchEntries` picks the right matching rule per
+ * entry from its script, so English and Devanagari can share a list safely.
+ */
+const ALL_OUTRAGE = mergeDevanagari(OUTRAGE_WORDS, OUTRAGE_WORDS_HI, OUTRAGE_WORDS_MR);
+const ALL_FEAR = mergeDevanagari(FEAR_WORDS, FEAR_WORDS_HI, FEAR_WORDS_MR);
+const ALL_CLICKBAIT = mergeDevanagari(CLICKBAIT_PATTERNS, CLICKBAIT_PATTERNS_HI, CLICKBAIT_PATTERNS_MR);
+const ALL_POSITIVE = mergeDevanagari(POSITIVE_WORDS, POSITIVE_WORDS_HI, POSITIVE_WORDS_MR);
+
+/** Topic rules with the Hindi/Marathi keywords merged in, computed once. */
+const MERGED_TOPIC_RULES = TOPIC_RULES.map((rule) => ({
+  topic: rule.topic,
+  keywords: mergeDevanagari(rule.keywords, TOPIC_KEYWORDS_HI_MR[rule.topic] ?? []),
+}));
+
 import type {
   CalmBreakdown,
   CalmSettings,
@@ -48,27 +72,20 @@ export function normalize(text: string): string {
     .trim();
 }
 
-function countPhrase(haystack: string, phrase: string): number {
-  if (!phrase) return 0;
-  let count = 0;
-  let from = 0;
-  for (;;) {
-    const at = haystack.indexOf(phrase, from);
-    if (at === -1) break;
-    count += 1;
-    from = at + phrase.length;
-  }
-  return count;
-}
-
-/** Metadata language signals. Public metadata only — never video/audio content. */
+/**
+ * Metadata language signals. Public metadata only — never video/audio content.
+ * English, Hindi and Marathi are all matched; see lexicon.devanagari.ts for why
+ * Devanagari uses prefix-of-token matching.
+ */
 export function analyzeLanguage(video: RankableVideo): LanguageSignals {
   const title = video.title ?? '';
   const description = (video.description ?? '').slice(0, 1200);
   const tags = (video.tags ?? []).join(' ');
-  const haystack = normalize(`${title} ${description} ${tags}`);
+  const raw = `${title} ${description} ${tags}`;
+  const haystack = normalize(raw);
+  const tokens = devanagariTokens(haystack);
 
-  const hit = (list: readonly string[]) => list.filter((p) => countPhrase(haystack, p) > 0);
+  const hit = (list: readonly string[]) => matchEntries(haystack, tokens, list);
 
   const titleWords = (title.match(WORD_RE) ?? []).filter((w) => w.length >= 3);
   const upperWords = titleWords.filter((w) => w === w.toUpperCase() && /\p{L}/u.test(w));
@@ -79,15 +96,17 @@ export function analyzeLanguage(video: RankableVideo): LanguageSignals {
   const questionCount = (title.match(/\?/g) ?? []).length;
 
   return {
-    outrageHits: hit(OUTRAGE_WORDS),
-    fearHits: hit(FEAR_WORDS),
-    clickbaitHits: hit(CLICKBAIT_PATTERNS),
-    positiveHits: hit(POSITIVE_WORDS),
+    outrageHits: hit(ALL_OUTRAGE),
+    fearHits: hit(ALL_FEAR),
+    clickbaitHits: hit(ALL_CLICKBAIT),
+    positiveHits: hit(ALL_POSITIVE),
     capsRatio,
     exclamationCount,
     questionCount,
     emojiCount,
     wordCount: words(`${title} ${description}`).length,
+    script: detectScript(raw),
+    language: guessLanguage(raw),
   };
 }
 
@@ -101,8 +120,9 @@ export function inferTopic(video: {
 }): string {
   if (video.topic) return video.topic;
   const haystack = normalize(`${video.title ?? ''} ${(video.description ?? '').slice(0, 400)} ${(video.tags ?? []).join(' ')}`);
-  for (const rule of TOPIC_RULES) {
-    if (rule.keywords.some((k) => countPhrase(haystack, k) > 0)) return rule.topic;
+  const tokens = devanagariTokens(haystack);
+  for (const rule of MERGED_TOPIC_RULES) {
+    if (matchEntries(haystack, tokens, rule.keywords).length > 0) return rule.topic;
   }
   return 'general';
 }

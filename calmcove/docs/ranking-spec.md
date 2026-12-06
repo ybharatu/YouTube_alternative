@@ -99,6 +99,47 @@ exploration `168 h`. A future-dated video is treated as age 0.
 
 ---
 
+### 2.4 Multilingual calm signals — English, Hindi, Marathi
+
+The calm filter is language-aware. The same six signals (§2.1) are computed from
+Devanagari metadata as well as Latin, using three lists per signal:
+
+| Signal | English | Hindi | Marathi |
+| --- | --- | --- | --- |
+| `outrage` | `OUTRAGE_WORDS` | `OUTRAGE_WORDS_HI` | `OUTRAGE_WORDS_MR` |
+| `fear` | `FEAR_WORDS` | `FEAR_WORDS_HI` | `FEAR_WORDS_MR` |
+| `clickbait` | `CLICKBAIT_PATTERNS` | `CLICKBAIT_PATTERNS_HI` | `CLICKBAIT_PATTERNS_MR` |
+| `positives` | `POSITIVE_WORDS` | `POSITIVE_WORDS_HI` | `POSITIVE_WORDS_MR` |
+
+**Why matching differs by script.** English entries are matched as substrings of the
+normalised text, which is right for space-delimited English. Devanagari is more
+agglutinative, so a bare substring match on a short word produces false positives:
+`डर` (fear) occurs inside `अंडर` (under). Devanagari **single words** are therefore
+matched as a *prefix of a whole token*, which still catches inflections
+(`खतर` → खतरा, खतरे, खतरनाक) without matching mid-word. Devanagari **multi-word
+entries** are matched as substrings. Hindi and Marathi share the script and much of the
+vocabulary, so both lists are applied to any Devanagari text and the matched phrases are
+de-duplicated, which prevents double counting.
+
+**Topic inference** (`TOPIC_RULES`, §2.1 `sensitivity`) is extended by
+`TOPIC_KEYWORDS_HI_MR`: Hindi and Marathi words for news, politics, crime, nature, music,
+food, craft, learning, calm, space, technology, sport, comedy and gaming map onto the same
+internal topics, so the per-topic cap, topic decay and sensitivity penalty all work on
+Indic content.
+
+> Two real false positives were found by the test suite and fixed: the Hindi postposition
+> `में` ("in") was a politics keyword and matched almost any Hindi sentence, and Marathi
+> `पक्ष` ("party") is a prefix of `पक्षी` ("bird"). The test suite now pins both.
+
+**Language detection** (`guessLanguage`) is a documented heuristic: Latin text is reported
+as `en`; Devanagari is scored against frequent Hindi and Marathi function words, and a tie
+is reported as `hi`. It is reported as a guess, never as a fact — telling Hindi and Marathi
+apart in short or code-mixed text is genuinely ambiguous, and this is recorded as a
+limitation.
+
+The detected `script` and `language` are returned in `LanguageSignals`, so the
+"Why this video?" panel can show which phrases matched and in which language.
+
 ## 3. Anti-rut rules
 
 These are what stop CalmCove becoming a filter bubble.
@@ -201,6 +242,12 @@ CalmCove never uses view or like counts as a ranking input — popularity is not
 | Pagination + end state | "paginates without repeating items and reports when the feed is exhausted" |
 | Determinism | "produces byte-identical output for identical inputs" |
 | Explainability | "reports the score components needed by the Why this video panel" |
+| Hindi outrage/clickbait beaten by calm Hindi | `tests/rank.i18n.test.ts` → "ranks a calm Hindi video above an outrage/clickbait Hindi video" |
+| Marathi outrage/clickbait beaten by calm Marathi | "ranks a calm Marathi video above an outrage Marathi video" |
+| Devanagari prefix matching, no mid-word false positive | "matches inflected words by token prefix" / "does not fire on a mid-word fragment" |
+| Hindi/Marathi topic inference | "infers the news topic from Hindi news words" / "infers topics from Marathi words" |
+| Sensitivity + allowance in an Indic language | "applies the daily stay-informed allowance to Hindi news" |
+| Language preference boosts without penalising | "boosts a video in a language the user asked for" / "never penalises a video in a language the user did not pick" |
 
 Run them with `npm test`.
 
@@ -211,7 +258,15 @@ Run them with `npm test`.
 - **Metadata only.** Scoring uses title, description and tags. A calm-sounding title on a
   stressful video will score well; the optional classifier exists to narrow that gap and is
   off by default.
-- **English-centric lexicon.** Non-English titles mostly fall through to the neutral score.
+- **Three languages are supported, not every language.** English, Hindi and Marathi have
+  lexicons; content in any other language falls through to the neutral calm score, and the
+  per-topic rules will not recognise it. Adding a language means adding one lexicon file
+  (`lib/rank/lexicon.devanagari.ts` shows the pattern).
+- **Hindi and Marathi are confusable.** They share a script and much vocabulary, so
+  `guessLanguage` is a heuristic over function words and misclassifies short or code-mixed
+  text. It only affects the small relevance boost, never a penalty.
+- **Code-mixing is only partially handled.** Hinglish titles that write Hindi in Latin
+  script ("khatarnak", "bardabad") are not matched, because the Latin lists are English.
 - **Topic inference is keyword-based** (`TOPIC_RULES`), so mislabelled topics are possible;
   the per-topic cap and topic decay inherit that error.
 - **No personalisation model.** Nothing is learned; feedback only adjusts the explicit

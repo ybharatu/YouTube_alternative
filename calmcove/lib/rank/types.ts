@@ -1,3 +1,5 @@
+import type { ContentLanguage, Script } from './lexicon.devanagari';
+
 /** Shared types for CalmCove's calm-first ranking. Pure data, no framework. */
 
 export type Strictness = 'relaxed' | 'balanced' | 'strict';
@@ -107,6 +109,10 @@ export interface LanguageSignals {
   questionCount: number;
   emojiCount: number;
   wordCount: number;
+  /** Which script(s) the metadata is written in. */
+  script: Script;
+  /** Best-effort language guess: en | hi | mr | unknown. */
+  language: ContentLanguage;
 }
 
 export interface CalmBreakdown {

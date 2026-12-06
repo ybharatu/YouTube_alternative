@@ -23,3 +23,12 @@ export {
 export { buildFeed, interleaveDeterministic, isSensitive, mulberry32 } from './select';
 export type { BuildFeedInput } from './select';
 export { POSITIVE_WORDS, OUTRAGE_WORDS, FEAR_WORDS, CLICKBAIT_PATTERNS, SENSITIVE_TOPICS, SENSITIVE_CATEGORIES } from './lexicon';
+export {
+  CLICKBAIT_PATTERNS_HI, CLICKBAIT_PATTERNS_MR,
+  FEAR_WORDS_HI, FEAR_WORDS_MR,
+  OUTRAGE_WORDS_HI, OUTRAGE_WORDS_MR,
+  POSITIVE_WORDS_HI, POSITIVE_WORDS_MR,
+  TOPIC_KEYWORDS_HI_MR, DEVANAGARI_RE,
+  detectScript, devanagariTokens, guessLanguage, matchEntries, mergeDevanagari,
+} from './lexicon.devanagari';
+export type { ContentLanguage, Script } from './lexicon.devanagari';
