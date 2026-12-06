@@ -678,7 +678,6 @@ button {
 .cc-shorts__frame {
   position: relative;
   aspect-ratio: 9 / 16;
-  max-height: 78vh;
   border-radius: var(--cc-thumb-radius);
   overflow: hidden;
   background: #000;
@@ -833,18 +832,30 @@ button {
 }
 
 /* ------------------------------------------- shorts vertical snap column */
+/*
+ * Shorts are shown as a grid, not a single vertical column: two per row on a
+ * phone (what the YouTube app does), more on wider screens. The page itself
+ * scrolls, so there is no inner scroll area competing with the page — which also
+ * removes the reason the "Show more" control used to be unreachable.
+ */
 .cc-shorts-scroll {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  max-height: calc(100vh - var(--cc-masthead-h) - 120px);
-  min-height: 420px;
-  overflow-y: auto;
-  overscroll-behavior-y: contain;
-  scroll-snap-type: y mandatory;
-  scrollbar-width: thin;
-  padding-right: 4px;
-  border-radius: var(--cc-thumb-radius);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0;
+}
+
+@media (min-width: 700px) {
+  .cc-shorts-scroll {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .cc-shorts-scroll {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 .cc-shorts__frame {
@@ -988,8 +999,7 @@ button {
 
 /* The trailing "Show more" card inside the snap-scrolling Shorts column. */
 .cc-shorts__more {
-  flex: none;
-  scroll-snap-align: start;
+  grid-column: 1 / -1;
   display: flex;
   flex-direction: column;
   align-items: center;
