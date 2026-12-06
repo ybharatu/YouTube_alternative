@@ -260,6 +260,57 @@ describe('freshness does not bury calm evergreen content', () => {
   });
 });
 
+describe('mutes see the YouTube category, not just the title', () => {
+  it('infers a topic from the category when the text says nothing', () => {
+    // A music video titled with just a song name has none of the music keywords,
+    // so it used to infer as "general" and slip past a "music" mute.
+    expect(inferTopic({ title: 'Despacito', categoryId: '10' })).toBe('music');
+    expect(inferTopic({ title: 'Despacito' })).toBe('general');
+  });
+
+  it('still prefers what the text says over the category', () => {
+    // Uploaders mislabel categories constantly; the text wins when it is clear.
+    expect(inferTopic({ title: 'How to bake sourdough bread', categoryId: '10' })).toBe('food');
+    expect(inferTopic({ title: 'A calm nature documentary', categoryId: '24' })).toBe('nature');
+  });
+
+  it('lets a "music" mute exclude a category-10 video with an opaque title', () => {
+    const track = vid({
+      youtubeId: 'song',
+      title: 'Despacito',
+      categoryId: '10',
+      channelYoutubeId: 'chan-music',
+    });
+    const wanted = buildFeed({ candidates: [cand(track)], context: ctx() });
+    expect(wanted.items).toHaveLength(1);
+
+    const muted = buildFeed({
+      candidates: [cand(track)],
+      context: ctx({ mutedTopics: ['music'] }),
+    });
+    expect(muted.items).toHaveLength(0);
+    expect(muted.excluded[0]?.reason).toContain('muted topic');
+  });
+
+  it('counts category-inferred topics toward the per-topic cap', () => {
+    const tracks = Array.from({ length: 6 }, (_, i) => vid({
+      youtubeId: `t-${i}`,
+      title: `Track ${i}`,
+      categoryId: '10',
+      channelYoutubeId: `chan-${i}`,
+    }));
+    const result = buildFeed({
+      candidates: tracks.map((t) => cand(t)),
+      context: ctx({
+        subscribedChannelIds: tracks.map((t) => t.channelYoutubeId),
+        pageSize: 6,
+        settings: { ...SETTINGS, perTopicCap: 2 },
+      }),
+    });
+    expect(result.items).toHaveLength(2);
+  });
+});
+
 describe('tokenisation handles scripts with combining marks', () => {
   it('does not split Devanagari words at their vowel signs', () => {
     // Without \p{M} this tokenises as ["श","क"] and no word can ever match.

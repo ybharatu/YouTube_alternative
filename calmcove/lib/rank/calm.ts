@@ -12,6 +12,7 @@ import { computeQuality } from './quality';
 import {
   CLICKBAIT_PATTERNS,
   FEAR_WORDS,
+  CATEGORY_TOPICS,
   NEUTRALISING_PHRASES,
   OUTRAGE_WORDS,
   POSITIVE_WORDS,
@@ -140,12 +141,19 @@ function strictness(settings: CalmSettings): number {
 /** Assigns an internal topic from title/description/tags when not already set. */
 export function inferTopic(video: {
   topic?: string | null; title?: string; description?: string; tags?: readonly string[];
+  categoryId?: string | null;
 }): string {
   if (video.topic) return video.topic;
   const haystack = normalize(`${video.title ?? ''} ${(video.description ?? '').slice(0, 400)} ${(video.tags ?? []).join(' ')}`);
   const tokens = wordTokens(haystack);
   for (const rule of MERGED_TOPIC_RULES) {
     if (matchEntries(haystack, tokens, rule.keywords).length > 0) return rule.topic;
+  }
+  // The text said nothing useful, so fall back to the uploader's category.
+  // Without this a music video with an opaque title is 'general', and a "music"
+  // mute — or the per-topic cap — never applies to it.
+  if (video.categoryId && CATEGORY_TOPICS[video.categoryId]) {
+    return CATEGORY_TOPICS[video.categoryId];
   }
   return 'general';
 }

@@ -525,6 +525,28 @@ image has never been built or run**, and **nothing has been deployed to Fly**. T
 Dockerfile is reasoned-about rather than tested; the first `fly deploy` is the real
 test. Fly's prices and free-plan terms are from their published docs and do change.
 
+### Fix: music dominated the feed
+
+A user asked for significantly fewer music recommendations. Two causes, both real
+bugs rather than tuning:
+
+1. **Music was one of only two chart sources.** `CHART_CATEGORY_IDS` was
+   `['27', '10', '28']` and the home feed takes the first two — so the YouTube
+   **Music** chart was half of the chart-derived candidates. The default is now
+   `27,28` (Education, Science & Technology), configurable with
+   `CALMCOVE_CHART_CATEGORIES`.
+2. **Mutes could not see the category.** `inferTopic` matched title, description and
+   tags only. A music video titled just `Despacito` contains no music keyword, so it
+   inferred as `general` — meaning a **"music" mute silently let it through**, and
+   the per-topic cap never applied to music either. `inferTopic` now falls back to
+   `CATEGORY_TOPICS[categoryId]`, which fixes mutes, the per-topic cap and topic
+   decay for every category at once. Text still wins over the category, because
+   uploaders mislabel constantly.
+
+`tests/rank.regression.test.ts` pins both: a category-10 video with an opaque title
+now infers `music`, a `music` mute excludes it, and six such videos are capped to
+two per page.
+
 ## Known problems and limitations
 
 - **Demo-mode ranking spread is modest.** The fixture catalogue uses real public video IDs

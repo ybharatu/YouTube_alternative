@@ -45,7 +45,17 @@ export function matchesDuration(seconds: number | null, duration: DurationFilter
 }
 
 /** Category ids that CalmCove uses for cheap "variety" charts (1 unit each). */
-const CHART_CATEGORY_IDS = ['27', '10', '28']; // Education, Music, Science & Technology
+/**
+ * Category charts used as a cheap, quota-friendly candidate source (1 unit each).
+ *
+ * Music (10) is deliberately **not** in the default: it was one of only two chart
+ * sources feeding the home feed, which made music dominate the feed. Add it back,
+ * or choose your own ids, with `CALMCOVE_CHART_CATEGORIES=27,28,10`.
+ */
+const CHART_CATEGORY_IDS = (process.env.CALMCOVE_CHART_CATEGORIES?.trim() || '27,28')
+  .split(',')
+  .map((id) => id.trim())
+  .filter(Boolean);
 
 const MAX_SUBSCRIPTION_CHANNELS = 8;
 const MAX_INTEREST_SEARCHES = 2;

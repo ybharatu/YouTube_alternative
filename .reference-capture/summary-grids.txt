@@ -1,0 +1,268 @@
+
+==============================================================================
+### measure-home-1440.json  ->  https://www.youtube.com/  1440x900 mobile-touch=false
+present: {"masthead":1,"guide":1,"miniGuide":1,"guideEntry":16,"miniGuideEntry":0,"chipsBar":1,"chip":19,"richGrid":1,"richItem":34,"richGridMedia":0,"lockup":24,"videoRenderer":0,"compactVideo":0,"reelItem":0,"reelVideo":0,"shortsLockup":0,"searchbox":1,"searchInput":1,"searchButton":1,"player":1,"video":2,"watchMetadata":1,"comments":1,"commentThread":0,"commentComposer":0,"subscribe":0,"channelHeader":0,"tabs":0,"signInLink":2,"consent":0,"bottomNav":0,"promo":0,"nudge":0}
+flags: {"hasSignInLink":true,"avatarImageLoadedFromGoogle":false,"consentDialog":false,"darkAttrInitially":false,"isMobileWebSurface":false,"chipCount":19,"richItemCount":34,"videoRendererCount":0,"compactVideoCount":0,"commentThreadCount":0}
+-- responsive -- {"innerWidth":1440,"innerHeight":900,"mastheadVisible":true,"mastheadHeight":56,"guideWidth":240,"guideVisible":true,"miniGuideWidth":0,"searchboxWidth":640,"searchboxVisible":true,"pageManagerWidth":1200,"pageManagerX":240,"bottomNavPresent":false,"horizontalOverflow":false}
+-- colors.light: htmlBg=rgb(255, 255, 255) appBg=rgb(255, 255, 255) mastheadBg=rgba(0, 0, 0, 0) guideBg=rgba(0, 0, 0, 0) chipBarBg=rgba(0, 0, 0, 0)
+   LIGHT TOKENS {}
+-- colors.dark:  htmlBg=rgb(15, 15, 15) appBg=rgb(15, 15, 15) mastheadBg=rgba(0, 0, 0, 0) guideBg=rgba(0, 0, 0, 0) chipBarBg=rgba(0, 0, 0, 0)
+   DARK TOKENS  {}
+-- masthead host={"w":1440,"h":56} container={"w":1440,"h":56,"pad":"0px 16px"}
+   start={"w":169,"h":56,"x":16} center={"w":732,"h":40,"x":326} end={"w":225,"h":40,"x":1199}
+   guideBtn={"w":24,"h":24,"x":24,"r":"0px","bg":"rgba(0, 0, 0, 0)"} logoLink={"w":129,"h":56,"x":56,"pad":"0px"} logoIcon={"w":123,"h":11} country={"w":0,"h":44,"color":"rgb(96, 96, 96)","fs":"10px"}
+   searchbox host={"w":640,"h":40,"x":366,"r":"0px","pad":"0px 4px"}
+   inputBox={"w":536,"h":40,"x":402,"r":"40px 0px 0px 40px","bg":"rgb(255, 255, 255)","pad":"0px 4px 0px 16px"}
+   searchInput={"w":515,"h":24,"x":419,"fs":"16px","lh":"22px","color":"rgb(15, 15, 15)","bg":"rgba(0, 0, 0, 0)"} attrs={"name":"search_query","placeholder":"Search","maxLength":-1,"fontSize":"16px","lineHeight":"22px","padding":"1px 0px","color":"rgb(15, 15, 15)","bg":"rgba(0, 0, 0, 0)","border":"0px none rgb(15, 15, 15)","outline":"rgb(15, 15, 15) none 3px","caretColor":"rgb(15, 15, 15)"}
+   searchBtn={"w":64,"h":40,"x":938,"r":"0px 40px 40px 0px","bg":"rgb(248, 248, 248)"} aria=Search icon={"w":24,"h":24}
+   voice={"w":40,"h":40,"x":1018,"r":"100px"} create={"w":127.91,"h":40,"x":16,"r":"0px","bg":"rgba(0, 0, 0, 0)"} notif=— avatar=— signIn={"w":104.63,"h":40,"x":1319.38,"r":"20px","bg":"rgba(0, 0, 0, 0)","color":"rgb(6, 95, 212)","fs":"14px","fw":"500","pad":"0px 15px"}
+   endChildren=[{"tag":"div","box":{"w":0,"h":0,"x":0,"y":0,"right":0,"bottom":0,"bg":"rgba(0, 0, 0, 0)","color":"rgb(0, 0, 0)","radius":"0px","fontSize":"10px","fontWeight":"400","lineHeight":"normal","fontFamily":"Roboto","letterSpacing":"normal","padding":"0px","margin":"0px","gap":"normal","display":"none","position":"static","overflow":"visible","border":"0px none rgb(0, 0, 0)","boxShadow":"none"}},{"tag":"div","box":{"w":152.63,"h":40,"x":1271.38,"y":8,"right":1424,"bottom":48,"bg":"rgba(0, 0, 0, 0)","color":"rgb(0, 0, 0)","radius":"0px","fontSize":"10px","fontWeight":"400","lineHeight":"normal","fontFamily":"Roboto","letterSpacing":"normal","padding":"0px","margin":"0px","gap":"normal","display":"flex","position":"static","overflow":"visible","border":"0px none rgb(0, 0, 0)","boxShadow":"none"}}]
+-- guide renderer={"w":240,"h":1127,"x":0,"y":56} content={"w":240,"x":0,"pad":"0px"} sections=4 entries=16
+   entry={"w":204,"h":40,"x":12,"y":68,"r":"10px","bg":"rgba(0, 0, 0, 0.05)"} paperItem={"w":204,"h":40,"pad":"0px"} font=10px/normal
+   icon={"w":24,"h":24,"x":24} iconMargin=0px 24px 0px 0px iconColor=rgb(15, 15, 15)
+   title={"w":132,"h":20,"x":72} titleType={"fontSize":"14px","fontWeight":"500","lineHeight":"20px","color":"rgb(15, 15, 15)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"none","text":"Home"}
+   active={"text":"Home","box":{"w":204,"h":40,"x":12,"y":68,"right":216,"bottom":108,"bg":"rgba(0, 0, 0, 0.05)","color":"rgb(0, 0, 0)","radius":"10px","fontSize":"10px","fontWeight":"400","lineHeight":"normal","fontFamily":"Roboto","letterSpacing":"normal","padding":"0px","margin":"0px","gap":"normal","display":"block","position":"relative","overflow":"visible","border":"0px none rgb(0, 0, 0)","boxShadow":"none"},"bg":"rgba(0, 0, 0, 0.05)","fillBg":"rgb(0, 0, 0)","fillOpacity":"0","iconColor":"rgb(15, 15, 15)"}
+   guideVisible=true miniVisible=false mini={"w":0,"h":0,"pad":"0px 4px"} miniItems={"w":0,"h":0,"margin":"4px 0px 0px"} miniEntry=— miniEntryIcon=— miniTitleType=—
+   appAttrs={"guide-persistent-and-visible":true,"guide-docked":false,"mini-guide-visible":false,"guide-refresh":false}
+   firstEntries=[{"text":"Home","active":true,"h":40,"w":204,"y":68},{"text":"Shorts","active":false,"h":40,"w":204,"y":108},{"text":"Subscriptions","active":false,"h":40,"w":204,"y":148},{"text":"You","active":false,"h":40,"w":204,"y":188},{"text":"History","active":false,"h":40,"w":204,"y":228}]
+-- chips bar={"w":1200,"h":56,"y":56,"bg":"rgba(0, 0, 0, 0)","pad":"0px"} wrapper={"w":1200,"h":56} scroller={"w":1152,"h":56} count=19 scrollable=false sw=1200 cw=1200
+   chip={"w":40.42,"h":32,"x":264,"y":68} inner={"w":40.42,"h":32} innerComputed={"fontSize":"13.3333px","fontWeight":"400","padding":"0px","radius":"0px","bg":"rgba(0, 0, 0, 0)","color":"rgb(0, 0, 0)","height":"32px","border":"0px none rgb(0, 0, 0)","textTransform":"none","letterSpacing":"normal"}
+   chipItems=[{"text":"All","selected":true,"w":40.42,"h":32,"x":264,"y":68,"chipBg":"rgba(0, 0, 0, 0)","chipColor":"rgb(0, 0, 0)","chipRadius":"0px","chipBorder":"0px none rgb(0, 0, 0)","innerBg":"rgba(0, 0, 0, 0)","innerColor":"rgb(0, 0, 0)","innerRadius":"0px","innerPadding":"0px","innerFont":"400 13.3333px/normal","innerBorder":"0px none rgb(0, 0, 0)","innerH":32},{"text":"Outer space","selected":false,"w":99.47,"h":32,"x":316.42,"y":68,"chipBg":"rgba(0, 0, 0, 0)","chipColor":"rgb(0, 0, 0)","chipRadius":"0px","chipBorder":"0px none rgb(0, 0, 0)","innerBg":"rgba(0, 0, 0, 0)","innerColor":"rgb(0, 0, 0)","innerRadius":"0px","innerPadding":"0px","innerFont":"400 13.3333px/normal","innerBorder":"0px none rgb(0, 0, 0)","innerH":32},{"text":"Music","selected":false,"w":62.13,"h":32,"x":427.89,"y":68,"chipBg":"rgba(0, 0, 0, 0)","chipColor":"rgb(0, 0, 0)","chipRadius":"0px","chipBorder":"0px none rgb(0, 0, 0)","innerBg":"rgba(0, 0, 0, 0)","innerColor":"rgb(0, 0, 0)","innerRadius":"0px","innerPadding":"0px","innerFont":"400 13.3333px/normal","innerBorder":"0px none rgb(0, 0, 0)","innerH":32},{"text":"Live","selected":false,"w":49.48,"h":32,"x":502.02,"y":68,"chipBg":"rgba(0, 0, 0, 0)","chipColor":"rgb(0, 0, 0)","chipRadius":"0px","chipBorder":"0px none rgb(0, 0, 0)","innerBg":"rgba(0, 0, 0, 0)","innerColor":"rgb(0, 0, 0)","innerRadius":"0px","innerPadding":"0px","innerFont":"400 13.3333px/normal","innerBorder":"0px none rgb(0, 0, 0)","innerH":32}]
+-- grid.rich: renderer={"w":1200,"h":4492.63,"x":240,"y":56,"pad":"0px"}
+   contents={"w":1168,"x":256,"margin":"0px 16px","pad":"24px 0px 0px"}
+   vars={"--ytd-rich-grid-item-min-width":"326.8px","--ytd-rich-grid-item-margin":"16px","--ytd-rich-grid-items-per-row":"3","--ytd-rich-grid-content-max-width":"calc(3*(700px + 16px) - 16px)","--ytd-rich-grid-gutter-margin":"16px","--ytd-rich-grid-row-margin":"36px","--ytd-rich-grid-posts-per-row":"3","--ytd-rich-grid-item-max-width":"700px"}
+   items=34 rows=10 perRow=[3,5,3,3,5,3,3,3,3,3] colXs=[264,653.33,1042.66] colW=[373.33,373.33,373.33] gutters=[16,16] rowPitch=424
+   item={"w":373.33,"h":341.98,"x":653.33,"y":136} margin=0px 8px 36px cssWidth=373.328px
+   thumb={"w":373.33,"h":210.98,"x":653.33,"y":135} radius=12px aspect=1.77 img={"w":373.33,"h":209.98}
+   title={"w":373.33,"h":44,"x":653.33,"y":357.98} type={"fontSize":"16px","fontWeight":"500","lineHeight":"22px","color":"rgb(15, 15, 15)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"2","text":"[NO ADS] 🔥 Cozy Christmas Fireplace & Howling Snowstorm Sounds ❄️ Fall Asleep Fast & Sleep Deeply"} gapThumbTitle=12
+   metaRow={"w":373.33,"h":20,"y":403.98} type={"fontSize":"10px","fontWeight":"400","lineHeight":"normal","color":"rgb(96, 96, 96)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"none","text":"Winterlit Hearth Course"} margin=2px 0px 0px
+   channelNameType={"fontSize":"14px","fontWeight":"400","lineHeight":"20px","color":"rgb(96, 96, 96)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"none","text":"Winterlit Hearth"} avatar=—
+   duration={"w":75.31,"h":20} text={"fontSize":"12px","fontWeight":"500","lineHeight":"18px","color":"rgb(255, 255, 255)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"none","text":"3 lessons"} radius=4px pad=1px 4px
+   firstSix=[{"w":373.33,"h":341.98,"x":264,"y":136},{"w":373.33,"h":341.98,"x":653.33,"y":136},{"w":373.33,"h":341.98,"x":1042.66,"y":136},{"w":217.59,"h":404.39,"x":264,"y":559.98},{"w":217.59,"h":404.39,"x":497.59,"y":559.98},{"w":217.59,"h":404.39,"x":731.19,"y":559.98}]
+   titles=["","[NO ADS] 🔥 Cozy Christmas Fireplace & Howling Snowstorm Sounds ❄️ Fall Asleep Fast & Slee","JPL and the Space Age: Triumph at Saturn (Part I)",""]
+-- grid.richInSearch: renderer={"w":1200,"h":4492.63,"x":240,"y":56,"pad":"0px"}
+   contents={"w":1168,"x":256,"margin":"0px 16px","pad":"24px 0px 0px"}
+   vars={"--ytd-rich-grid-item-min-width":"326.8px","--ytd-rich-grid-item-margin":"16px","--ytd-rich-grid-items-per-row":"3","--ytd-rich-grid-content-max-width":"calc(3*(700px + 16px) - 16px)","--ytd-rich-grid-gutter-margin":"16px","--ytd-rich-grid-row-margin":"36px","--ytd-rich-grid-posts-per-row":"3","--ytd-rich-grid-item-max-width":"700px"}
+   items=34 rows=10 perRow=[3,5,3,3,5,3,3,3,3,3] colXs=[264,653.33,1042.66] colW=[373.33,373.33,373.33] gutters=[16,16] rowPitch=424
+   item={"w":373.33,"h":341.98,"x":653.33,"y":136} margin=0px 8px 36px cssWidth=373.328px
+   thumb={"w":373.33,"h":210.98,"x":653.33,"y":135} radius=12px aspect=1.77 img={"w":373.33,"h":209.98}
+   title={"w":373.33,"h":44,"x":653.33,"y":357.98} type={"fontSize":"16px","fontWeight":"500","lineHeight":"22px","color":"rgb(15, 15, 15)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"2","text":"[NO ADS] 🔥 Cozy Christmas Fireplace & Howling Snowstorm Sounds ❄️ Fall Asleep Fast & Sleep Deeply"} gapThumbTitle=12
+   metaRow={"w":373.33,"h":20,"y":403.98} type={"fontSize":"10px","fontWeight":"400","lineHeight":"normal","color":"rgb(96, 96, 96)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"none","text":"Winterlit Hearth Course"} margin=2px 0px 0px
+   channelNameType={"fontSize":"14px","fontWeight":"400","lineHeight":"20px","color":"rgb(96, 96, 96)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"none","text":"Winterlit Hearth"} avatar=—
+   duration={"w":75.31,"h":20} text={"fontSize":"12px","fontWeight":"500","lineHeight":"18px","color":"rgb(255, 255, 255)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"none","text":"3 lessons"} radius=4px pad=1px 4px
+   firstSix=[{"w":373.33,"h":341.98,"x":264,"y":136},{"w":373.33,"h":341.98,"x":653.33,"y":136},{"w":373.33,"h":341.98,"x":1042.66,"y":136},{"w":217.59,"h":404.39,"x":264,"y":559.98},{"w":217.59,"h":404.39,"x":497.59,"y":559.98},{"w":217.59,"h":404.39,"x":731.19,"y":559.98}]
+   titles=["","[NO ADS] 🔥 Cozy Christmas Fireplace & Howling Snowstorm Sounds ❄️ Fall Asleep Fast & Slee","JPL and the Space Age: Triumph at Saturn (Part I)",""]
+-- grid.richInBrowse: renderer={"w":1200,"h":4492.63,"x":240,"y":56,"pad":"0px"}
+   contents={"w":1168,"x":256,"margin":"0px 16px","pad":"24px 0px 0px"}
+   vars={"--ytd-rich-grid-item-min-width":"326.8px","--ytd-rich-grid-item-margin":"16px","--ytd-rich-grid-items-per-row":"3","--ytd-rich-grid-content-max-width":"calc(3*(700px + 16px) - 16px)","--ytd-rich-grid-gutter-margin":"16px","--ytd-rich-grid-row-margin":"36px","--ytd-rich-grid-posts-per-row":"3","--ytd-rich-grid-item-max-width":"700px"}
+   items=34 rows=10 perRow=[3,5,3,3,5,3,3,3,3,3] colXs=[264,653.33,1042.66] colW=[373.33,373.33,373.33] gutters=[16,16] rowPitch=424
+   item={"w":373.33,"h":341.98,"x":653.33,"y":136} margin=0px 8px 36px cssWidth=373.328px
+   thumb={"w":373.33,"h":210.98,"x":653.33,"y":135} radius=12px aspect=1.77 img={"w":373.33,"h":209.98}
+   title={"w":373.33,"h":44,"x":653.33,"y":357.98} type={"fontSize":"16px","fontWeight":"500","lineHeight":"22px","color":"rgb(15, 15, 15)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"2","text":"[NO ADS] 🔥 Cozy Christmas Fireplace & Howling Snowstorm Sounds ❄️ Fall Asleep Fast & Sleep Deeply"} gapThumbTitle=12
+   metaRow={"w":373.33,"h":20,"y":403.98} type={"fontSize":"10px","fontWeight":"400","lineHeight":"normal","color":"rgb(96, 96, 96)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"none","text":"Winterlit Hearth Course"} margin=2px 0px 0px
+   channelNameType={"fontSize":"14px","fontWeight":"400","lineHeight":"20px","color":"rgb(96, 96, 96)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"none","text":"Winterlit Hearth"} avatar=—
+   duration={"w":75.31,"h":20} text={"fontSize":"12px","fontWeight":"500","lineHeight":"18px","color":"rgb(255, 255, 255)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"none","text":"3 lessons"} radius=4px pad=1px 4px
+   firstSix=[{"w":373.33,"h":341.98,"x":264,"y":136},{"w":373.33,"h":341.98,"x":653.33,"y":136},{"w":373.33,"h":341.98,"x":1042.66,"y":136},{"w":217.59,"h":404.39,"x":264,"y":559.98},{"w":217.59,"h":404.39,"x":497.59,"y":559.98},{"w":217.59,"h":404.39,"x":731.19,"y":559.98}]
+   titles=["","[NO ADS] 🔥 Cozy Christmas Fireplace & Howling Snowstorm Sounds ❄️ Fall Asleep Fast & Slee","JPL and the Space Age: Triumph at Saturn (Part I)",""]
+-- text: Skip navigation | Sign in | Home | Shorts | Subscriptions | You | History | Sign in to like videos, comment, and subscribe. | Sign in | Explore | Music | Movies & TV | Live | Show more | More from YouTube | Try Premium for $0 | YouTube TV | YouTube Music | YouTube Kids | YouTube Labs | Report history | AboutPressCopyri
+
+==============================================================================
+### measure-home-390.json  ->  https://www.youtube.com/  390x844 mobile-touch=false
+present: {"masthead":1,"guide":0,"miniGuide":1,"guideEntry":0,"miniGuideEntry":4,"chipsBar":1,"chip":19,"richGrid":1,"richItem":29,"richGridMedia":0,"lockup":25,"videoRenderer":0,"compactVideo":0,"reelItem":0,"reelVideo":0,"shortsLockup":0,"searchbox":1,"searchInput":1,"searchButton":1,"player":1,"video":2,"watchMetadata":1,"comments":1,"commentThread":0,"commentComposer":0,"subscribe":0,"channelHeader":0,"tabs":0,"signInLink":1,"consent":0,"bottomNav":0,"promo":0,"nudge":0}
+flags: {"hasSignInLink":true,"avatarImageLoadedFromGoogle":false,"consentDialog":false,"darkAttrInitially":false,"isMobileWebSurface":false,"chipCount":19,"richItemCount":29,"videoRendererCount":0,"compactVideoCount":0,"commentThreadCount":0}
+-- responsive -- {"innerWidth":390,"innerHeight":844,"mastheadVisible":true,"mastheadHeight":56,"guideWidth":0,"guideVisible":false,"miniGuideWidth":0,"searchboxWidth":0,"searchboxVisible":false,"pageManagerWidth":390,"pageManagerX":0,"bottomNavPresent":false,"horizontalOverflow":false}
+-- colors.light: htmlBg=rgb(255, 255, 255) appBg=rgb(255, 255, 255) mastheadBg=rgba(0, 0, 0, 0) guideBg=— chipBarBg=rgba(0, 0, 0, 0)
+   LIGHT TOKENS {}
+-- colors.dark:  htmlBg=rgb(15, 15, 15) appBg=rgb(15, 15, 15) mastheadBg=rgba(0, 0, 0, 0) guideBg=— chipBarBg=rgba(0, 0, 0, 0)
+   DARK TOKENS  {}
+-- masthead host={"w":390,"h":56} container={"w":390,"h":56,"pad":"0px 8px"}
+   start={"w":157,"h":56,"x":8} center={"w":72.38,"h":40,"x":165} end={"w":144.63,"h":40,"x":237.38}
+   guideBtn={"w":24,"h":24,"x":16,"r":"0px","bg":"rgba(0, 0, 0, 0)"} logoLink={"w":113,"h":56,"x":52,"pad":"0px"} logoIcon={"w":123,"h":11} country={"w":0,"h":44,"color":"rgb(96, 96, 96)","fs":"10px"}
+   searchbox host={"w":0,"h":0,"x":0,"r":"0px","pad":"0px 4px"}
+   inputBox={"w":0,"h":0,"x":0,"r":"40px 0px 0px 40px","bg":"rgb(255, 255, 255)","pad":"0px 4px 0px 16px"}
+   searchInput={"w":0,"h":0,"x":0,"fs":"16px","lh":"22px","color":"rgb(15, 15, 15)","bg":"rgba(0, 0, 0, 0)"} attrs={"name":"search_query","placeholder":"Search","maxLength":-1,"fontSize":"16px","lineHeight":"22px","padding":"1px 0px","color":"rgb(15, 15, 15)","bg":"rgba(0, 0, 0, 0)","border":"0px none rgb(15, 15, 15)","outline":"rgb(15, 15, 15) none 3px","caretColor":"rgb(15, 15, 15)"}
+   searchBtn={"w":0,"h":0,"x":0,"r":"0px 40px 40px 0px","bg":"rgb(248, 248, 248)"} aria=Search icon={"w":0,"h":0}
+   voice={"w":0,"h":0,"x":0,"r":"100px"} create={"w":127.91,"h":40,"x":8,"r":"0px","bg":"rgba(0, 0, 0, 0)"} notif=— avatar=— signIn={"w":104.63,"h":40,"x":277.38,"r":"20px","bg":"rgba(0, 0, 0, 0)","color":"rgb(6, 95, 212)","fs":"14px","fw":"500","pad":"0px 15px"}
+   endChildren=[{"tag":"div","box":{"w":0,"h":0,"x":0,"y":0,"right":0,"bottom":0,"bg":"rgba(0, 0, 0, 0)","color":"rgb(0, 0, 0)","radius":"0px","fontSize":"10px","fontWeight":"400","lineHeight":"normal","fontFamily":"Roboto","letterSpacing":"normal","padding":"0px","margin":"0px","gap":"normal","display":"none","position":"static","overflow":"visible","border":"0px none rgb(0, 0, 0)","boxShadow":"none"}},{"tag":"div","box":{"w":144.63,"h":40,"x":237.38,"y":8,"right":382,"bottom":48,"bg":"rgba(0, 0, 0, 0)","color":"rgb(0, 0, 0)","radius":"0px","fontSize":"10px","fontWeight":"400","lineHeight":"normal","fontFamily":"Roboto","letterSpacing":"normal","padding":"0px","margin":"0px","gap":"normal","display":"flex","position":"static","overflow":"visible","border":"0px none rgb(0, 0, 0)","boxShadow":"none"}}]
+-- guide renderer=— content={"w":240,"x":-240,"pad":"0px"} sections=0 entries=0
+   entry=— paperItem=— font=—
+   icon=— iconMargin=— iconColor=—
+   title=— titleType=—
+   active=—
+   guideVisible=false miniVisible=false mini={"w":0,"h":0,"pad":"0px 4px"} miniItems={"w":0,"h":0,"margin":"4px 0px 0px"} miniEntry={"w":0,"h":0} miniEntryIcon={"w":0,"h":0} miniTitleType={"fontSize":"10px","fontWeight":"400","lineHeight":"16px","color":"rgb(15, 15, 15)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"1","text":"Home"}
+   appAttrs={"guide-persistent-and-visible":false,"guide-docked":false,"mini-guide-visible":false,"guide-refresh":false}
+   firstEntries=[]
+-- chips bar={"w":390,"h":56,"y":56,"bg":"rgba(0, 0, 0, 0)","pad":"0px"} wrapper={"w":390,"h":56} scroller={"w":342,"h":56} count=19 scrollable=false sw=390 cw=390
+   chip={"w":40.42,"h":32,"x":24,"y":68} inner={"w":40.42,"h":32} innerComputed={"fontSize":"13.3333px","fontWeight":"400","padding":"0px","radius":"0px","bg":"rgba(0, 0, 0, 0)","color":"rgb(0, 0, 0)","height":"32px","border":"0px none rgb(0, 0, 0)","textTransform":"none","letterSpacing":"normal"}
+   chipItems=[{"text":"All","selected":true,"w":40.42,"h":32,"x":24,"y":68,"chipBg":"rgba(0, 0, 0, 0)","chipColor":"rgb(0, 0, 0)","chipRadius":"0px","chipBorder":"0px none rgb(0, 0, 0)","innerBg":"rgba(0, 0, 0, 0)","innerColor":"rgb(0, 0, 0)","innerRadius":"0px","innerPadding":"0px","innerFont":"400 13.3333px/normal","innerBorder":"0px none rgb(0, 0, 0)","innerH":32},{"text":"Outer space","selected":false,"w":99.47,"h":32,"x":76.42,"y":68,"chipBg":"rgba(0, 0, 0, 0)","chipColor":"rgb(0, 0, 0)","chipRadius":"0px","chipBorder":"0px none rgb(0, 0, 0)","innerBg":"rgba(0, 0, 0, 0)","innerColor":"rgb(0, 0, 0)","innerRadius":"0px","innerPadding":"0px","innerFont":"400 13.3333px/normal","innerBorder":"0px none rgb(0, 0, 0)","innerH":32},{"text":"Gaming","selected":false,"w":72.59,"h":32,"x":187.89,"y":68,"chipBg":"rgba(0, 0, 0, 0)","chipColor":"rgb(0, 0, 0)","chipRadius":"0px","chipBorder":"0px none rgb(0, 0, 0)","innerBg":"rgba(0, 0, 0, 0)","innerColor":"rgb(0, 0, 0)","innerRadius":"0px","innerPadding":"0px","innerFont":"400 13.3333px/normal","innerBorder":"0px none rgb(0, 0, 0)","innerH":32},{"text":"Live","selected":false,"w":49.48,"h":32,"x":272.48,"y":68,"chipBg":"rgba(0, 0, 0, 0)","chipColor":"rgb(0, 0, 0)","chipRadius":"0px","chipBorder":"0px none rgb(0, 0, 0)","innerBg":"rgba(0, 0, 0, 0)","innerColor":"rgb(0, 0, 0)","innerRadius":"0px","innerPadding":"0px","innerFont":"400 13.3333px/normal","innerBorder":"0px none rgb(0, 0, 0)","innerH":32}]
+-- grid.rich: renderer={"w":390,"h":9487.88,"x":0,"y":56,"pad":"0px"}
+   contents={"w":358,"x":16,"margin":"0px 16px","pad":"24px 0px 0px"}
+   vars={"--ytd-rich-grid-item-min-width":"270px","--ytd-rich-grid-item-margin":"8px","--ytd-rich-grid-items-per-row":"1","--ytd-rich-grid-content-max-width":"calc(1*(700px + 8px) - 8px)","--ytd-rich-grid-gutter-margin":"16px","--ytd-rich-grid-row-margin":"36px","--ytd-rich-grid-posts-per-row":"1","--ytd-rich-grid-item-max-width":"700px"}
+   items=29 rows=28 perRow=[1,1,1,1,2,1,1,1,1,1,1,1] colXs=[20] colW=[350] gutters=[] rowPitch=343
+   item={"w":350,"h":274.88,"x":20,"y":478.88} margin=0px 4px 36px cssWidth=350px
+   thumb={"w":350,"h":196.88,"x":20,"y":478.88} radius=12px aspect=1.78 img={"w":350,"h":196.88}
+   title={"w":306,"h":44,"x":64,"y":687.75} type={"fontSize":"16px","fontWeight":"500","lineHeight":"22px","color":"rgb(15, 15, 15)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"2","text":"JPL and the Space Age: Triumph at Saturn (Part I)"} gapThumbTitle=12
+   metaRow={"w":306,"h":20,"y":733.75} type={"fontSize":"10px","fontWeight":"400","lineHeight":"normal","color":"rgb(96, 96, 96)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"none","text":"NASA Jet Propulsion Laboratory 1.9M 5y ago"} margin=2px 0px 0px
+   channelNameType={"fontSize":"14px","fontWeight":"400","lineHeight":"20px","color":"rgb(96, 96, 96)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"none","text":"NASA Jet Propulsion Laboratory"} avatar=—
+   duration={"w":38.45,"h":20} text={"fontSize":"12px","fontWeight":"500","lineHeight":"18px","color":"rgb(255, 255, 255)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"none","text":"56:46"} radius=4px pad=1px 4px
+   firstSix=[{"w":350,"h":306.88,"x":20,"y":136},{"w":350,"h":274.88,"x":20,"y":478.88},{"w":350,"h":252.88,"x":20,"y":789.75},{"w":350,"h":252.88,"x":20,"y":1078.63},{"w":171,"h":332.5,"x":20,"y":1411.5},{"w":171,"h":332.5,"x":199,"y":1411.5}]
+   titles=["","JPL and the Space Age: Triumph at Saturn (Part I)","When GTA 7 Finally Comes Out...","we went on a date.."]
+-- grid.richInSearch: renderer={"w":390,"h":9487.88,"x":0,"y":56,"pad":"0px"}
+   contents={"w":358,"x":16,"margin":"0px 16px","pad":"24px 0px 0px"}
+   vars={"--ytd-rich-grid-item-min-width":"270px","--ytd-rich-grid-item-margin":"8px","--ytd-rich-grid-items-per-row":"1","--ytd-rich-grid-content-max-width":"calc(1*(700px + 8px) - 8px)","--ytd-rich-grid-gutter-margin":"16px","--ytd-rich-grid-row-margin":"36px","--ytd-rich-grid-posts-per-row":"1","--ytd-rich-grid-item-max-width":"700px"}
+   items=29 rows=28 perRow=[1,1,1,1,2,1,1,1,1,1,1,1] colXs=[20] colW=[350] gutters=[] rowPitch=343
+   item={"w":350,"h":274.88,"x":20,"y":478.88} margin=0px 4px 36px cssWidth=350px
+   thumb={"w":350,"h":196.88,"x":20,"y":478.88} radius=12px aspect=1.78 img={"w":350,"h":196.88}
+   title={"w":306,"h":44,"x":64,"y":687.75} type={"fontSize":"16px","fontWeight":"500","lineHeight":"22px","color":"rgb(15, 15, 15)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"2","text":"JPL and the Space Age: Triumph at Saturn (Part I)"} gapThumbTitle=12
+   metaRow={"w":306,"h":20,"y":733.75} type={"fontSize":"10px","fontWeight":"400","lineHeight":"normal","color":"rgb(96, 96, 96)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"none","text":"NASA Jet Propulsion Laboratory 1.9M 5y ago"} margin=2px 0px 0px
+   channelNameType={"fontSize":"14px","fontWeight":"400","lineHeight":"20px","color":"rgb(96, 96, 96)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"none","text":"NASA Jet Propulsion Laboratory"} avatar=—
+   duration={"w":38.45,"h":20} text={"fontSize":"12px","fontWeight":"500","lineHeight":"18px","color":"rgb(255, 255, 255)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"none","text":"56:46"} radius=4px pad=1px 4px
+   firstSix=[{"w":350,"h":306.88,"x":20,"y":136},{"w":350,"h":274.88,"x":20,"y":478.88},{"w":350,"h":252.88,"x":20,"y":789.75},{"w":350,"h":252.88,"x":20,"y":1078.63},{"w":171,"h":332.5,"x":20,"y":1411.5},{"w":171,"h":332.5,"x":199,"y":1411.5}]
+   titles=["","JPL and the Space Age: Triumph at Saturn (Part I)","When GTA 7 Finally Comes Out...","we went on a date.."]
+-- grid.richInBrowse: renderer={"w":390,"h":9487.88,"x":0,"y":56,"pad":"0px"}
+   contents={"w":358,"x":16,"margin":"0px 16px","pad":"24px 0px 0px"}
+   vars={"--ytd-rich-grid-item-min-width":"270px","--ytd-rich-grid-item-margin":"8px","--ytd-rich-grid-items-per-row":"1","--ytd-rich-grid-content-max-width":"calc(1*(700px + 8px) - 8px)","--ytd-rich-grid-gutter-margin":"16px","--ytd-rich-grid-row-margin":"36px","--ytd-rich-grid-posts-per-row":"1","--ytd-rich-grid-item-max-width":"700px"}
+   items=29 rows=28 perRow=[1,1,1,1,2,1,1,1,1,1,1,1] colXs=[20] colW=[350] gutters=[] rowPitch=343
+   item={"w":350,"h":274.88,"x":20,"y":478.88} margin=0px 4px 36px cssWidth=350px
+   thumb={"w":350,"h":196.88,"x":20,"y":478.88} radius=12px aspect=1.78 img={"w":350,"h":196.88}
+   title={"w":306,"h":44,"x":64,"y":687.75} type={"fontSize":"16px","fontWeight":"500","lineHeight":"22px","color":"rgb(15, 15, 15)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"2","text":"JPL and the Space Age: Triumph at Saturn (Part I)"} gapThumbTitle=12
+   metaRow={"w":306,"h":20,"y":733.75} type={"fontSize":"10px","fontWeight":"400","lineHeight":"normal","color":"rgb(96, 96, 96)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"none","text":"NASA Jet Propulsion Laboratory 1.9M 5y ago"} margin=2px 0px 0px
+   channelNameType={"fontSize":"14px","fontWeight":"400","lineHeight":"20px","color":"rgb(96, 96, 96)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"none","text":"NASA Jet Propulsion Laboratory"} avatar=—
+   duration={"w":38.45,"h":20} text={"fontSize":"12px","fontWeight":"500","lineHeight":"18px","color":"rgb(255, 255, 255)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"none","text":"56:46"} radius=4px pad=1px 4px
+   firstSix=[{"w":350,"h":306.88,"x":20,"y":136},{"w":350,"h":274.88,"x":20,"y":478.88},{"w":350,"h":252.88,"x":20,"y":789.75},{"w":350,"h":252.88,"x":20,"y":1078.63},{"w":171,"h":332.5,"x":20,"y":1411.5},{"w":171,"h":332.5,"x":199,"y":1411.5}]
+   titles=["","JPL and the Space Age: Triumph at Saturn (Part I)","When GTA 7 Finally Comes Out...","we went on a date.."]
+-- text: Skip navigation | Sign in | All | Outer space | Gaming | Live | Podcasts | Music | Nature documentaries | News | Trailers | Storytelling | Dallas Cowboys | Experiments | Oceans | AI | Ambient Music | Action-adventure games | Simulation Video Games | Background music | Recently uploaded | View Local Inventory | Sponsore
+
+==============================================================================
+### measure-channel-1440.json  ->  https://www.youtube.com/@NASA/videos  1440x900 mobile-touch=false
+present: {"masthead":1,"guide":1,"miniGuide":1,"guideEntry":16,"miniGuideEntry":0,"chipsBar":0,"chip":0,"richGrid":1,"richItem":30,"richGridMedia":0,"lockup":30,"videoRenderer":0,"compactVideo":0,"reelItem":0,"reelVideo":0,"shortsLockup":0,"searchbox":1,"searchInput":1,"searchButton":1,"player":1,"video":1,"watchMetadata":1,"comments":1,"commentThread":0,"commentComposer":0,"subscribe":0,"channelHeader":0,"tabs":8,"signInLink":2,"consent":0,"bottomNav":0,"promo":0,"nudge":0}
+flags: {"hasSignInLink":true,"avatarImageLoadedFromGoogle":false,"consentDialog":false,"darkAttrInitially":false,"isMobileWebSurface":false,"chipCount":0,"richItemCount":30,"videoRendererCount":0,"compactVideoCount":0,"commentThreadCount":0}
+-- responsive -- {"innerWidth":1440,"innerHeight":900,"mastheadVisible":true,"mastheadHeight":56,"guideWidth":240,"guideVisible":true,"miniGuideWidth":0,"searchboxWidth":640,"searchboxVisible":true,"pageManagerWidth":1200,"pageManagerX":240,"bottomNavPresent":false,"horizontalOverflow":false}
+-- colors.light: htmlBg=rgb(255, 255, 255) appBg=rgb(255, 255, 255) mastheadBg=rgba(0, 0, 0, 0) guideBg=rgba(0, 0, 0, 0) chipBarBg=—
+   LIGHT TOKENS {}
+-- colors.dark:  htmlBg=rgb(15, 15, 15) appBg=rgb(15, 15, 15) mastheadBg=rgba(0, 0, 0, 0) guideBg=rgba(0, 0, 0, 0) chipBarBg=—
+   DARK TOKENS  {}
+-- masthead host={"w":1440,"h":56} container={"w":1440,"h":56,"pad":"0px 16px"}
+   start={"w":169,"h":56,"x":16} center={"w":732,"h":40,"x":326} end={"w":225,"h":40,"x":1199}
+   guideBtn={"w":24,"h":24,"x":24,"r":"0px","bg":"rgba(0, 0, 0, 0)"} logoLink={"w":129,"h":56,"x":56,"pad":"0px"} logoIcon={"w":123,"h":11} country={"w":0,"h":44,"color":"rgb(96, 96, 96)","fs":"10px"}
+   searchbox host={"w":640,"h":40,"x":366,"r":"0px","pad":"0px 4px"}
+   inputBox={"w":536,"h":40,"x":402,"r":"40px 0px 0px 40px","bg":"rgb(255, 255, 255)","pad":"0px 4px 0px 16px"}
+   searchInput={"w":515,"h":24,"x":419,"fs":"16px","lh":"22px","color":"rgb(15, 15, 15)","bg":"rgba(0, 0, 0, 0)"} attrs={"name":"search_query","placeholder":"Search","maxLength":-1,"fontSize":"16px","lineHeight":"22px","padding":"1px 0px","color":"rgb(15, 15, 15)","bg":"rgba(0, 0, 0, 0)","border":"0px none rgb(15, 15, 15)","outline":"rgb(15, 15, 15) none 3px","caretColor":"rgb(15, 15, 15)"}
+   searchBtn={"w":64,"h":40,"x":938,"r":"0px 40px 40px 0px","bg":"rgb(248, 248, 248)"} aria=Search icon={"w":24,"h":24}
+   voice={"w":40,"h":40,"x":1018,"r":"100px"} create={"w":127.91,"h":40,"x":16,"r":"0px","bg":"rgba(0, 0, 0, 0)"} notif=— avatar=— signIn={"w":104.63,"h":40,"x":1319.38,"r":"20px","bg":"rgba(0, 0, 0, 0)","color":"rgb(6, 95, 212)","fs":"14px","fw":"500","pad":"0px 15px"}
+   endChildren=[{"tag":"div","box":{"w":0,"h":0,"x":0,"y":0,"right":0,"bottom":0,"bg":"rgba(0, 0, 0, 0)","color":"rgb(0, 0, 0)","radius":"0px","fontSize":"10px","fontWeight":"400","lineHeight":"normal","fontFamily":"Roboto","letterSpacing":"normal","padding":"0px","margin":"0px","gap":"normal","display":"none","position":"static","overflow":"visible","border":"0px none rgb(0, 0, 0)","boxShadow":"none"}},{"tag":"div","box":{"w":152.63,"h":40,"x":1271.38,"y":8,"right":1424,"bottom":48,"bg":"rgba(0, 0, 0, 0)","color":"rgb(0, 0, 0)","radius":"0px","fontSize":"10px","fontWeight":"400","lineHeight":"normal","fontFamily":"Roboto","letterSpacing":"normal","padding":"0px","margin":"0px","gap":"normal","display":"flex","position":"static","overflow":"visible","border":"0px none rgb(0, 0, 0)","boxShadow":"none"}}]
+-- guide renderer={"w":240,"h":1127,"x":0,"y":56} content={"w":240,"x":0,"pad":"0px"} sections=4 entries=16
+   entry={"w":204,"h":40,"x":12,"y":68,"r":"10px","bg":"rgba(0, 0, 0, 0)"} paperItem={"w":204,"h":40,"pad":"0px"} font=10px/normal
+   icon={"w":24,"h":24,"x":24} iconMargin=0px 24px 0px 0px iconColor=rgb(15, 15, 15)
+   title={"w":132,"h":20,"x":72} titleType={"fontSize":"14px","fontWeight":"400","lineHeight":"20px","color":"rgb(15, 15, 15)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"none","text":"Home"}
+   active=—
+   guideVisible=true miniVisible=false mini={"w":0,"h":0,"pad":"0px 4px"} miniItems={"w":0,"h":0,"margin":"4px 0px 0px"} miniEntry=— miniEntryIcon=— miniTitleType=—
+   appAttrs={"guide-persistent-and-visible":true,"guide-docked":false,"mini-guide-visible":false,"guide-refresh":false}
+   firstEntries=[{"text":"Home","active":false,"h":40,"w":204,"y":68},{"text":"Shorts","active":false,"h":40,"w":204,"y":108},{"text":"Subscriptions","active":false,"h":40,"w":204,"y":148},{"text":"You","active":false,"h":40,"w":204,"y":188},{"text":"History","active":false,"h":40,"w":204,"y":228}]
+-- chips bar=— wrapper=— scroller=— count=0 scrollable=null sw=null cw=null
+   chip=— inner=— innerComputed=—
+   chipItems=[]
+-- grid.rich: renderer={"w":1090,"h":3185.59,"x":295,"y":492.47,"pad":"0px"}
+   contents={"w":1090,"x":295,"margin":"0px","pad":"24px 0px 0px"}
+   vars={"--ytd-rich-grid-item-min-width":"331.6px","--ytd-rich-grid-item-margin":"16px","--ytd-rich-grid-items-per-row":"3","--ytd-rich-grid-content-max-width":"calc(3*(700px + 16px) - 16px)","--ytd-rich-grid-gutter-margin":"0px","--ytd-rich-grid-row-margin":"32px","--ytd-rich-grid-posts-per-row":"3","--ytd-rich-grid-item-max-width":"700px"}
+   items=30 rows=10 perRow=[3,3,3,3,3,3,3,3,3,3] colXs=[295,658.33,1021.66] colW=[347.33,347.33,347.33] gutters=[16,16] rowPitch=306
+   item={"w":347.33,"h":273.36,"x":295,"y":564.47} margin=0px 8px 32px 0px cssWidth=347.328px
+   thumb={"w":347.33,"h":195.36,"x":295,"y":564.47} radius=12px aspect=1.78 img={"w":347.33,"h":195.36}
+   title={"w":309.36,"h":22,"x":295,"y":771.83} type={"fontSize":"16px","fontWeight":"500","lineHeight":"22px","color":"rgb(15, 15, 15)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"2","text":"The Europa Concept (Full Documentary)"} gapThumbTitle=12
+   metaRow={"w":309.36,"h":20,"y":795.83} type={"fontSize":"10px","fontWeight":"400","lineHeight":"normal","color":"rgb(96, 96, 96)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"none","text":"396K 2d ago"} margin=2px 0px 0px
+   channelNameType={"fontSize":"14px","fontWeight":"400","lineHeight":"20px","color":"rgb(96, 96, 96)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"none","text":"396K"} avatar=—
+   duration={"w":48.44,"h":20} text={"fontSize":"12px","fontWeight":"500","lineHeight":"18px","color":"rgb(255, 255, 255)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"none","text":"1:02:47"} radius=4px pad=1px 4px
+   firstSix=[{"w":347.33,"h":273.36,"x":295,"y":564.47},{"w":347.33,"h":273.36,"x":658.33,"y":564.47},{"w":347.33,"h":273.36,"x":1021.66,"y":564.47},{"w":347.33,"h":273.36,"x":295,"y":869.83},{"w":347.33,"h":273.36,"x":658.33,"y":869.83},{"w":347.33,"h":273.36,"x":1021.66,"y":869.83}]
+   titles=["The Europa Concept (Full Documentary)","2026 Thanksgiving Message from the International Space Station","The Europa Concept (Official NASA+ Trailer)","Who Can Be a NASA Astronaut? Myth or Fact"]
+-- grid.richInSearch: renderer={"w":1090,"h":3185.59,"x":295,"y":492.47,"pad":"0px"}
+   contents={"w":1090,"x":295,"margin":"0px","pad":"24px 0px 0px"}
+   vars={"--ytd-rich-grid-item-min-width":"331.6px","--ytd-rich-grid-item-margin":"16px","--ytd-rich-grid-items-per-row":"3","--ytd-rich-grid-content-max-width":"calc(3*(700px + 16px) - 16px)","--ytd-rich-grid-gutter-margin":"0px","--ytd-rich-grid-row-margin":"32px","--ytd-rich-grid-posts-per-row":"3","--ytd-rich-grid-item-max-width":"700px"}
+   items=30 rows=10 perRow=[3,3,3,3,3,3,3,3,3,3] colXs=[295,658.33,1021.66] colW=[347.33,347.33,347.33] gutters=[16,16] rowPitch=306
+   item={"w":347.33,"h":273.36,"x":295,"y":564.47} margin=0px 8px 32px 0px cssWidth=347.328px
+   thumb={"w":347.33,"h":195.36,"x":295,"y":564.47} radius=12px aspect=1.78 img={"w":347.33,"h":195.36}
+   title={"w":309.36,"h":22,"x":295,"y":771.83} type={"fontSize":"16px","fontWeight":"500","lineHeight":"22px","color":"rgb(15, 15, 15)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"2","text":"The Europa Concept (Full Documentary)"} gapThumbTitle=12
+   metaRow={"w":309.36,"h":20,"y":795.83} type={"fontSize":"10px","fontWeight":"400","lineHeight":"normal","color":"rgb(96, 96, 96)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"none","text":"396K 2d ago"} margin=2px 0px 0px
+   channelNameType={"fontSize":"14px","fontWeight":"400","lineHeight":"20px","color":"rgb(96, 96, 96)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"none","text":"396K"} avatar=—
+   duration={"w":48.44,"h":20} text={"fontSize":"12px","fontWeight":"500","lineHeight":"18px","color":"rgb(255, 255, 255)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"none","text":"1:02:47"} radius=4px pad=1px 4px
+   firstSix=[{"w":347.33,"h":273.36,"x":295,"y":564.47},{"w":347.33,"h":273.36,"x":658.33,"y":564.47},{"w":347.33,"h":273.36,"x":1021.66,"y":564.47},{"w":347.33,"h":273.36,"x":295,"y":869.83},{"w":347.33,"h":273.36,"x":658.33,"y":869.83},{"w":347.33,"h":273.36,"x":1021.66,"y":869.83}]
+   titles=["The Europa Concept (Full Documentary)","2026 Thanksgiving Message from the International Space Station","The Europa Concept (Official NASA+ Trailer)","Who Can Be a NASA Astronaut? Myth or Fact"]
+-- grid.richInBrowse: renderer={"w":1090,"h":3185.59,"x":295,"y":492.47,"pad":"0px"}
+   contents={"w":1090,"x":295,"margin":"0px","pad":"24px 0px 0px"}
+   vars={"--ytd-rich-grid-item-min-width":"331.6px","--ytd-rich-grid-item-margin":"16px","--ytd-rich-grid-items-per-row":"3","--ytd-rich-grid-content-max-width":"calc(3*(700px + 16px) - 16px)","--ytd-rich-grid-gutter-margin":"0px","--ytd-rich-grid-row-margin":"32px","--ytd-rich-grid-posts-per-row":"3","--ytd-rich-grid-item-max-width":"700px"}
+   items=30 rows=10 perRow=[3,3,3,3,3,3,3,3,3,3] colXs=[295,658.33,1021.66] colW=[347.33,347.33,347.33] gutters=[16,16] rowPitch=306
+   item={"w":347.33,"h":273.36,"x":295,"y":564.47} margin=0px 8px 32px 0px cssWidth=347.328px
+   thumb={"w":347.33,"h":195.36,"x":295,"y":564.47} radius=12px aspect=1.78 img={"w":347.33,"h":195.36}
+   title={"w":309.36,"h":22,"x":295,"y":771.83} type={"fontSize":"16px","fontWeight":"500","lineHeight":"22px","color":"rgb(15, 15, 15)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"2","text":"The Europa Concept (Full Documentary)"} gapThumbTitle=12
+   metaRow={"w":309.36,"h":20,"y":795.83} type={"fontSize":"10px","fontWeight":"400","lineHeight":"normal","color":"rgb(96, 96, 96)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"none","text":"396K 2d ago"} margin=2px 0px 0px
+   channelNameType={"fontSize":"14px","fontWeight":"400","lineHeight":"20px","color":"rgb(96, 96, 96)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"none","text":"396K"} avatar=—
+   duration={"w":48.44,"h":20} text={"fontSize":"12px","fontWeight":"500","lineHeight":"18px","color":"rgb(255, 255, 255)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"none","text":"1:02:47"} radius=4px pad=1px 4px
+   firstSix=[{"w":347.33,"h":273.36,"x":295,"y":564.47},{"w":347.33,"h":273.36,"x":658.33,"y":564.47},{"w":347.33,"h":273.36,"x":1021.66,"y":564.47},{"w":347.33,"h":273.36,"x":295,"y":869.83},{"w":347.33,"h":273.36,"x":658.33,"y":869.83},{"w":347.33,"h":273.36,"x":1021.66,"y":869.83}]
+   titles=["The Europa Concept (Full Documentary)","2026 Thanksgiving Message from the International Space Station","The Europa Concept (Official NASA+ Trailer)","Who Can Be a NASA Astronaut? Myth or Fact"]
+-- text: Skip navigation | Sign in | Home | Shorts | Subscriptions | You | History | Sign in to like videos, comment, and subscribe. | Sign in | Explore | Music | Movies & TV | Live | Show more | More from YouTube | Try Premium for $0 | YouTube TV | YouTube Music | YouTube Kids | YouTube Labs | Report history | AboutPressCopyri
+
+==============================================================================
+### measure-channel-390.json  ->  https://www.youtube.com/@NASA/videos  390x844 mobile-touch=false
+present: {"masthead":1,"guide":0,"miniGuide":1,"guideEntry":0,"miniGuideEntry":4,"chipsBar":0,"chip":0,"richGrid":1,"richItem":30,"richGridMedia":0,"lockup":30,"videoRenderer":0,"compactVideo":0,"reelItem":0,"reelVideo":0,"shortsLockup":0,"searchbox":1,"searchInput":1,"searchButton":1,"player":1,"video":1,"watchMetadata":1,"comments":1,"commentThread":0,"commentComposer":0,"subscribe":0,"channelHeader":0,"tabs":8,"signInLink":1,"consent":0,"bottomNav":0,"promo":0,"nudge":0}
+flags: {"hasSignInLink":true,"avatarImageLoadedFromGoogle":false,"consentDialog":false,"darkAttrInitially":false,"isMobileWebSurface":false,"chipCount":0,"richItemCount":30,"videoRendererCount":0,"compactVideoCount":0,"commentThreadCount":0}
+-- responsive -- {"innerWidth":390,"innerHeight":844,"mastheadVisible":true,"mastheadHeight":56,"guideWidth":0,"guideVisible":false,"miniGuideWidth":0,"searchboxWidth":0,"searchboxVisible":false,"pageManagerWidth":390,"pageManagerX":0,"bottomNavPresent":false,"horizontalOverflow":false}
+-- colors.light: htmlBg=rgb(255, 255, 255) appBg=rgb(255, 255, 255) mastheadBg=rgba(0, 0, 0, 0) guideBg=— chipBarBg=—
+   LIGHT TOKENS {}
+-- colors.dark:  htmlBg=rgb(15, 15, 15) appBg=rgb(15, 15, 15) mastheadBg=rgba(0, 0, 0, 0) guideBg=— chipBarBg=—
+   DARK TOKENS  {}
+-- masthead host={"w":390,"h":56} container={"w":390,"h":56,"pad":"0px 8px"}
+   start={"w":157,"h":56,"x":8} center={"w":72.38,"h":40,"x":165} end={"w":144.63,"h":40,"x":237.38}
+   guideBtn={"w":24,"h":24,"x":16,"r":"0px","bg":"rgba(0, 0, 0, 0)"} logoLink={"w":113,"h":56,"x":52,"pad":"0px"} logoIcon={"w":123,"h":11} country={"w":0,"h":44,"color":"rgb(96, 96, 96)","fs":"10px"}
+   searchbox host={"w":0,"h":0,"x":0,"r":"0px","pad":"0px 4px"}
+   inputBox={"w":0,"h":0,"x":0,"r":"40px 0px 0px 40px","bg":"rgb(255, 255, 255)","pad":"0px 4px 0px 16px"}
+   searchInput={"w":0,"h":0,"x":0,"fs":"16px","lh":"22px","color":"rgb(15, 15, 15)","bg":"rgba(0, 0, 0, 0)"} attrs={"name":"search_query","placeholder":"Search","maxLength":-1,"fontSize":"16px","lineHeight":"22px","padding":"1px 0px","color":"rgb(15, 15, 15)","bg":"rgba(0, 0, 0, 0)","border":"0px none rgb(15, 15, 15)","outline":"rgb(15, 15, 15) none 3px","caretColor":"rgb(15, 15, 15)"}
+   searchBtn={"w":0,"h":0,"x":0,"r":"0px 40px 40px 0px","bg":"rgb(248, 248, 248)"} aria=Search icon={"w":0,"h":0}
+   voice={"w":0,"h":0,"x":0,"r":"100px"} create={"w":127.91,"h":40,"x":8,"r":"0px","bg":"rgba(0, 0, 0, 0)"} notif=— avatar=— signIn={"w":104.63,"h":40,"x":277.38,"r":"20px","bg":"rgba(0, 0, 0, 0)","color":"rgb(6, 95, 212)","fs":"14px","fw":"500","pad":"0px 15px"}
+   endChildren=[{"tag":"div","box":{"w":0,"h":0,"x":0,"y":0,"right":0,"bottom":0,"bg":"rgba(0, 0, 0, 0)","color":"rgb(0, 0, 0)","radius":"0px","fontSize":"10px","fontWeight":"400","lineHeight":"normal","fontFamily":"Roboto","letterSpacing":"normal","padding":"0px","margin":"0px","gap":"normal","display":"none","position":"static","overflow":"visible","border":"0px none rgb(0, 0, 0)","boxShadow":"none"}},{"tag":"div","box":{"w":144.63,"h":40,"x":237.38,"y":8,"right":382,"bottom":48,"bg":"rgba(0, 0, 0, 0)","color":"rgb(0, 0, 0)","radius":"0px","fontSize":"10px","fontWeight":"400","lineHeight":"normal","fontFamily":"Roboto","letterSpacing":"normal","padding":"0px","margin":"0px","gap":"normal","display":"flex","position":"static","overflow":"visible","border":"0px none rgb(0, 0, 0)","boxShadow":"none"}}]
+-- guide renderer=— content={"w":240,"x":-240,"pad":"0px"} sections=0 entries=0
+   entry=— paperItem=— font=—
+   icon=— iconMargin=— iconColor=—
+   title=— titleType=—
+   active=—
+   guideVisible=false miniVisible=false mini={"w":0,"h":0,"pad":"0px 4px"} miniItems={"w":0,"h":0,"margin":"4px 0px 0px"} miniEntry={"w":0,"h":0} miniEntryIcon={"w":0,"h":0} miniTitleType={"fontSize":"10px","fontWeight":"400","lineHeight":"16px","color":"rgb(15, 15, 15)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"1","text":"Home"}
+   appAttrs={"guide-persistent-and-visible":false,"guide-docked":false,"mini-guide-visible":false,"guide-refresh":false}
+   firstEntries=[]
+-- chips bar=— wrapper=— scroller=— count=0 scrollable=null sw=null cw=null
+   chip=— inner=— innerComputed=—
+   chipItems=[]
+-- grid.rich: renderer={"w":218,"h":6796.75,"x":86,"y":422.28,"pad":"0px"}
+   contents={"w":218,"x":86,"margin":"0px","pad":"24px 0px 0px"}
+   vars={"--ytd-rich-grid-item-min-width":"270px","--ytd-rich-grid-item-margin":"16px","--ytd-rich-grid-items-per-row":"1","--ytd-rich-grid-content-max-width":"calc(1*(700px + 16px) - 16px)","--ytd-rich-grid-gutter-margin":"0px","--ytd-rich-grid-row-margin":"32px","--ytd-rich-grid-posts-per-row":"1","--ytd-rich-grid-item-max-width":"700px"}
+   items=30 rows=30 perRow=[1,1,1,1,1,1,1,1,1,1,1,1] colXs=[86] colW=[202] gutters=[] rowPitch=224
+   item={"w":202,"h":191.63,"x":86,"y":494.28} margin=0px 8px 32px 0px cssWidth=202px
+   thumb={"w":202,"h":113.63,"x":86,"y":494.28} radius=12px aspect=1.78 img={"w":202,"h":113.63}
+   title={"w":202,"h":44,"x":86,"y":619.91} type={"fontSize":"16px","fontWeight":"500","lineHeight":"22px","color":"rgb(15, 15, 15)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"2","text":"The Europa Concept (Full Documentary)"} gapThumbTitle=12
+   metaRow={"w":202,"h":20,"y":665.91} type={"fontSize":"10px","fontWeight":"400","lineHeight":"normal","color":"rgb(96, 96, 96)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"none","text":"396K 2d ago"} margin=2px 0px 0px
+   channelNameType={"fontSize":"14px","fontWeight":"400","lineHeight":"20px","color":"rgb(96, 96, 96)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"none","text":"396K"} avatar=—
+   duration={"w":48.44,"h":20} text={"fontSize":"12px","fontWeight":"500","lineHeight":"18px","color":"rgb(255, 255, 255)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"none","text":"1:02:47"} radius=4px pad=1px 4px
+   firstSix=[{"w":202,"h":191.63,"x":86,"y":494.28},{"w":202,"h":191.63,"x":86,"y":717.91},{"w":202,"h":191.63,"x":86,"y":941.53},{"w":202,"h":191.63,"x":86,"y":1165.16},{"w":202,"h":191.63,"x":86,"y":1388.78},{"w":202,"h":191.63,"x":86,"y":1612.41}]
+   titles=["The Europa Concept (Full Documentary)","2026 Thanksgiving Message from the International Space Station","The Europa Concept (Official NASA+ Trailer)","Who Can Be a NASA Astronaut? Myth or Fact"]
+-- grid.richInSearch: renderer={"w":218,"h":6796.75,"x":86,"y":422.28,"pad":"0px"}
+   contents={"w":218,"x":86,"margin":"0px","pad":"24px 0px 0px"}
+   vars={"--ytd-rich-grid-item-min-width":"270px","--ytd-rich-grid-item-margin":"16px","--ytd-rich-grid-items-per-row":"1","--ytd-rich-grid-content-max-width":"calc(1*(700px + 16px) - 16px)","--ytd-rich-grid-gutter-margin":"0px","--ytd-rich-grid-row-margin":"32px","--ytd-rich-grid-posts-per-row":"1","--ytd-rich-grid-item-max-width":"700px"}
+   items=30 rows=30 perRow=[1,1,1,1,1,1,1,1,1,1,1,1] colXs=[86] colW=[202] gutters=[] rowPitch=224
+   item={"w":202,"h":191.63,"x":86,"y":494.28} margin=0px 8px 32px 0px cssWidth=202px
+   thumb={"w":202,"h":113.63,"x":86,"y":494.28} radius=12px aspect=1.78 img={"w":202,"h":113.63}
+   title={"w":202,"h":44,"x":86,"y":619.91} type={"fontSize":"16px","fontWeight":"500","lineHeight":"22px","color":"rgb(15, 15, 15)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"2","text":"The Europa Concept (Full Documentary)"} gapThumbTitle=12
+   metaRow={"w":202,"h":20,"y":665.91} type={"fontSize":"10px","fontWeight":"400","lineHeight":"normal","color":"rgb(96, 96, 96)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"none","text":"396K 2d ago"} margin=2px 0px 0px
+   channelNameType={"fontSize":"14px","fontWeight":"400","lineHeight":"20px","color":"rgb(96, 96, 96)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"none","text":"396K"} avatar=—
+   duration={"w":48.44,"h":20} text={"fontSize":"12px","fontWeight":"500","lineHeight":"18px","color":"rgb(255, 255, 255)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"none","text":"1:02:47"} radius=4px pad=1px 4px
+   firstSix=[{"w":202,"h":191.63,"x":86,"y":494.28},{"w":202,"h":191.63,"x":86,"y":717.91},{"w":202,"h":191.63,"x":86,"y":941.53},{"w":202,"h":191.63,"x":86,"y":1165.16},{"w":202,"h":191.63,"x":86,"y":1388.78},{"w":202,"h":191.63,"x":86,"y":1612.41}]
+   titles=["The Europa Concept (Full Documentary)","2026 Thanksgiving Message from the International Space Station","The Europa Concept (Official NASA+ Trailer)","Who Can Be a NASA Astronaut? Myth or Fact"]
+-- grid.richInBrowse: renderer={"w":218,"h":6796.75,"x":86,"y":422.28,"pad":"0px"}
+   contents={"w":218,"x":86,"margin":"0px","pad":"24px 0px 0px"}
+   vars={"--ytd-rich-grid-item-min-width":"270px","--ytd-rich-grid-item-margin":"16px","--ytd-rich-grid-items-per-row":"1","--ytd-rich-grid-content-max-width":"calc(1*(700px + 16px) - 16px)","--ytd-rich-grid-gutter-margin":"0px","--ytd-rich-grid-row-margin":"32px","--ytd-rich-grid-posts-per-row":"1","--ytd-rich-grid-item-max-width":"700px"}
+   items=30 rows=30 perRow=[1,1,1,1,1,1,1,1,1,1,1,1] colXs=[86] colW=[202] gutters=[] rowPitch=224
+   item={"w":202,"h":191.63,"x":86,"y":494.28} margin=0px 8px 32px 0px cssWidth=202px
+   thumb={"w":202,"h":113.63,"x":86,"y":494.28} radius=12px aspect=1.78 img={"w":202,"h":113.63}
+   title={"w":202,"h":44,"x":86,"y":619.91} type={"fontSize":"16px","fontWeight":"500","lineHeight":"22px","color":"rgb(15, 15, 15)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"2","text":"The Europa Concept (Full Documentary)"} gapThumbTitle=12
+   metaRow={"w":202,"h":20,"y":665.91} type={"fontSize":"10px","fontWeight":"400","lineHeight":"normal","color":"rgb(96, 96, 96)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"none","text":"396K 2d ago"} margin=2px 0px 0px
+   channelNameType={"fontSize":"14px","fontWeight":"400","lineHeight":"20px","color":"rgb(96, 96, 96)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"none","text":"396K"} avatar=—
+   duration={"w":48.44,"h":20} text={"fontSize":"12px","fontWeight":"500","lineHeight":"18px","color":"rgb(255, 255, 255)","fontFamily":"Roboto","letterSpacing":"normal","textTransform":"none","webkitLineClamp":"none","text":"1:02:47"} radius=4px pad=1px 4px
+   firstSix=[{"w":202,"h":191.63,"x":86,"y":494.28},{"w":202,"h":191.63,"x":86,"y":717.91},{"w":202,"h":191.63,"x":86,"y":941.53},{"w":202,"h":191.63,"x":86,"y":1165.16},{"w":202,"h":191.63,"x":86,"y":1388.78},{"w":202,"h":191.63,"x":86,"y":1612.41}]
+   titles=["The Europa Concept (Full Documentary)","2026 Thanksgiving Message from the International Space Station","The Europa Concept (Official NASA+ Trailer)","Who Can Be a NASA Astronaut? Myth or Fact"]
+-- text: Skip navigation | Sign in | LIVE | NASA | @NASA | 15.1M subscribers | • | 6.2K videos | NASA's mission is to pioneer the future in space exploration, scientific discovery, and aeronautics research. | ...more | nasa.gov | and 5 more links | Subscribe | Home | Videos | Shorts | Live | Podcasts | Playlists | Posts | Lates

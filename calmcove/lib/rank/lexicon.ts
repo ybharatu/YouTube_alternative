@@ -155,6 +155,32 @@ export const TOPIC_RULES: ReadonlyArray<{ topic: string; keywords: readonly stri
   { topic: 'gaming', keywords: ['gameplay', 'gaming', 'walkthrough part', 'speedrun', 'lets play', "let's play"] },
 ];
 
+/**
+ * YouTube category id -> CalmCove topic.
+ *
+ * Used as a fallback when the text yields no topic. This matters most for music:
+ * a track titled just "Despacito" has none of the music keywords, so it inferred
+ * as `general` — which meant a "music" mute silently let it through, and the
+ * per-topic cap never applied to music either.
+ */
+export const CATEGORY_TOPICS: Readonly<Record<string, string>> = {
+  '1': 'film',            // Film & Animation
+  '2': 'vehicle',         // Autos & Vehicles
+  '10': 'music',          // Music
+  '15': 'animal',         // Pets & Animals
+  '17': 'sport',          // Sports
+  '19': 'travel',         // Travel & Events
+  '20': 'gaming',         // Gaming
+  '22': 'people',         // People & Blogs
+  '23': 'comedy',         // Comedy
+  '24': 'entertainment',  // Entertainment
+  '25': 'news',           // News & Politics
+  '26': 'lifestyle',      // Howto & Style
+  '27': 'learning',       // Education
+  '28': 'technology',     // Science & Technology
+  '29': 'activism',       // Nonprofits & Activism
+};
+
 /** YouTube category ids that CalmCove treats as sensitive by default. */
 export const SENSITIVE_CATEGORIES: Readonly<Record<string, number>> = {
   // YouTube videoCategoryId -> base penalty (0..1) before strictness scaling.

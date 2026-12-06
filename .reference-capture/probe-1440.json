@@ -1,0 +1,326 @@
+[
+  {
+    "requested": "https://www.youtube.com/feed/trending",
+    "href": "https://www.youtube.com/",
+    "title": "Home - YouTube",
+    "signedInLink": true,
+    "consent": 0,
+    "counts": {
+      "richItem": 0,
+      "richGrid": 1,
+      "videoRenderer": 0,
+      "compactVideo": 0,
+      "gridVideo": 0,
+      "reelItem": 0,
+      "reelVideo": 0,
+      "shortsLockup": 0,
+      "guideEntry": 16,
+      "chips": 0,
+      "commentThreads": 0,
+      "lockupVM": 0,
+      "mediaItem": 0
+    },
+    "searchbox": {
+      "ytd": 0,
+      "yt": 1,
+      "inputSearch": 0,
+      "form": 0,
+      "box": null
+    },
+    "masthead": {
+      "w": 1440,
+      "h": 56,
+      "x": 0,
+      "y": 0
+    },
+    "guide": {
+      "w": 240,
+      "h": 1127,
+      "x": 0,
+      "y": 56
+    },
+    "miniGuide": {
+      "w": 0,
+      "h": 0,
+      "x": 0,
+      "y": 0
+    },
+    "pageManager": {
+      "w": 1200,
+      "h": 172,
+      "x": 240,
+      "y": 56
+    },
+    "text": "Skip navigation | Sign in | Home | Shorts | Subscriptions | You | History | Sign in to like videos, comment, and subscribe. | Sign in | Explore | Music | Movies & TV | Live | Show more | More from YouTube | Try Premium for $0 | YouTube TV | YouTube Music | YouTube Kids | YouTube Labs | Report history | AboutPressCopyrightContact usCreatorsAdvertiseDevelopers | TermsPrivacyPolicy & SafetyHow YouTub"
+  },
+  {
+    "requested": "https://www.youtube.com/@NASA/videos",
+    "href": "https://www.youtube.com/@NASA/videos",
+    "title": "NASA - YouTube",
+    "signedInLink": true,
+    "consent": 0,
+    "counts": {
+      "richItem": 30,
+      "richGrid": 1,
+      "videoRenderer": 0,
+      "compactVideo": 0,
+      "gridVideo": 0,
+      "reelItem": 0,
+      "reelVideo": 0,
+      "shortsLockup": 0,
+      "guideEntry": 16,
+      "chips": 0,
+      "commentThreads": 0,
+      "lockupVM": 30,
+      "mediaItem": 0
+    },
+    "searchbox": {
+      "ytd": 0,
+      "yt": 1,
+      "inputSearch": 0,
+      "form": 0,
+      "box": null
+    },
+    "masthead": {
+      "w": 1440,
+      "h": 56,
+      "x": 0,
+      "y": 0
+    },
+    "guide": {
+      "w": 240,
+      "h": 1127,
+      "x": 0,
+      "y": 56
+    },
+    "miniGuide": {
+      "w": 0,
+      "h": 0,
+      "x": 0,
+      "y": 0
+    },
+    "pageManager": {
+      "w": 1200,
+      "h": 3638,
+      "x": 240,
+      "y": 56
+    },
+    "text": "Skip navigation | Sign in | Home | Shorts | Subscriptions | You | History | Sign in to like videos, comment, and subscribe. | Sign in | Explore | Music | Movies & TV | Live | Show more | More from YouTube | Try Premium for $0 | YouTube TV | YouTube Music | YouTube Kids | YouTube Labs | Report history | AboutPressCopyrightContact usCreatorsAdvertiseDevelopers | TermsPrivacyPolicy & SafetyHow YouTub"
+  },
+  {
+    "requested": "https://www.youtube.com/results?search_query=calm+nature+documentary",
+    "href": "https://www.youtube.com/results?search_query=calm+nature+documentary",
+    "title": "calm nature documentary - YouTube",
+    "signedInLink": true,
+    "consent": 0,
+    "counts": {
+      "richItem": 0,
+      "richGrid": 0,
+      "videoRenderer": 19,
+      "compactVideo": 0,
+      "gridVideo": 0,
+      "reelItem": 0,
+      "reelVideo": 0,
+      "shortsLockup": 15,
+      "guideEntry": 16,
+      "chips": 6,
+      "commentThreads": 0,
+      "lockupVM": 3,
+      "mediaItem": 0
+    },
+    "searchbox": {
+      "ytd": 0,
+      "yt": 1,
+      "inputSearch": 0,
+      "form": 0,
+      "box": null
+    },
+    "masthead": {
+      "w": 1440,
+      "h": 56,
+      "x": 0,
+      "y": 0
+    },
+    "guide": {
+      "w": 240,
+      "h": 1127,
+      "x": 0,
+      "y": 56
+    },
+    "miniGuide": {
+      "w": 0,
+      "h": 0,
+      "x": 0,
+      "y": 0
+    },
+    "pageManager": {
+      "w": 1200,
+      "h": 8444,
+      "x": 240,
+      "y": 56
+    },
+    "text": "Skip navigation | Sign in | Home | Shorts | Subscriptions | You | History | Sign in to like videos, comment, and subscribe. | Sign in | Explore | Music | Movies & TV | Live | Show more | More from YouTube | Try Premium for $0 | YouTube TV | YouTube Music | YouTube Kids | YouTube Labs | Report history | AboutPressCopyrightContact usCreatorsAdvertiseDevelopers | TermsPrivacyPolicy & SafetyHow YouTub"
+  },
+  {
+    "requested": "https://www.youtube.com/feed/subscriptions",
+    "href": "https://www.youtube.com/feed/subscriptions",
+    "title": "Subscriptions - YouTube",
+    "signedInLink": true,
+    "consent": 0,
+    "counts": {
+      "richItem": 0,
+      "richGrid": 0,
+      "videoRenderer": 0,
+      "compactVideo": 0,
+      "gridVideo": 0,
+      "reelItem": 0,
+      "reelVideo": 0,
+      "shortsLockup": 0,
+      "guideEntry": 16,
+      "chips": 0,
+      "commentThreads": 0,
+      "lockupVM": 0,
+      "mediaItem": 0
+    },
+    "searchbox": {
+      "ytd": 0,
+      "yt": 1,
+      "inputSearch": 0,
+      "form": 0,
+      "box": null
+    },
+    "masthead": {
+      "w": 1440,
+      "h": 56,
+      "x": 0,
+      "y": 0
+    },
+    "guide": {
+      "w": 240,
+      "h": 1127,
+      "x": 0,
+      "y": 56
+    },
+    "miniGuide": {
+      "w": 0,
+      "h": 0,
+      "x": 0,
+      "y": 0
+    },
+    "pageManager": {
+      "w": 1200,
+      "h": 448,
+      "x": 240,
+      "y": 56
+    },
+    "text": "Skip navigation | Sign in | Home | Shorts | Subscriptions | You | History | Sign in to like videos, comment, and subscribe. | Sign in | Explore | Music | Movies & TV | Live | Show more | More from YouTube | Try Premium for $0 | YouTube TV | YouTube Music | YouTube Kids | YouTube Labs | Report history | AboutPressCopyrightContact usCreatorsAdvertiseDevelopers | TermsPrivacyPolicy & SafetyHow YouTub"
+  },
+  {
+    "requested": "https://www.youtube.com/feed/history",
+    "href": "https://www.youtube.com/feed/history",
+    "title": "YouTube",
+    "signedInLink": true,
+    "consent": 0,
+    "counts": {
+      "richItem": 0,
+      "richGrid": 0,
+      "videoRenderer": 0,
+      "compactVideo": 0,
+      "gridVideo": 0,
+      "reelItem": 0,
+      "reelVideo": 0,
+      "shortsLockup": 0,
+      "guideEntry": 16,
+      "chips": 0,
+      "commentThreads": 0,
+      "lockupVM": 0,
+      "mediaItem": 0
+    },
+    "searchbox": {
+      "ytd": 0,
+      "yt": 1,
+      "inputSearch": 0,
+      "form": 0,
+      "box": null
+    },
+    "masthead": {
+      "w": 1440,
+      "h": 56,
+      "x": 0,
+      "y": 0
+    },
+    "guide": {
+      "w": 240,
+      "h": 1127,
+      "x": 0,
+      "y": 56
+    },
+    "miniGuide": {
+      "w": 0,
+      "h": 0,
+      "x": 0,
+      "y": 0
+    },
+    "pageManager": {
+      "w": 1200,
+      "h": 424,
+      "x": 240,
+      "y": 56
+    },
+    "text": "Skip navigation | Sign in | Home | Shorts | Subscriptions | You | History | Sign in to like videos, comment, and subscribe. | Sign in | Explore | Music | Movies & TV | Live | Show more | More from YouTube | Try Premium for $0 | YouTube TV | YouTube Music | YouTube Kids | YouTube Labs | Report history | AboutPressCopyrightContact usCreatorsAdvertiseDevelopers | TermsPrivacyPolicy & SafetyHow YouTub"
+  },
+  {
+    "requested": "https://www.youtube.com/shorts",
+    "href": "https://www.youtube.com/shorts/ch1vtIrnTtw",
+    "title": "THE JOKER - YouTube",
+    "signedInLink": true,
+    "consent": 0,
+    "counts": {
+      "richItem": 0,
+      "richGrid": 1,
+      "videoRenderer": 0,
+      "compactVideo": 0,
+      "gridVideo": 0,
+      "reelItem": 0,
+      "reelVideo": 1,
+      "shortsLockup": 0,
+      "guideEntry": 16,
+      "chips": 0,
+      "commentThreads": 0,
+      "lockupVM": 0,
+      "mediaItem": 0
+    },
+    "searchbox": {
+      "ytd": 0,
+      "yt": 1,
+      "inputSearch": 0,
+      "form": 0,
+      "box": null
+    },
+    "masthead": {
+      "w": 1440,
+      "h": 56,
+      "x": 0,
+      "y": 0
+    },
+    "guide": {
+      "w": 240,
+      "h": 1127,
+      "x": 0,
+      "y": 56
+    },
+    "miniGuide": {
+      "w": 0,
+      "h": 0,
+      "x": 0,
+      "y": 0
+    },
+    "pageManager": {
+      "w": 1200,
+      "h": 852,
+      "x": 240,
+      "y": 56
+    },
+    "text": "Skip navigation | Sign in | Home | Shorts | Subscriptions | You | History | Sign in to like videos, comment, and subscribe. | Sign in | Explore | Music | Movies & TV | Live | Show more | More from YouTube | Try Premium for $0 | YouTube TV | YouTube Music | YouTube Kids | YouTube Labs | Report history | AboutPressCopyrightContact usCreatorsAdvertiseDevelopers | TermsPrivacyPolicy & SafetyHow YouTub"
+  }
+]

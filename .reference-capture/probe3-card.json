@@ -1,0 +1,604 @@
+{
+  "href": "https://www.youtube.com/@NASA/videos",
+  "selector": "ytd-rich-item-renderer",
+  "found": true,
+  "rows": [
+    {
+      "t": "div.ytSpecTouchFeedbackShapeHoverEffect",
+      "box": [
+        334.2,
+        247.82,
+        301.57,
+        566.24
+      ],
+      "font": "400 10px/normal",
+      "fam": "Roboto",
+      "color": "rgb(0, 0, 0)",
+      "bg": "rgba(69, 118, 201, 0.13)",
+      "radius": "16px",
+      "display": "block"
+    },
+    {
+      "t": "div.ytSpecTouchFeedbackShapeStroke",
+      "box": [
+        371.33,
+        275.36,
+        283,
+        552.47
+      ],
+      "font": "400 10px/normal",
+      "fam": "Roboto",
+      "color": "rgb(0, 0, 0)",
+      "radius": "16px",
+      "display": "block"
+    },
+    {
+      "t": "div.ytSpecTouchFeedbackShapeFill",
+      "box": [
+        371.33,
+        275.36,
+        283,
+        552.47
+      ],
+      "font": "400 10px/normal",
+      "fam": "Roboto",
+      "color": "rgb(0, 0, 0)",
+      "bg": "rgba(69, 118, 201, 0.13)",
+      "radius": "16px",
+      "display": "block"
+    },
+    {
+      "t": "yt-thumbnail-view-model",
+      "box": [
+        347.33,
+        195.36,
+        295,
+        564.47
+      ],
+      "font": "400 10px/normal",
+      "fam": "Roboto",
+      "color": "rgb(0, 0, 238)",
+      "pad": "195.359px 0px 0px",
+      "radius": "12px",
+      "overflow": "hidden",
+      "display": "block"
+    },
+    {
+      "t": "badge-shape.ytBadgeShapeHost.ytBadgeShapeThumbnailDefault.ytBadgeShapeThumbnailBadge",
+      "box": [
+        48.44,
+        20,
+        585.89,
+        731.83
+      ],
+      "font": "500 12px/18px",
+      "fam": "Roboto",
+      "color": "rgb(255, 255, 255)",
+      "bg": "rgba(0, 0, 0, 0.6)",
+      "pad": "1px 4px",
+      "radius": "4px",
+      "display": "flex"
+    },
+    {
+      "t": "div.ytBadgeShapeText",
+      "box": [
+        40.44,
+        18,
+        589.89,
+        732.83
+      ],
+      "font": "500 12px/18px",
+      "fam": "Roboto",
+      "color": "rgb(255, 255, 255)",
+      "display": "block",
+      "text": "1:02:47"
+    },
+    {
+      "t": "a.ytLockupMetadataViewModelTitle",
+      "box": [
+        309.36,
+        22,
+        295,
+        771.83
+      ],
+      "font": "500 16px/22px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "pad": "0px 24px 0px 0px",
+      "clamp": "2",
+      "overflow": "hidden",
+      "display": "flow-root"
+    },
+    {
+      "t": "span.ytAttributedStringHost.ytAttributedStringWhiteSpacePreWrap",
+      "box": [
+        285.36,
+        19,
+        295,
+        772.83
+      ],
+      "font": "500 16px/22px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "display": "inline",
+      "text": "The Europa Concept (Full Documentary)"
+    },
+    {
+      "t": "span.ytAttributedStringHost.ytContentMetadataViewModelMetadataText.ytAttributedStringWhiteSpacePreWrap",
+      "box": [
+        32.39,
+        20,
+        311,
+        795.83
+      ],
+      "font": "400 14px/20px",
+      "fam": "Roboto",
+      "color": "rgb(96, 96, 96)",
+      "display": "block",
+      "text": "389K"
+    },
+    {
+      "t": "span.ytAttributedStringHost.ytContentMetadataViewModelMetadataText.ytContentMetadataViewModelMetadataTextLastPart",
+      "box": [
+        42.7,
+        20,
+        351.39,
+        795.83
+      ],
+      "font": "400 14px/20px",
+      "fam": "Roboto",
+      "color": "rgb(96, 96, 96)",
+      "overflow": "hidden",
+      "display": "block",
+      "text": "2d ago"
+    },
+    {
+      "t": "button.ytSpecButtonShapeNextHost.ytSpecButtonShapeNextText.ytSpecButtonShapeNextMono",
+      "box": [
+        40,
+        40,
+        612.33,
+        765.83
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "pad": "0px 16px",
+      "radius": "20px",
+      "display": "flex"
+    },
+    {
+      "t": "yt-touch-feedback-shape.ytSpecTouchFeedbackShapeHost.ytSpecTouchFeedbackShapeTouchResponse",
+      "box": [
+        40,
+        40,
+        612.33,
+        765.83
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "div.ytSpecTouchFeedbackShapeStroke",
+      "box": [
+        40,
+        40,
+        612.33,
+        765.83
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "div.ytSpecTouchFeedbackShapeFill",
+      "box": [
+        40,
+        40,
+        612.33,
+        765.83
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgb(0, 0, 0)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "div.stroke.style-scope.yt-interaction",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "400 10px/normal",
+      "fam": "Roboto",
+      "color": "rgb(0, 0, 0)",
+      "radius": "12px",
+      "display": "block"
+    },
+    {
+      "t": "div.fill.style-scope.yt-interaction",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "400 10px/normal",
+      "fam": "Roboto",
+      "color": "rgb(0, 0, 0)",
+      "bg": "rgb(0, 0, 0)",
+      "radius": "12px",
+      "display": "block"
+    }
+  ],
+  "deep": {
+    "t": "yt-lockup-metadata-view-model.ytLockupMetadataViewModelHost.ytLockupMetadataViewModelVertical.ytLockupMetadataViewModelStandard",
+    "box": [
+      347.33,
+      44,
+      295,
+      771.83
+    ],
+    "font": "400 10px/normal",
+    "fam": "Roboto",
+    "color": "rgb(0, 0, 0)",
+    "display": "flex",
+    "kids": [
+      {
+        "t": "div.ytLockupMetadataViewModelTextContainer",
+        "box": [
+          309.36,
+          44,
+          295,
+          771.83
+        ],
+        "font": "400 10px/normal",
+        "fam": "Roboto",
+        "color": "rgb(0, 0, 0)",
+        "display": "flex",
+        "kids": [
+          {
+            "t": "h3.ytLockupMetadataViewModelHeadingReset",
+            "box": [
+              309.36,
+              22,
+              295,
+              771.83
+            ],
+            "font": "700 11.7px/normal",
+            "fam": "Roboto",
+            "color": "rgb(0, 0, 0)",
+            "display": "block",
+            "kids": [
+              {
+                "t": "a.ytLockupMetadataViewModelTitle",
+                "box": [
+                  309.36,
+                  22,
+                  295,
+                  771.83
+                ],
+                "font": "500 16px/22px",
+                "fam": "Roboto",
+                "color": "rgb(15, 15, 15)",
+                "pad": "0px 24px 0px 0px",
+                "clamp": "2",
+                "overflow": "hidden",
+                "display": "flow-root",
+                "kids": [
+                  {
+                    "t": "span.ytAttributedStringHost.ytAttributedStringWhiteSpacePreWrap",
+                    "box": [
+                      285.36,
+                      19,
+                      295,
+                      772.83
+                    ],
+                    "font": "500 16px/22px",
+                    "fam": "Roboto",
+                    "color": "rgb(15, 15, 15)",
+                    "display": "inline",
+                    "text": "The Europa Concept (Full Documentary)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "t": "div.ytLockupMetadataViewModelMetadata",
+            "box": [
+              309.36,
+              22,
+              295,
+              793.83
+            ],
+            "font": "400 10px/normal",
+            "fam": "Roboto",
+            "color": "rgb(96, 96, 96)",
+            "display": "block",
+            "kids": [
+              {
+                "t": "yt-content-metadata-view-model.ytContentMetadataViewModelHost.ytContentMetadataViewModelMediumText",
+                "box": [
+                  309.36,
+                  20,
+                  295,
+                  795.83
+                ],
+                "font": "400 10px/normal",
+                "fam": "Roboto",
+                "color": "rgb(96, 96, 96)",
+                "display": "block",
+                "kids": [
+                  {
+                    "t": "div.ytContentMetadataViewModelMetadataRow",
+                    "box": [
+                      309.36,
+                      20,
+                      295,
+                      795.83
+                    ],
+                    "font": "400 10px/normal",
+                    "fam": "Roboto",
+                    "color": "rgb(96, 96, 96)",
+                    "margin": "2px 0px 0px",
+                    "overflow": "hidden",
+                    "display": "flex",
+                    "kids": [
+                      {
+                        "t": "span.ytIconWrapperHost.ytContentMetadataViewModelLeadingIcon",
+                        "box": [
+                          12,
+                          12,
+                          295,
+                          799.83
+                        ],
+                        "font": "400 10px/normal",
+                        "fam": "Roboto",
+                        "color": "rgb(96, 96, 96)",
+                        "margin": "0px 4px 0px 0px",
+                        "display": "flex",
+                        "kids": [
+                          {
+                            "t": "span.yt-icon-shape.ytSpecIconShapeHost",
+                            "box": [
+                              12,
+                              12,
+                              295,
+                              799.83
+                            ],
+                            "font": "400 10px/normal",
+                            "fam": "Roboto",
+                            "color": "rgb(96, 96, 96)",
+                            "display": "flex",
+                            "kids": [
+                              {
+                                "t": "div",
+                                "box": [
+                                  12,
+                                  12,
+                                  295,
+                                  799.83
+                                ],
+                                "font": "400 10px/normal",
+                                "fam": "Roboto",
+                                "color": "rgb(96, 96, 96)",
+                                "display": "block"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "t": "span.ytAttributedStringHost.ytContentMetadataViewModelMetadataText.ytAttributedStringWhiteSpacePreWrap",
+                        "box": [
+                          32.39,
+                          20,
+                          311,
+                          795.83
+                        ],
+                        "font": "400 14px/20px",
+                        "fam": "Roboto",
+                        "color": "rgb(96, 96, 96)",
+                        "display": "block",
+                        "text": "389K"
+                      },
+                      {
+                        "t": "span.ytContentMetadataViewModelDelimiter",
+                        "box": [
+                          0,
+                          0,
+                          347.39,
+                          805.83
+                        ],
+                        "font": "400 14px/20px",
+                        "fam": "Roboto",
+                        "color": "rgb(96, 96, 96)",
+                        "margin": "0px 4px",
+                        "display": "block"
+                      },
+                      {
+                        "t": "span.ytAttributedStringHost.ytContentMetadataViewModelMetadataText.ytContentMetadataViewModelMetadataTextLastPart",
+                        "box": [
+                          42.7,
+                          20,
+                          351.39,
+                          795.83
+                        ],
+                        "font": "400 14px/20px",
+                        "fam": "Roboto",
+                        "color": "rgb(96, 96, 96)",
+                        "overflow": "hidden",
+                        "display": "block",
+                        "text": "2d ago"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "t": "div.ytLockupMetadataViewModelMenuButton",
+        "box": [
+          40,
+          40,
+          612.33,
+          765.83
+        ],
+        "font": "400 10px/normal",
+        "fam": "Roboto",
+        "color": "rgb(0, 0, 0)",
+        "display": "block",
+        "kids": [
+          {
+            "t": "button-view-model.ytSpecButtonViewModelHost",
+            "box": [
+              40,
+              40,
+              612.33,
+              765.83
+            ],
+            "font": "400 10px/normal",
+            "fam": "Roboto",
+            "color": "rgb(0, 0, 0)",
+            "display": "flex",
+            "kids": [
+              {
+                "t": "button.ytSpecButtonShapeNextHost.ytSpecButtonShapeNextText.ytSpecButtonShapeNextMono",
+                "box": [
+                  40,
+                  40,
+                  612.33,
+                  765.83
+                ],
+                "font": "500 14px/40px",
+                "fam": "Roboto",
+                "color": "rgb(15, 15, 15)",
+                "pad": "0px 16px",
+                "radius": "20px",
+                "display": "flex",
+                "kids": [
+                  {
+                    "t": "div.ytSpecButtonShapeNextIcon.ytSpecButtonShapeNextElevatedContent",
+                    "box": [
+                      24,
+                      24,
+                      620.33,
+                      773.83
+                    ],
+                    "font": "500 14px/0px",
+                    "fam": "Roboto",
+                    "color": "rgb(15, 15, 15)",
+                    "display": "block",
+                    "kids": [
+                      {
+                        "t": "span.ytIconWrapperHost",
+                        "box": [
+                          24,
+                          24,
+                          620.33,
+                          773.83
+                        ],
+                        "font": "500 14px/0px",
+                        "fam": "Roboto",
+                        "color": "rgb(15, 15, 15)",
+                        "display": "inline-flex",
+                        "kids": [
+                          {
+                            "t": "span.yt-icon-shape.ytSpecIconShapeHost",
+                            "box": [
+                              24,
+                              24,
+                              620.33,
+                              773.83
+                            ],
+                            "font": "500 14px/0px",
+                            "fam": "Roboto",
+                            "color": "rgb(15, 15, 15)",
+                            "display": "flex",
+                            "kids": [
+                              {
+                                "t": "div",
+                                "box": [
+                                  24,
+                                  24,
+                                  620.33,
+                                  773.83
+                                ],
+                                "font": "500 14px/0px",
+                                "fam": "Roboto",
+                                "color": "rgb(15, 15, 15)",
+                                "display": "block"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "t": "yt-touch-feedback-shape.ytSpecTouchFeedbackShapeHost.ytSpecTouchFeedbackShapeTouchResponse",
+                    "box": [
+                      40,
+                      40,
+                      612.33,
+                      765.83
+                    ],
+                    "font": "500 14px/40px",
+                    "fam": "Roboto",
+                    "color": "rgb(15, 15, 15)",
+                    "radius": "20px",
+                    "display": "block",
+                    "kids": [
+                      {
+                        "t": "div.ytSpecTouchFeedbackShapeStroke",
+                        "box": [
+                          40,
+                          40,
+                          612.33,
+                          765.83
+                        ],
+                        "font": "500 14px/40px",
+                        "fam": "Roboto",
+                        "color": "rgb(15, 15, 15)",
+                        "radius": "20px",
+                        "display": "block"
+                      },
+                      {
+                        "t": "div.ytSpecTouchFeedbackShapeFill",
+                        "box": [
+                          40,
+                          40,
+                          612.33,
+                          765.83
+                        ],
+                        "font": "500 14px/40px",
+                        "fam": "Roboto",
+                        "color": "rgb(15, 15, 15)",
+                        "bg": "rgb(0, 0, 0)",
+                        "radius": "20px",
+                        "display": "block"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

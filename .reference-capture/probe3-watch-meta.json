@@ -1,0 +1,1927 @@
+{
+  "href": "https://www.youtube.com/watch?v=Lbnb_HZP9io",
+  "selector": "ytd-watch-metadata",
+  "found": true,
+  "rows": [
+    {
+      "t": "h1.style-scope.ytd-watch-metadata",
+      "box": [
+        996,
+        28,
+        16,
+        640.25
+      ],
+      "font": "700 20px/28px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "clamp": "2",
+      "overflow": "hidden",
+      "display": "flow-root"
+    },
+    {
+      "t": "yt-formatted-string.style-scope.ytd-watch-metadata",
+      "box": [
+        358.56,
+        24,
+        16,
+        642.25
+      ],
+      "font": "700 20px/28px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "display": "inline",
+      "text": "The Europa Concept (Full Documentary)"
+    },
+    {
+      "t": "yt-img-shadow#avatar.style-scope.ytd-video-owner-renderer.no-transition",
+      "box": [
+        40,
+        40,
+        16,
+        676.25
+      ],
+      "font": "400 10px/normal",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "margin": "0px 12px 0px 0px",
+      "radius": "50%",
+      "overflow": "hidden",
+      "display": "inline-block"
+    },
+    {
+      "t": "a.yt-simple-endpoint.style-scope.yt-formatted-string",
+      "box": [
+        44,
+        22,
+        68,
+        677.25
+      ],
+      "font": "500 16px/22px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "pad": "0px 1.6px 0px 0px",
+      "margin": "0px -1.6px 0px 0px",
+      "overflow": "hidden",
+      "display": "block",
+      "text": "NASA"
+    },
+    {
+      "t": "div#tooltip.hidden.style-scope.tp-yt-paper-tooltip",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "400 12px/18px",
+      "fam": "Roboto",
+      "color": "rgb(255, 255, 255)",
+      "bg": "rgb(97, 97, 97)",
+      "pad": "8px",
+      "margin": "8px",
+      "radius": "4px",
+      "display": "none",
+      "text": "NASA"
+    },
+    {
+      "t": "badge-shape.ytBadgeShapeHost.ytBadgeShapeDefault.ytBadgeShapeNoText",
+      "box": [
+        13,
+        18,
+        114.41,
+        679.25
+      ],
+      "font": "500 12px/18px",
+      "fam": "Roboto",
+      "color": "rgb(96, 96, 96)",
+      "pad": "0px 1px 0px 0px",
+      "radius": "2px",
+      "display": "flex"
+    },
+    {
+      "t": "yt-formatted-string#owner-sub-count.style-scope.ytd-video-owner-renderer",
+      "box": [
+        99.22,
+        18,
+        68,
+        699.25
+      ],
+      "font": "400 12px/18px",
+      "fam": "Roboto",
+      "color": "rgb(96, 96, 96)",
+      "margin": "0px 4px 0px 0px",
+      "clamp": "1",
+      "overflow": "hidden",
+      "display": "flow-root",
+      "text": "15.1M subscribers"
+    },
+    {
+      "t": "button.ytSpecButtonShapeNextHost.ytSpecButtonShapeNextFilled.ytSpecButtonShapeNextMono",
+      "box": [
+        94.55,
+        40,
+        195.22,
+        677.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(241, 241, 241)",
+      "bg": "rgb(15, 15, 15)",
+      "pad": "0px 16px",
+      "radius": "20px",
+      "display": "flex"
+    },
+    {
+      "t": "span.ytAttributedStringHost.ytAttributedStringWhiteSpaceNoWrap",
+      "box": [
+        62.55,
+        16,
+        211.22,
+        689.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(241, 241, 241)",
+      "display": "inline",
+      "text": "Subscribe"
+    },
+    {
+      "t": "yt-touch-feedback-shape.ytSpecTouchFeedbackShapeHost.ytSpecTouchFeedbackShapeTouchResponseInverse",
+      "box": [
+        94.55,
+        40,
+        195.22,
+        677.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(241, 241, 241)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "div.ytSpecTouchFeedbackShapeStroke",
+      "box": [
+        94.55,
+        40,
+        195.22,
+        677.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(241, 241, 241)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "div.ytSpecTouchFeedbackShapeFill",
+      "box": [
+        94.55,
+        40,
+        195.22,
+        677.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(241, 241, 241)",
+      "bg": "rgb(255, 255, 255)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "yt-light-shape.contribYtLightShapeHost.contribYtLightShapeStaticRimLightSolid.contribYtLightShapeStaticRimLight",
+      "box": [
+        94.55,
+        40,
+        195.22,
+        677.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(241, 241, 241)",
+      "radius": "20px",
+      "overflow": "hidden",
+      "display": "block"
+    },
+    {
+      "t": "div.contribYtLightShapeStaticWashLight.contribYtLightShapeStaticWashLightSolid",
+      "box": [
+        94.55,
+        40,
+        195.22,
+        657.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(241, 241, 241)",
+      "bg": "rgba(255, 255, 255, 0.15)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "div.ytAnimatedActionLottie.ytAnimatedActionBackgroundContainer",
+      "box": [
+        94.55,
+        0,
+        195.22,
+        717.25
+      ],
+      "font": "400 10px/normal",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "radius": "18px",
+      "overflow": "hidden",
+      "display": "flex"
+    },
+    {
+      "t": "button.ytSpecButtonShapeNextHost.ytSpecButtonShapeNextTonal.ytSpecButtonShapeNextMono",
+      "box": [
+        162.44,
+        40,
+        195.22,
+        717.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgba(0, 0, 0, 0.05)",
+      "pad": "0px 16px",
+      "radius": "20px",
+      "display": "flex"
+    },
+    {
+      "t": "span.ytAttributedStringHost.ytAttributedStringWhiteSpaceNoWrap",
+      "box": [
+        70.44,
+        16,
+        241.22,
+        729.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "display": "inline",
+      "text": "Subscribed"
+    },
+    {
+      "t": "yt-touch-feedback-shape.ytSpecTouchFeedbackShapeHost.ytSpecTouchFeedbackShapeTouchResponse",
+      "box": [
+        162.44,
+        40,
+        195.22,
+        717.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "div.ytSpecTouchFeedbackShapeStroke",
+      "box": [
+        162.44,
+        40,
+        195.22,
+        717.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "div.ytSpecTouchFeedbackShapeFill",
+      "box": [
+        162.44,
+        40,
+        195.22,
+        717.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgb(0, 0, 0)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "yt-light-shape.contribYtLightShapeHost.contribYtLightShapeStaticRimLightTonal.contribYtLightShapeStaticRimLight",
+      "box": [
+        162.44,
+        40,
+        195.22,
+        717.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "radius": "20px",
+      "overflow": "hidden",
+      "display": "block"
+    },
+    {
+      "t": "div.contribYtLightShapeStaticWashLight.contribYtLightShapeStaticWashLightTonal",
+      "box": [
+        162.44,
+        40,
+        195.22,
+        697.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgba(255, 255, 255, 0.2)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "button.ytSpecButtonShapeNextHost.ytSpecButtonShapeNextTonal.ytSpecButtonShapeNextMono",
+      "box": [
+        90.67,
+        40,
+        721.33,
+        679.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgba(0, 0, 0, 0.05)",
+      "pad": "0px 16px",
+      "radius": "20px 0px 0px 20px",
+      "display": "flex"
+    },
+    {
+      "t": "div.ytSpecButtonShapeNextButtonTextContent.ytSpecButtonShapeNextElevatedContent",
+      "box": [
+        28.67,
+        40,
+        767.33,
+        679.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "overflow": "hidden",
+      "display": "block",
+      "text": "7.8K"
+    },
+    {
+      "t": "yt-touch-feedback-shape.ytSpecTouchFeedbackShapeHost.ytSpecTouchFeedbackShapeTouchResponse",
+      "box": [
+        90.67,
+        40,
+        721.33,
+        679.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "radius": "20px 0px 0px 20px",
+      "display": "block"
+    },
+    {
+      "t": "div.ytSpecTouchFeedbackShapeStroke",
+      "box": [
+        90.67,
+        40,
+        721.33,
+        679.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "radius": "20px 0px 0px 20px",
+      "display": "block"
+    },
+    {
+      "t": "div.ytSpecTouchFeedbackShapeFill",
+      "box": [
+        90.67,
+        40,
+        721.33,
+        679.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgb(0, 0, 0)",
+      "radius": "20px 0px 0px 20px",
+      "display": "block"
+    },
+    {
+      "t": "button.ytSpecButtonShapeNextHost.ytSpecButtonShapeNextTonal.ytSpecButtonShapeNextMono",
+      "box": [
+        56,
+        40,
+        812,
+        679.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgba(0, 0, 0, 0.05)",
+      "pad": "0px 16px",
+      "radius": "0px 20px 20px 0px",
+      "display": "flex"
+    },
+    {
+      "t": "yt-touch-feedback-shape.ytSpecTouchFeedbackShapeHost.ytSpecTouchFeedbackShapeTouchResponse",
+      "box": [
+        56,
+        40,
+        812,
+        679.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "radius": "0px 20px 20px 0px",
+      "display": "block"
+    },
+    {
+      "t": "div.ytSpecTouchFeedbackShapeStroke",
+      "box": [
+        56,
+        40,
+        812,
+        679.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "radius": "0px 20px 20px 0px",
+      "display": "block"
+    },
+    {
+      "t": "div.ytSpecTouchFeedbackShapeFill",
+      "box": [
+        56,
+        40,
+        812,
+        679.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgb(0, 0, 0)",
+      "radius": "0px 20px 20px 0px",
+      "display": "block"
+    },
+    {
+      "t": "yt-light-shape.contribYtLightShapeHost.ytSegmentedLikeDislikeButtonViewModelLightShape.contribYtLightShapeStaticRimLightTonal",
+      "box": [
+        146.67,
+        40,
+        721.33,
+        679.25
+      ],
+      "font": "400 10px/normal",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "radius": "20px",
+      "overflow": "hidden",
+      "display": "block"
+    },
+    {
+      "t": "div.contribYtLightShapeStaticWashLight.contribYtLightShapeStaticWashLightTonal",
+      "box": [
+        146.67,
+        40,
+        721.33,
+        659.25
+      ],
+      "font": "400 10px/normal",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgba(255, 255, 255, 0.2)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "button.ytSpecButtonShapeNextHost.ytSpecButtonShapeNextTonal.ytSpecButtonShapeNextMono",
+      "box": [
+        40,
+        40,
+        876,
+        679.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgba(0, 0, 0, 0.05)",
+      "pad": "0px 16px",
+      "radius": "20px",
+      "display": "flex"
+    },
+    {
+      "t": "yt-touch-feedback-shape.ytSpecTouchFeedbackShapeHost.ytSpecTouchFeedbackShapeTouchResponse",
+      "box": [
+        40,
+        40,
+        876,
+        679.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "div.ytSpecTouchFeedbackShapeStroke",
+      "box": [
+        40,
+        40,
+        876,
+        679.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "div.ytSpecTouchFeedbackShapeFill",
+      "box": [
+        40,
+        40,
+        876,
+        679.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgb(0, 0, 0)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "yt-light-shape.contribYtLightShapeHost.contribYtLightShapeStaticRimLightTonal.contribYtLightShapeStaticRimLight",
+      "box": [
+        40,
+        40,
+        876,
+        679.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "radius": "20px",
+      "overflow": "hidden",
+      "display": "block"
+    },
+    {
+      "t": "div.contribYtLightShapeStaticWashLight.contribYtLightShapeStaticWashLightTonal",
+      "box": [
+        40,
+        40,
+        876,
+        659.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgba(255, 255, 255, 0.2)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "button.ytSpecButtonShapeNextHost.ytSpecButtonShapeNextTonal.ytSpecButtonShapeNextMono",
+      "box": [
+        40,
+        40,
+        924,
+        679.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgba(0, 0, 0, 0.05)",
+      "pad": "0px 16px",
+      "radius": "20px",
+      "display": "flex"
+    },
+    {
+      "t": "yt-touch-feedback-shape.ytSpecTouchFeedbackShapeHost.ytSpecTouchFeedbackShapeTouchResponse",
+      "box": [
+        40,
+        40,
+        924,
+        679.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "div.ytSpecTouchFeedbackShapeStroke",
+      "box": [
+        40,
+        40,
+        924,
+        679.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "div.ytSpecTouchFeedbackShapeFill",
+      "box": [
+        40,
+        40,
+        924,
+        679.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgb(0, 0, 0)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "yt-light-shape.contribYtLightShapeHost.contribYtLightShapeStaticRimLightTonal.contribYtLightShapeStaticRimLight",
+      "box": [
+        40,
+        40,
+        924,
+        679.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "radius": "20px",
+      "overflow": "hidden",
+      "display": "block"
+    },
+    {
+      "t": "div.contribYtLightShapeStaticWashLight.contribYtLightShapeStaticWashLightTonal",
+      "box": [
+        40,
+        40,
+        924,
+        659.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgba(255, 255, 255, 0.2)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "button.ytSpecButtonShapeNextHost.ytSpecButtonShapeNextTonal.ytSpecButtonShapeNextMono",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgba(0, 0, 0, 0.05)",
+      "pad": "0px 16px",
+      "radius": "20px",
+      "display": "flex"
+    },
+    {
+      "t": "yt-touch-feedback-shape.ytSpecTouchFeedbackShapeHost.ytSpecTouchFeedbackShapeTouchResponse",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "div.ytSpecTouchFeedbackShapeStroke",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "div.ytSpecTouchFeedbackShapeFill",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgb(0, 0, 0)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "yt-light-shape.contribYtLightShapeHost.contribYtLightShapeStaticRimLightTonal.contribYtLightShapeStaticRimLight",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "radius": "20px",
+      "overflow": "hidden",
+      "display": "block"
+    },
+    {
+      "t": "div.contribYtLightShapeStaticWashLight.contribYtLightShapeStaticWashLightTonal",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgba(255, 255, 255, 0.2)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "div#tooltip.hidden.style-scope.tp-yt-paper-tooltip",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "400 12px/18px",
+      "fam": "Roboto",
+      "color": "rgb(255, 255, 255)",
+      "bg": "rgb(97, 97, 97)",
+      "pad": "8px",
+      "margin": "8px",
+      "radius": "4px",
+      "display": "none",
+      "text": "Download"
+    },
+    {
+      "t": "div.stroke.style-scope.yt-interaction",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "400 0px/normal",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "radius": "50%",
+      "display": "block"
+    },
+    {
+      "t": "div.fill.style-scope.yt-interaction",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "400 0px/normal",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgb(0, 0, 0)",
+      "radius": "50%",
+      "display": "block"
+    },
+    {
+      "t": "button.ytSpecButtonShapeNextHost.ytSpecButtonShapeNextTonal.ytSpecButtonShapeNextMono",
+      "box": [
+        40,
+        40,
+        972,
+        679.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgba(0, 0, 0, 0.05)",
+      "pad": "0px 16px",
+      "radius": "20px",
+      "display": "flex"
+    },
+    {
+      "t": "yt-touch-feedback-shape.ytSpecTouchFeedbackShapeHost.ytSpecTouchFeedbackShapeTouchResponse",
+      "box": [
+        40,
+        40,
+        972,
+        679.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "div.ytSpecTouchFeedbackShapeStroke",
+      "box": [
+        40,
+        40,
+        972,
+        679.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "div.ytSpecTouchFeedbackShapeFill",
+      "box": [
+        40,
+        40,
+        972,
+        679.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgb(0, 0, 0)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "yt-light-shape.contribYtLightShapeHost.contribYtLightShapeStaticRimLightTonal.contribYtLightShapeStaticRimLight",
+      "box": [
+        40,
+        40,
+        972,
+        679.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "radius": "20px",
+      "overflow": "hidden",
+      "display": "block"
+    },
+    {
+      "t": "div.contribYtLightShapeStaticWashLight.contribYtLightShapeStaticWashLightTonal",
+      "box": [
+        40,
+        40,
+        972,
+        659.25
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgba(255, 255, 255, 0.2)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "div#description.item.style-scope.ytd-watch-metadata",
+      "box": [
+        996,
+        104,
+        16,
+        730.25
+      ],
+      "font": "400 14px/20px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgba(0, 0, 0, 0.05)",
+      "margin": "12px 12px 0px 0px",
+      "radius": "12px",
+      "display": "block"
+    },
+    {
+      "t": "span.style-scope.yt-formatted-string",
+      "box": [
+        71.81,
+        16,
+        28,
+        744.25
+      ],
+      "font": "500 14px/20px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "display": "inline",
+      "text": "391K views"
+    },
+    {
+      "t": "span.style-scope.yt-formatted-string",
+      "box": [
+        42.75,
+        16,
+        106.78,
+        744.25
+      ],
+      "font": "500 14px/20px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "display": "inline",
+      "text": "2d ago"
+    },
+    {
+      "t": "div#tooltip.hidden.style-scope.tp-yt-paper-tooltip",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "400 12px/18px",
+      "fam": "Roboto",
+      "color": "rgb(255, 255, 255)",
+      "bg": "rgb(97, 97, 97)",
+      "pad": "8px",
+      "margin": "8px",
+      "radius": "4px",
+      "display": "none",
+      "text": "391,341 views • Dec 3, 2026"
+    },
+    {
+      "t": "span.ytAttributedStringLinkInheritColor",
+      "box": [
+        921.39,
+        56,
+        28,
+        764.25
+      ],
+      "font": "400 14px/20px",
+      "fam": "Roboto",
+      "color": "rgb(19, 19, 19)",
+      "display": "inline",
+      "text": "What mysteries lie within Jupiter's moon, Europa?\n\nOur Europa Clipper spacecraft is on its way to find out. Europa Clipper lifted off from E"
+    },
+    {
+      "t": "span#ellipsis.style-scope.ytd-text-inline-expander",
+      "box": [
+        0,
+        20,
+        952.88,
+        802.25
+      ],
+      "font": "400 14px/20px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "display": "inline-block",
+      "text": "…"
+    },
+    {
+      "t": "tp-yt-paper-button#expand-sizer.button.style-scope.ytd-text-inline-expander",
+      "box": [
+        40,
+        20,
+        952.88,
+        802.25
+      ],
+      "font": "500 14px/20px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "radius": "3px",
+      "display": "inline-flex",
+      "text": "more"
+    },
+    {
+      "t": "tp-yt-paper-button#expand.button.style-scope.ytd-text-inline-expander",
+      "box": [
+        40,
+        20,
+        953,
+        802.25
+      ],
+      "font": "500 14px/20px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "radius": "3px",
+      "display": "flex",
+      "text": "more"
+    },
+    {
+      "t": "div#title.style-scope.ytd-video-description-transcript-section-renderer",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "900 20px/28px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "clamp": "1",
+      "overflow": "hidden",
+      "display": "flow-root",
+      "text": "Transcript"
+    },
+    {
+      "t": "p#sub-header-text.style-scope.ytd-video-description-transcript-section-renderer",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "400 14px/20px",
+      "fam": "Roboto",
+      "color": "rgb(96, 96, 96)",
+      "margin": "12px 0px 16px",
+      "clamp": "2",
+      "overflow": "hidden",
+      "display": "flow-root",
+      "text": "Follow along using the transcript."
+    },
+    {
+      "t": "button.ytSpecButtonShapeNextHost.ytSpecButtonShapeNextOutline.ytSpecButtonShapeNextCallToAction",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(6, 95, 212)",
+      "pad": "0px 15px",
+      "radius": "20px",
+      "display": "flex"
+    },
+    {
+      "t": "span.ytAttributedStringHost.ytAttributedStringWhiteSpaceNoWrap",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(6, 95, 212)",
+      "display": "inline",
+      "text": "Show transcript"
+    },
+    {
+      "t": "yt-touch-feedback-shape.ytSpecTouchFeedbackShapeHost.ytSpecTouchFeedbackShapeTouchResponse",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(6, 95, 212)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "div.ytSpecTouchFeedbackShapeStroke",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(6, 95, 212)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "div.ytSpecTouchFeedbackShapeFill",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(6, 95, 212)",
+      "bg": "rgb(0, 0, 0)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "yt-img-shadow#thumbnail.style-scope.ytd-video-description-infocards-section-renderer.no-transition",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "400 14px/20px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "margin": "0px 12px 0px 0px",
+      "radius": "50%",
+      "overflow": "hidden",
+      "display": "block"
+    },
+    {
+      "t": "h3#title.style-scope.ytd-video-description-infocards-section-renderer",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "900 20px/28px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "overflow": "hidden",
+      "display": "block",
+      "text": "NASA"
+    },
+    {
+      "t": "div#subtitle.style-scope.ytd-video-description-infocards-section-renderer",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "400 12px/18px",
+      "fam": "Roboto",
+      "color": "rgb(96, 96, 96)",
+      "overflow": "hidden",
+      "display": "block",
+      "text": "15.1M subscribers"
+    },
+    {
+      "t": "div#left-arrow-container.arrow-container.style-scope.ytd-video-description-infocards-section-renderer",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "400 14px/20px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgb(255, 255, 255)",
+      "radius": "50%",
+      "display": "block"
+    },
+    {
+      "t": "a.ytSpecButtonShapeNextHost.ytSpecButtonShapeNextOutline.ytSpecButtonShapeNextMono",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "pad": "0px 15px",
+      "radius": "20px",
+      "display": "flex"
+    },
+    {
+      "t": "span.ytAttributedStringHost.ytAttributedStringWhiteSpaceNoWrap",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "display": "inline",
+      "text": "Videos"
+    },
+    {
+      "t": "yt-touch-feedback-shape.ytSpecTouchFeedbackShapeHost.ytSpecTouchFeedbackShapeTouchResponse",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "div.ytSpecTouchFeedbackShapeStroke",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "div.ytSpecTouchFeedbackShapeFill",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgb(0, 0, 0)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "yt-light-shape.contribYtLightShapeHost.contribYtLightShapeStaticRimLightOutline.contribYtLightShapeStaticRimLight",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "radius": "20px",
+      "overflow": "hidden",
+      "display": "block"
+    },
+    {
+      "t": "a.ytSpecButtonShapeNextHost.ytSpecButtonShapeNextOutline.ytSpecButtonShapeNextMono",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "pad": "0px 15px",
+      "radius": "20px",
+      "display": "flex"
+    },
+    {
+      "t": "span.ytAttributedStringHost.ytAttributedStringWhiteSpaceNoWrap",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "display": "inline",
+      "text": "About"
+    },
+    {
+      "t": "yt-touch-feedback-shape.ytSpecTouchFeedbackShapeHost.ytSpecTouchFeedbackShapeTouchResponse",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "div.ytSpecTouchFeedbackShapeStroke",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "div.ytSpecTouchFeedbackShapeFill",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgb(0, 0, 0)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "yt-light-shape.contribYtLightShapeHost.contribYtLightShapeStaticRimLightOutline.contribYtLightShapeStaticRimLight",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "radius": "20px",
+      "overflow": "hidden",
+      "display": "block"
+    },
+    {
+      "t": "a.ytSpecButtonShapeNextHost.ytSpecButtonShapeNextOutline.ytSpecButtonShapeNextMono",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "pad": "0px 15px",
+      "radius": "20px",
+      "display": "flex"
+    },
+    {
+      "t": "div.ytSpecButtonShapeNextButtonTextContent.ytSpecButtonShapeNextElevatedContent",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "overflow": "hidden",
+      "display": "block",
+      "text": "Facebook"
+    },
+    {
+      "t": "yt-touch-feedback-shape.ytSpecTouchFeedbackShapeHost.ytSpecTouchFeedbackShapeTouchResponse",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "div.ytSpecTouchFeedbackShapeStroke",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "div.ytSpecTouchFeedbackShapeFill",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgb(0, 0, 0)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "yt-light-shape.contribYtLightShapeHost.contribYtLightShapeStaticRimLightOutline.contribYtLightShapeStaticRimLight",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "radius": "20px",
+      "overflow": "hidden",
+      "display": "block"
+    },
+    {
+      "t": "a.ytSpecButtonShapeNextHost.ytSpecButtonShapeNextOutline.ytSpecButtonShapeNextMono",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "pad": "0px 15px",
+      "radius": "20px",
+      "display": "flex"
+    },
+    {
+      "t": "div.ytSpecButtonShapeNextButtonTextContent.ytSpecButtonShapeNextElevatedContent",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "overflow": "hidden",
+      "display": "block",
+      "text": "Instagram"
+    },
+    {
+      "t": "yt-touch-feedback-shape.ytSpecTouchFeedbackShapeHost.ytSpecTouchFeedbackShapeTouchResponse",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "div.ytSpecTouchFeedbackShapeStroke",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "div.ytSpecTouchFeedbackShapeFill",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgb(0, 0, 0)",
+      "radius": "20px",
+      "display": "block"
+    },
+    {
+      "t": "yt-light-shape.contribYtLightShapeHost.contribYtLightShapeStaticRimLightOutline.contribYtLightShapeStaticRimLight",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/40px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "radius": "20px",
+      "overflow": "hidden",
+      "display": "block"
+    },
+    {
+      "t": "div#right-arrow-container.arrow-container.style-scope.ytd-video-description-infocards-section-renderer",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "400 14px/20px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgb(255, 255, 255)",
+      "radius": "50%",
+      "display": "block"
+    },
+    {
+      "t": "div.circle.style-scope.tp-yt-paper-spinner-lite",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "400 0px/20px",
+      "fam": "Roboto",
+      "color": "rgb(96, 96, 96)",
+      "radius": "50%",
+      "display": "block"
+    },
+    {
+      "t": "div.circle.style-scope.tp-yt-paper-spinner-lite",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "400 0px/20px",
+      "fam": "Roboto",
+      "color": "rgb(96, 96, 96)",
+      "radius": "50%",
+      "display": "block"
+    },
+    {
+      "t": "h2.ytShelfHeaderLayoutTitle.ytShelfHeaderLayoutTitleTypography",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "700 20px/28px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "clamp": "2",
+      "overflow": "hidden",
+      "display": "flow-root"
+    },
+    {
+      "t": "span.ytAttributedStringHost.ytAttributedStringWhiteSpacePreWrap.ytAttributedStringLinkInheritColor",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "700 20px/28px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "display": "inline",
+      "text": "Video details"
+    },
+    {
+      "t": "div.ytListItemViewModelLayoutWrapper.ytListItemViewModelContainer",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "400 14px/20px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "pad": "2px 8px",
+      "radius": "8px",
+      "display": "flex"
+    },
+    {
+      "t": "span.ytIconWrapperHost.ytListItemViewModelAccessory.ytListItemViewModelImage",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "400 14px/20px",
+      "fam": "Roboto",
+      "color": "rgb(96, 96, 96)",
+      "radius": "2px",
+      "overflow": "hidden",
+      "display": "flex"
+    },
+    {
+      "t": "span.ytAttributedStringHost.ytListItemViewModelTitle.ytListItemViewModelSingleLineTitle",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "400 14px/20px",
+      "fam": "Roboto",
+      "color": "rgb(96, 96, 96)",
+      "clamp": "1",
+      "overflow": "hidden",
+      "display": "flow-root",
+      "text": "Date"
+    },
+    {
+      "t": "span.ytAttributedStringHost.ytListItemViewModelTrailingLabel.ytListItemViewModelTrailing",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/20px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "margin": "0px 0px 0px 12px",
+      "clamp": "2",
+      "overflow": "hidden",
+      "display": "flow-root",
+      "text": "Dec 3, 2026"
+    },
+    {
+      "t": "div.ytListItemViewModelLayoutWrapper.ytListItemViewModelContainer.ytListItemViewModelNoTrailingText",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "400 14px/20px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "pad": "2px 8px",
+      "radius": "8px",
+      "display": "flex"
+    },
+    {
+      "t": "span.ytIconWrapperHost.ytListItemViewModelAccessory.ytListItemViewModelImage",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "400 14px/20px",
+      "fam": "Roboto",
+      "color": "rgb(96, 96, 96)",
+      "radius": "2px",
+      "overflow": "hidden",
+      "display": "flex"
+    },
+    {
+      "t": "span.ytAttributedStringHost.ytListItemViewModelTitle.ytListItemViewModelSingleLineTitle",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "400 14px/20px",
+      "fam": "Roboto",
+      "color": "rgb(96, 96, 96)",
+      "clamp": "1",
+      "overflow": "hidden",
+      "display": "flow-root",
+      "text": "Views"
+    },
+    {
+      "t": "yt-list-item-view-count-view-model.ytListItemViewCountViewModelHost.ytListItemViewModelAccessory.ytListItemViewModelTrailing",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/20px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "margin": "0px 0px 0px 12px",
+      "radius": "2px",
+      "clamp": "2",
+      "overflow": "hidden",
+      "display": "flow-root",
+      "text": "391,341"
+    },
+    {
+      "t": "div.ytListItemViewModelLayoutWrapper.ytListItemViewModelContainer.ytListItemViewModelNoTrailingText",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "400 14px/20px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "pad": "2px 8px",
+      "radius": "8px",
+      "display": "flex"
+    },
+    {
+      "t": "span.ytIconWrapperHost.ytListItemViewModelAccessory.ytListItemViewModelImage",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "400 14px/20px",
+      "fam": "Roboto",
+      "color": "rgb(96, 96, 96)",
+      "radius": "2px",
+      "overflow": "hidden",
+      "display": "flex"
+    },
+    {
+      "t": "span.ytAttributedStringHost.ytListItemViewModelTitle.ytListItemViewModelSingleLineTitle",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "400 14px/20px",
+      "fam": "Roboto",
+      "color": "rgb(96, 96, 96)",
+      "clamp": "1",
+      "overflow": "hidden",
+      "display": "flow-root",
+      "text": "Likes"
+    },
+    {
+      "t": "yt-list-item-like-count-view-model.ytListItemLikeCountViewModelHost.ytListItemViewModelAccessory.ytListItemViewModelTrailing",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/20px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "margin": "0px 0px 0px 12px",
+      "radius": "2px",
+      "clamp": "2",
+      "overflow": "hidden",
+      "display": "flow-root",
+      "text": "7,895"
+    },
+    {
+      "t": "div.ytListItemViewModelLayoutWrapper.ytListItemViewModelContainer.ytListItemViewModelTappable",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "400 14px/20px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "pad": "2px 8px",
+      "radius": "8px",
+      "display": "flex"
+    },
+    {
+      "t": "span.ytIconWrapperHost.ytListItemViewModelAccessory.ytListItemViewModelImage",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "400 14px/20px",
+      "fam": "Roboto",
+      "color": "rgb(96, 96, 96)",
+      "radius": "2px",
+      "overflow": "hidden",
+      "display": "flex"
+    },
+    {
+      "t": "span.ytAttributedStringHost.ytListItemViewModelTitle.ytListItemViewModelSingleLineTitle",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "400 14px/20px",
+      "fam": "Roboto",
+      "color": "rgb(96, 96, 96)",
+      "clamp": "1",
+      "overflow": "hidden",
+      "display": "flow-root",
+      "text": "How this was made"
+    },
+    {
+      "t": "span.ytAttributedStringHost.ytListItemViewModelTrailingLabel.ytListItemViewModelTrailing",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/20px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "margin": "0px 0px 0px 12px",
+      "clamp": "2",
+      "overflow": "hidden",
+      "display": "flow-root"
+    },
+    {
+      "t": "a.ytAttributedStringLink.ytAttributedStringLinkCallToActionColor",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/20px",
+      "fam": "Roboto",
+      "color": "rgb(19, 19, 19)",
+      "display": "inline",
+      "text": "Auto-dubbed"
+    },
+    {
+      "t": "tp-yt-paper-button#collapse.button.style-scope.ytd-text-inline-expander",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "500 14px/20px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "margin": "20px 0px 0px",
+      "radius": "3px",
+      "display": "none",
+      "text": "Show less"
+    },
+    {
+      "t": "div.stroke.style-scope.yt-interaction",
+      "box": [
+        996,
+        104,
+        16,
+        730.25
+      ],
+      "font": "400 14px/20px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "radius": "12px",
+      "display": "block"
+    },
+    {
+      "t": "div.fill.style-scope.yt-interaction",
+      "box": [
+        996,
+        104,
+        16,
+        730.25
+      ],
+      "font": "400 14px/20px",
+      "fam": "Roboto",
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgb(0, 0, 0)",
+      "radius": "12px",
+      "display": "block"
+    }
+  ],
+  "deep": null
+}

@@ -137,12 +137,30 @@ fly machine start
 
 ## 7. Updating
 
+**`git push` does not deploy.** Fly has no automatic link to your repository —
+pushing to GitHub only updates the source. To ship a change:
+
 ```bash
-git pull
-fly deploy --ha=false
+git push                       # or just commit locally
+fly deploy --ha=false          # this is what actually deploys
 ```
 
-Migrations run automatically on boot.
+Migrations run automatically on boot, and the volume (your data) is untouched by
+a deploy.
+
+To make pushes deploy automatically, add a GitHub Actions workflow that runs
+`flyctl deploy --ha=false` on push to `main`, with a `FLY_API_TOKEN` secret from
+`fly tokens create deploy`.
+
+**What needs a deploy, and what does not:**
+
+| Change | Deploy needed? |
+| --- | --- |
+| Settings in the app — strictness, interests, muted topics, language | **No.** These are database rows; they take effect immediately. |
+| Subscribing, liking, saving, feedback | **No.** Same. |
+| Code, styling, ranking rules, new pages | Yes — `fly deploy --ha=false` |
+| Environment variables | No deploy, but `fly secrets set` restarts the machine |
+| `fly.toml` (machine size, regions) | Only when the value changes, e.g. `fly scale vm` |
 
 ## 8. Controlling cost
 

@@ -1,0 +1,1110 @@
+{
+  "darkHome": {
+    "theme": "dark",
+    "samples": {
+      "cardTitle": {
+        "tag": "a",
+        "cls": "ytLockupMetadataViewModelTitle",
+        "box": [
+          309.36,
+          22,
+          697.33,
+          357.98
+        ],
+        "color": "rgb(241, 241, 241)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "font": "500 16px/22px",
+        "pad": "0px 24px 0px 0px",
+        "margin": "0px",
+        "border": "0px none rgb(241, 241, 241)",
+        "opacity": "1",
+        "fill": "rgb(0, 0, 0)",
+        "text": "The Europa Concept (Full Documentary)"
+      },
+      "cardMetaText": {
+        "tag": "span",
+        "cls": "ytAttributedStringHost ytContentMetadataViewModelMetadataText ytAttrib",
+        "box": [
+          36.7,
+          20,
+          697.33,
+          381.98
+        ],
+        "color": "rgb(170, 170, 170)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "font": "400 14px/20px",
+        "pad": "0px",
+        "margin": "0px",
+        "border": "0px none rgb(170, 170, 170)",
+        "opacity": "1",
+        "fill": "rgb(0, 0, 0)",
+        "text": "NASA"
+      },
+      "guideEntryTitle": {
+        "tag": "yt-formatted-string",
+        "cls": "title style-scope ytd-guide-entry-renderer",
+        "box": [
+          132,
+          20,
+          72,
+          78
+        ],
+        "color": "rgb(241, 241, 241)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "font": "500 14px/20px",
+        "pad": "0px",
+        "margin": "0px",
+        "border": "0px none rgb(241, 241, 241)",
+        "opacity": "1",
+        "fill": "rgb(0, 0, 0)",
+        "text": "Home"
+      },
+      "guideActiveEntry": {
+        "tag": "ytd-guide-entry-renderer",
+        "cls": "style-scope ytd-guide-section-renderer",
+        "box": [
+          204,
+          40,
+          12,
+          68
+        ],
+        "color": "rgb(0, 0, 0)",
+        "bg": "rgba(255, 255, 255, 0.1)",
+        "radius": "10px",
+        "font": "400 10px/normal",
+        "pad": "0px",
+        "margin": "0px",
+        "border": "0px none rgb(0, 0, 0)",
+        "opacity": "1",
+        "fill": "rgb(0, 0, 0)",
+        "text": "Home"
+      },
+      "guideActiveFill": {
+        "tag": "div",
+        "cls": "fill style-scope yt-interaction",
+        "box": [
+          204,
+          40,
+          12,
+          68
+        ],
+        "color": "rgb(0, 0, 0)",
+        "bg": "rgb(255, 255, 255)",
+        "radius": "0px",
+        "font": "400 10px/normal",
+        "pad": "0px",
+        "margin": "0px",
+        "border": "0px none rgb(0, 0, 0)",
+        "opacity": "0",
+        "fill": "rgb(0, 0, 0)",
+        "text": ""
+      },
+      "chipSelected": {
+        "tag": "yt-chip-cloud-chip-renderer",
+        "cls": "style-scope ytd-feed-filter-chip-bar-renderer iron-selected",
+        "box": [
+          40.42,
+          32,
+          264,
+          68
+        ],
+        "color": "rgb(0, 0, 0)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "font": "400 10px/normal",
+        "pad": "0px",
+        "margin": "12px 12px 12px 0px",
+        "border": "0px none rgb(0, 0, 0)",
+        "opacity": "1",
+        "fill": "rgb(0, 0, 0)",
+        "text": "All"
+      },
+      "chipUnselected": {
+        "tag": "div",
+        "cls": "ytChipShapeChip ytChipShapeInactive ytChipShapeOnlyTextPadding",
+        "box": [
+          99.47,
+          32,
+          316.42,
+          68
+        ],
+        "color": "rgb(241, 241, 241)",
+        "bg": "rgba(255, 255, 255, 0.1)",
+        "radius": "8px",
+        "font": "500 14px/20px",
+        "pad": "0px 12px",
+        "margin": "0px",
+        "border": "0px none rgb(241, 241, 241)",
+        "opacity": "1",
+        "fill": "rgb(0, 0, 0)",
+        "text": "Outer space"
+      },
+      "searchInputBox": {
+        "tag": "div",
+        "cls": "ytSearchboxComponentInputBox",
+        "box": [
+          536,
+          40,
+          402,
+          8
+        ],
+        "color": "rgb(241, 241, 241)",
+        "bg": "rgb(33, 33, 33)",
+        "radius": "40px 0px 0px 40px",
+        "font": "400 10px/normal",
+        "pad": "0px 4px 0px 16px",
+        "margin": "0px 0px 0px 32px",
+        "border": "",
+        "opacity": "1",
+        "fill": "rgb(0, 0, 0)",
+        "text": ""
+      },
+      "searchButton": {
+        "tag": "button",
+        "cls": "ytSearchboxComponentSearchButton",
+        "box": [
+          64,
+          40,
+          938,
+          8
+        ],
+        "color": "rgb(241, 241, 241)",
+        "bg": "rgb(248, 248, 248)",
+        "radius": "0px 40px 40px 0px",
+        "font": "400 13.3333px/normal",
+        "pad": "0px",
+        "margin": "0px",
+        "border": "1px solid rgb(211, 211, 211)",
+        "opacity": "1",
+        "fill": "rgb(0, 0, 0)",
+        "text": ""
+      },
+      "masthead": {
+        "tag": "ytd-masthead",
+        "cls": "masthead-finish",
+        "box": [
+          1440,
+          56,
+          0,
+          0
+        ],
+        "color": "rgb(0, 0, 0)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "font": "400 10px/normal",
+        "pad": "0px",
+        "margin": "0px",
+        "border": "0px none rgb(0, 0, 0)",
+        "opacity": "1",
+        "fill": "rgb(0, 0, 0)",
+        "text": "Back Skip navigation Search Search with your voice Sign in"
+      },
+      "guide": {
+        "tag": "ytd-guide-renderer",
+        "cls": "style-scope ytd-app",
+        "box": [
+          240,
+          1127,
+          0,
+          56
+        ],
+        "color": "rgb(0, 0, 0)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "font": "400 10px/normal",
+        "pad": "0px",
+        "margin": "0px",
+        "border": "0px none rgb(0, 0, 0)",
+        "opacity": "1",
+        "fill": "rgb(0, 0, 0)",
+        "text": "Home Shorts Subscriptions You History Sign in to like videos, comment,"
+      },
+      "guideContent": {
+        "tag": "div",
+        "cls": "style-scope ytd-app",
+        "box": [
+          240,
+          844,
+          0,
+          56
+        ],
+        "color": "rgb(0, 0, 0)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "font": "400 10px/normal",
+        "pad": "0px",
+        "margin": "0px",
+        "border": "0px none rgb(0, 0, 0)",
+        "opacity": "1",
+        "fill": "rgb(0, 0, 0)",
+        "text": "Home Shorts Subscriptions You History Sign in to like videos, comment,"
+      },
+      "durationBadge": {
+        "tag": "badge-shape",
+        "cls": "ytBadgeShapeHost ytBadgeShapeAd ytBadgeShapeAdsIncludeDot ytBadgeShape",
+        "box": [
+          80.03,
+          20,
+          312,
+          405.98
+        ],
+        "color": "rgb(241, 241, 241)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "2px",
+        "font": "700 14px/20px",
+        "pad": "0px",
+        "margin": "0px",
+        "border": "0px none rgb(241, 241, 241)",
+        "opacity": "1",
+        "fill": "rgb(0, 0, 0)",
+        "text": "Sponsored"
+      },
+      "scrollbarThumb": {
+        "tag": "div",
+        "cls": "style-scope ytd-app",
+        "box": [
+          240,
+          844,
+          0,
+          56
+        ],
+        "color": "rgb(0, 0, 0)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "font": "400 10px/normal",
+        "pad": "0px",
+        "margin": "0px",
+        "border": "0px none rgb(0, 0, 0)",
+        "opacity": "1",
+        "fill": "rgb(0, 0, 0)",
+        "text": "Home Shorts Subscriptions You History Sign in to like videos, comment,"
+      }
+    },
+    "rootBg": "rgb(15, 15, 15)",
+    "appBg": "rgb(15, 15, 15)",
+    "bodyBg": "rgba(0, 0, 0, 0)",
+    "bodyColor": "rgb(0, 0, 0)"
+  },
+  "watchDetail": {
+    "subscribe": {
+      "tag": "div",
+      "cls": "style-scope ytd-watch-metadata",
+      "box": [
+        94.55,
+        40,
+        195.22,
+        677.25
+      ],
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "0px",
+      "font": "400 10px/normal",
+      "pad": "0px",
+      "margin": "0px",
+      "border": "0px none rgb(15, 15, 15)",
+      "opacity": "1",
+      "fill": "rgb(0, 0, 0)",
+      "text": "Subscribe Subscribed"
+    },
+    "subscribeChain": [
+      {
+        "tag": "button",
+        "cls": "ytSpecButtonShapeNextHost ytSpecButtonShapeNextFilled ytSpec",
+        "bg": "rgb(15, 15, 15)",
+        "color": "rgb(241, 241, 241)",
+        "radius": "20px",
+        "opacity": "1",
+        "fill": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "yt-button-shape",
+        "cls": "",
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(15, 15, 15)",
+        "radius": "0px",
+        "opacity": "1",
+        "fill": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "div",
+        "cls": "ytSmartImationsContent",
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(15, 15, 15)",
+        "radius": "0px",
+        "opacity": "1",
+        "fill": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "yt-smartimation",
+        "cls": "",
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(15, 15, 15)",
+        "radius": "0px",
+        "opacity": "1",
+        "fill": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "ytd-subscribe-button-renderer",
+        "cls": "style-scope ytd-watch-metadata",
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(15, 15, 15)",
+        "radius": "0px",
+        "opacity": "1",
+        "fill": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "div",
+        "cls": "style-scope ytd-watch-metadata",
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(15, 15, 15)",
+        "radius": "0px",
+        "opacity": "1",
+        "fill": "rgb(0, 0, 0)"
+      }
+    ],
+    "subscribeButton": {
+      "tag": "button",
+      "cls": "ytSpecButtonShapeNextHost ytSpecButtonShapeNextFilled ytSpecButtonShap",
+      "box": [
+        94.55,
+        40,
+        195.22,
+        677.25
+      ],
+      "color": "rgb(241, 241, 241)",
+      "bg": "rgb(15, 15, 15)",
+      "radius": "20px",
+      "font": "500 14px/40px",
+      "pad": "0px 16px",
+      "margin": "0px",
+      "border": "0px none rgb(241, 241, 241)",
+      "opacity": "1",
+      "fill": "rgb(0, 0, 0)",
+      "text": "Subscribe"
+    },
+    "ownerRow": {
+      "tag": "ytd-video-owner-renderer",
+      "cls": "style-scope ytd-watch-metadata",
+      "box": [
+        179.22,
+        42,
+        16,
+        676.25
+      ],
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "0px",
+      "font": "400 10px/normal",
+      "pad": "0px",
+      "margin": "0px",
+      "border": "0px none rgb(15, 15, 15)",
+      "opacity": "1",
+      "fill": "rgb(0, 0, 0)",
+      "text": "NASA NASA 15.1M subscribers"
+    },
+    "ownerAvatar": {
+      "tag": "img",
+      "cls": "style-scope yt-img-shadow",
+      "box": [
+        40,
+        40,
+        16,
+        676.25
+      ],
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "0px",
+      "font": "400 10px/normal",
+      "pad": "0px",
+      "margin": "0px",
+      "border": "0px none rgb(15, 15, 15)",
+      "opacity": "1",
+      "fill": "rgb(0, 0, 0)",
+      "text": ""
+    },
+    "ownerAvatarShadow": {
+      "tag": "yt-img-shadow",
+      "cls": "style-scope ytd-video-owner-renderer no-transition",
+      "box": [
+        40,
+        40,
+        16,
+        676.25
+      ],
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "50%",
+      "font": "400 10px/normal",
+      "pad": "0px",
+      "margin": "0px 12px 0px 0px",
+      "border": "0px none rgb(15, 15, 15)",
+      "opacity": "1",
+      "fill": "rgb(0, 0, 0)",
+      "text": ""
+    },
+    "ownerName": {
+      "tag": "a",
+      "cls": "yt-simple-endpoint style-scope yt-formatted-string",
+      "box": [
+        44,
+        22,
+        68,
+        677.25
+      ],
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "0px",
+      "font": "500 16px/22px",
+      "pad": "0px 1.6px 0px 0px",
+      "margin": "0px -1.6px 0px 0px",
+      "border": "0px none rgb(15, 15, 15)",
+      "opacity": "1",
+      "fill": "rgb(0, 0, 0)",
+      "text": "NASA"
+    },
+    "likeButton": {
+      "tag": "button",
+      "cls": "ytSpecButtonShapeNextHost ytSpecButtonShapeNextText ytSpecButtonShapeN",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "color": "rgb(255, 255, 255)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "16px",
+      "font": "500 12px/32px",
+      "pad": "0px 16px",
+      "margin": "0px",
+      "border": "0px none rgb(255, 255, 255)",
+      "opacity": "1",
+      "fill": "rgb(0, 0, 0)",
+      "text": ""
+    },
+    "dislikeButton": {
+      "tag": "button",
+      "cls": "ytSpecButtonShapeNextHost ytSpecButtonShapeNextText ytSpecButtonShapeN",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "color": "rgb(255, 255, 255)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "16px",
+      "font": "500 12px/32px",
+      "pad": "0px 24px",
+      "margin": "0px",
+      "border": "0px none rgb(255, 255, 255)",
+      "opacity": "1",
+      "fill": "rgb(0, 0, 0)",
+      "text": ""
+    },
+    "shareButton": {
+      "tag": "button",
+      "cls": "ytSpecButtonShapeNextHost ytSpecButtonShapeNextText ytSpecButtonShapeN",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "color": "rgb(255, 255, 255)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "16px",
+      "font": "500 12px/32px",
+      "pad": "0px 24px",
+      "margin": "0px",
+      "border": "0px none rgb(255, 255, 255)",
+      "opacity": "1",
+      "fill": "rgb(0, 0, 0)",
+      "text": ""
+    },
+    "saveButton": {
+      "tag": "button",
+      "cls": "ytSpecButtonShapeNextHost ytSpecButtonShapeNextTonal ytSpecButtonShape",
+      "box": [
+        40,
+        40,
+        924,
+        679.25
+      ],
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgba(0, 0, 0, 0.05)",
+      "radius": "20px",
+      "font": "500 14px/40px",
+      "pad": "0px 16px",
+      "margin": "0px",
+      "border": "0px none rgb(15, 15, 15)",
+      "opacity": "1",
+      "fill": "rgb(0, 0, 0)",
+      "text": ""
+    },
+    "moreButton": {
+      "tag": "button",
+      "cls": "ytSpecButtonShapeNextHost ytSpecButtonShapeNextText ytSpecButtonShapeN",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "color": "rgb(255, 255, 255)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "16px",
+      "font": "500 12px/32px",
+      "pad": "0px 24px",
+      "margin": "0px",
+      "border": "0px none rgb(255, 255, 255)",
+      "opacity": "1",
+      "fill": "rgb(0, 0, 0)",
+      "text": ""
+    },
+    "actionRow": {
+      "tag": "div",
+      "cls": "style-scope ytd-watch-metadata",
+      "box": [
+        690.23,
+        36,
+        321.77,
+        679.25
+      ],
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "0px",
+      "font": "400 10px/normal",
+      "pad": "0px",
+      "margin": "0px",
+      "border": "0px none rgb(15, 15, 15)",
+      "opacity": "1",
+      "fill": "rgb(0, 0, 0)",
+      "text": "7.9K Download"
+    },
+    "descExpander": {
+      "tag": "ytd-text-inline-expander",
+      "cls": "style-scope ytd-watch-metadata",
+      "box": [
+        972,
+        60,
+        28,
+        762.25
+      ],
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "0px",
+      "font": "400 14px/20px",
+      "pad": "0px",
+      "margin": "0px",
+      "border": "0px none rgb(15, 15, 15)",
+      "opacity": "1",
+      "fill": "rgb(0, 0, 0)",
+      "text": "What mysteries lie within Jupiter's moon, Europa? Our Europa Clipper s"
+    },
+    "descInner": {
+      "tag": "ytd-text-inline-expander",
+      "cls": "style-scope ytd-watch-metadata",
+      "box": [
+        972,
+        60,
+        28,
+        762.25
+      ],
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "0px",
+      "font": "400 14px/20px",
+      "pad": "0px",
+      "margin": "0px",
+      "border": "0px none rgb(15, 15, 15)",
+      "opacity": "1",
+      "fill": "rgb(0, 0, 0)",
+      "text": "What mysteries lie within Jupiter's moon, Europa? Our Europa Clipper s"
+    },
+    "descInfoRow": {
+      "tag": "div",
+      "cls": "style-scope ytd-watch-info-text",
+      "box": [
+        972,
+        20,
+        28,
+        742.25
+      ],
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "0px",
+      "font": "500 14px/20px",
+      "pad": "0px",
+      "margin": "0px",
+      "border": "0px none rgb(15, 15, 15)",
+      "opacity": "1",
+      "fill": "rgb(0, 0, 0)",
+      "text": "399K views 2d ago"
+    },
+    "viewCount": {
+      "tag": "div",
+      "cls": "style-scope ytd-watch-info-text",
+      "box": [
+        0,
+        20,
+        28,
+        742.25
+      ],
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "0px",
+      "font": "500 14px/20px",
+      "pad": "0px",
+      "margin": "0px",
+      "border": "0px none rgb(15, 15, 15)",
+      "opacity": "1",
+      "fill": "rgb(0, 0, 0)",
+      "text": ""
+    },
+    "comments": {
+      "tag": "ytd-comments",
+      "cls": "style-scope ytd-watch-flexy",
+      "box": [
+        996,
+        52,
+        16,
+        858.25
+      ],
+      "color": "rgb(0, 0, 0)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "0px",
+      "font": "400 10px/normal",
+      "pad": "0px",
+      "margin": "0px",
+      "border": "0px none rgb(0, 0, 0)",
+      "opacity": "1",
+      "fill": "rgb(0, 0, 0)",
+      "text": "Comments are turned off. Learn more"
+    },
+    "commentsHeader": null,
+    "commentsBody": {
+      "tag": "div",
+      "cls": " style-scope ytd-item-section-renderer style-scope ytd-item-section-re",
+      "box": [
+        996,
+        52,
+        16,
+        858.25
+      ],
+      "color": "rgb(0, 0, 0)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "0px",
+      "font": "400 10px/normal",
+      "pad": "0px",
+      "margin": "0px",
+      "border": "0px none rgb(0, 0, 0)",
+      "opacity": "1",
+      "fill": "rgb(0, 0, 0)",
+      "text": "Comments are turned off. Learn more"
+    },
+    "commentsAnyText": "Comments are turned off. Learn more",
+    "chatOrUpNext": {
+      "tag": "div",
+      "cls": "style-scope ytd-watch-flexy",
+      "box": [
+        412,
+        3016.38,
+        1028,
+        56
+      ],
+      "color": "rgb(0, 0, 0)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "0px",
+      "font": "400 10px/normal",
+      "pad": "12px 16px 0px 0px",
+      "margin": "0px",
+      "border": "0px none rgb(0, 0, 0)",
+      "opacity": "1",
+      "fill": "rgb(0, 0, 0)",
+      "text": "In this video Transcript The Europa Concept (Full Documentary) NASA NA"
+    },
+    "upNextLockup": {
+      "tag": "yt-lockup-view-model",
+      "cls": "",
+      "box": [
+        396,
+        139.22,
+        1028,
+        68
+      ],
+      "color": "rgb(0, 0, 0)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "0px",
+      "font": "400 10px/normal",
+      "pad": "0px",
+      "margin": "0px",
+      "border": "0px none rgb(0, 0, 0)",
+      "opacity": "1",
+      "fill": "rgb(0, 0, 0)",
+      "text": "56:46JPL and the Space Age: Triumph at Saturn (Part I)NASA Jet Propuls"
+    },
+    "upNextTitle": {
+      "tag": "a",
+      "cls": "ytLockupMetadataViewModelTitle",
+      "box": [
+        136.5,
+        60,
+        1287.5,
+        68
+      ],
+      "color": "rgb(15, 15, 15)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "0px",
+      "font": "500 14px/20px",
+      "pad": "0px",
+      "margin": "0px",
+      "border": "0px none rgb(15, 15, 15)",
+      "opacity": "1",
+      "fill": "rgb(0, 0, 0)",
+      "text": "JPL and the Space Age: Triumph at Saturn (Part I)"
+    },
+    "upNextMeta": {
+      "tag": "span",
+      "cls": "ytAttributedStringHost ytContentMetadataViewModelMetadataText ytConten",
+      "box": [
+        118.5,
+        18,
+        1287.5,
+        130
+      ],
+      "color": "rgb(96, 96, 96)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "0px",
+      "font": "400 12px/18px",
+      "pad": "0px",
+      "margin": "0px",
+      "border": "0px none rgb(96, 96, 96)",
+      "opacity": "1",
+      "fill": "rgb(0, 0, 0)",
+      "text": "NASA Jet Propulsion Laboratory"
+    },
+    "upNextThumb": {
+      "tag": "yt-thumbnail-view-model",
+      "cls": "",
+      "box": [
+        247.5,
+        139.22,
+        1028,
+        68
+      ],
+      "color": "rgb(0, 0, 238)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "8px",
+      "font": "400 10px/normal",
+      "pad": "139.219px 0px 0px",
+      "margin": "0px",
+      "border": "0px none rgb(0, 0, 238)",
+      "opacity": "1",
+      "fill": "rgb(0, 0, 0)",
+      "text": "56:46"
+    },
+    "upNextCount": 20,
+    "secondaryHtmlHead": "<div id=\"panels\" class=\"style-scope ytd-watch-flexy panels-transitioning\"><ytd-engagement-panel-section-list-renderer class=\"style-scope ytd-watch-flexy\" match-content-theme=\"\" visibility=\"ENGAGEMENT_PANEL_VISIBILITY_HIDDEN\" target-id=\"PAmodern_transcript_view\"><!--css-build:shady--><!--css_build_scope:ytd-engagement-panel-section-list-renderer--><!--css_build_styles:video.youtube.src.web.polymer."
+  },
+  "historyDetail": {
+    "mainText": "Clear all watch history | Pause watch history | Clear all search history | Pause search history | Keep track of what you watch | Watch history isn't viewable when signed out. Learn more | Sign in",
+    "promo": null,
+    "promoTitleText": null,
+    "emptyMessage": null,
+    "promoHtml": null,
+    "titles": []
+  },
+  "lightHome": {
+    "theme": "dark",
+    "samples": {
+      "cardTitle": {
+        "tag": "a",
+        "cls": "ytLockupMetadataViewModelTitle",
+        "box": [
+          309.36,
+          22,
+          697.33,
+          357.98
+        ],
+        "color": "rgb(15, 15, 15)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "font": "500 16px/22px",
+        "pad": "0px 24px 0px 0px",
+        "margin": "0px",
+        "border": "0px none rgb(15, 15, 15)",
+        "opacity": "1",
+        "fill": "rgb(0, 0, 0)",
+        "text": "The Europa Concept (Full Documentary)"
+      },
+      "cardMetaText": {
+        "tag": "span",
+        "cls": "ytAttributedStringHost ytContentMetadataViewModelMetadataText ytAttrib",
+        "box": [
+          36.7,
+          20,
+          697.33,
+          381.98
+        ],
+        "color": "rgb(96, 96, 96)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "font": "400 14px/20px",
+        "pad": "0px",
+        "margin": "0px",
+        "border": "0px none rgb(96, 96, 96)",
+        "opacity": "1",
+        "fill": "rgb(0, 0, 0)",
+        "text": "NASA"
+      },
+      "guideEntryTitle": {
+        "tag": "yt-formatted-string",
+        "cls": "title style-scope ytd-guide-entry-renderer",
+        "box": [
+          132,
+          20,
+          72,
+          78
+        ],
+        "color": "rgb(15, 15, 15)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "font": "500 14px/20px",
+        "pad": "0px",
+        "margin": "0px",
+        "border": "0px none rgb(15, 15, 15)",
+        "opacity": "1",
+        "fill": "rgb(0, 0, 0)",
+        "text": "Home"
+      },
+      "guideActiveEntry": {
+        "tag": "ytd-guide-entry-renderer",
+        "cls": "style-scope ytd-guide-section-renderer",
+        "box": [
+          204,
+          40,
+          12,
+          68
+        ],
+        "color": "rgb(0, 0, 0)",
+        "bg": "rgba(0, 0, 0, 0.05)",
+        "radius": "10px",
+        "font": "400 10px/normal",
+        "pad": "0px",
+        "margin": "0px",
+        "border": "0px none rgb(0, 0, 0)",
+        "opacity": "1",
+        "fill": "rgb(0, 0, 0)",
+        "text": "Home"
+      },
+      "guideActiveFill": {
+        "tag": "div",
+        "cls": "fill style-scope yt-interaction",
+        "box": [
+          204,
+          40,
+          12,
+          68
+        ],
+        "color": "rgb(0, 0, 0)",
+        "bg": "rgb(0, 0, 0)",
+        "radius": "0px",
+        "font": "400 10px/normal",
+        "pad": "0px",
+        "margin": "0px",
+        "border": "0px none rgb(0, 0, 0)",
+        "opacity": "0",
+        "fill": "rgb(0, 0, 0)",
+        "text": ""
+      },
+      "chipSelected": {
+        "tag": "yt-chip-cloud-chip-renderer",
+        "cls": "style-scope ytd-feed-filter-chip-bar-renderer iron-selected",
+        "box": [
+          40.42,
+          32,
+          264,
+          68
+        ],
+        "color": "rgb(0, 0, 0)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "font": "400 10px/normal",
+        "pad": "0px",
+        "margin": "12px 12px 12px 0px",
+        "border": "0px none rgb(0, 0, 0)",
+        "opacity": "1",
+        "fill": "rgb(0, 0, 0)",
+        "text": "All"
+      },
+      "chipUnselected": {
+        "tag": "div",
+        "cls": "ytChipShapeChip ytChipShapeInactive ytChipShapeOnlyTextPadding",
+        "box": [
+          99.47,
+          32,
+          316.42,
+          68
+        ],
+        "color": "rgb(15, 15, 15)",
+        "bg": "rgba(0, 0, 0, 0.05)",
+        "radius": "8px",
+        "font": "500 14px/20px",
+        "pad": "0px 12px",
+        "margin": "0px",
+        "border": "0px none rgb(15, 15, 15)",
+        "opacity": "1",
+        "fill": "rgb(0, 0, 0)",
+        "text": "Outer space"
+      },
+      "searchInputBox": {
+        "tag": "div",
+        "cls": "ytSearchboxComponentInputBox",
+        "box": [
+          536,
+          40,
+          402,
+          8
+        ],
+        "color": "rgb(15, 15, 15)",
+        "bg": "rgb(255, 255, 255)",
+        "radius": "40px 0px 0px 40px",
+        "font": "400 10px/normal",
+        "pad": "0px 4px 0px 16px",
+        "margin": "0px 0px 0px 32px",
+        "border": "",
+        "opacity": "1",
+        "fill": "rgb(0, 0, 0)",
+        "text": ""
+      },
+      "searchButton": {
+        "tag": "button",
+        "cls": "ytSearchboxComponentSearchButton",
+        "box": [
+          64,
+          40,
+          938,
+          8
+        ],
+        "color": "rgb(15, 15, 15)",
+        "bg": "rgb(248, 248, 248)",
+        "radius": "0px 40px 40px 0px",
+        "font": "400 13.3333px/normal",
+        "pad": "0px",
+        "margin": "0px",
+        "border": "1px solid rgb(211, 211, 211)",
+        "opacity": "1",
+        "fill": "rgb(0, 0, 0)",
+        "text": ""
+      },
+      "masthead": {
+        "tag": "ytd-masthead",
+        "cls": "masthead-finish",
+        "box": [
+          1440,
+          56,
+          0,
+          0
+        ],
+        "color": "rgb(0, 0, 0)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "font": "400 10px/normal",
+        "pad": "0px",
+        "margin": "0px",
+        "border": "0px none rgb(0, 0, 0)",
+        "opacity": "1",
+        "fill": "rgb(0, 0, 0)",
+        "text": "Back Skip navigation Search Search with your voice Sign in"
+      },
+      "guide": {
+        "tag": "ytd-guide-renderer",
+        "cls": "style-scope ytd-app",
+        "box": [
+          240,
+          1127,
+          0,
+          56
+        ],
+        "color": "rgb(0, 0, 0)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "font": "400 10px/normal",
+        "pad": "0px",
+        "margin": "0px",
+        "border": "0px none rgb(0, 0, 0)",
+        "opacity": "1",
+        "fill": "rgb(0, 0, 0)",
+        "text": "Home Shorts Subscriptions You History Sign in to like videos, comment,"
+      },
+      "guideContent": {
+        "tag": "div",
+        "cls": "style-scope ytd-app",
+        "box": [
+          240,
+          844,
+          0,
+          56
+        ],
+        "color": "rgb(0, 0, 0)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "font": "400 10px/normal",
+        "pad": "0px",
+        "margin": "0px",
+        "border": "0px none rgb(0, 0, 0)",
+        "opacity": "1",
+        "fill": "rgb(0, 0, 0)",
+        "text": "Home Shorts Subscriptions You History Sign in to like videos, comment,"
+      },
+      "durationBadge": {
+        "tag": "badge-shape",
+        "cls": "ytBadgeShapeHost ytBadgeShapeAd ytBadgeShapeAdsIncludeDot ytBadgeShape",
+        "box": [
+          80.03,
+          20,
+          312,
+          405.98
+        ],
+        "color": "rgb(15, 15, 15)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "2px",
+        "font": "700 14px/20px",
+        "pad": "0px",
+        "margin": "0px",
+        "border": "0px none rgb(15, 15, 15)",
+        "opacity": "1",
+        "fill": "rgb(0, 0, 0)",
+        "text": "Sponsored"
+      },
+      "scrollbarThumb": {
+        "tag": "div",
+        "cls": "style-scope ytd-app",
+        "box": [
+          240,
+          844,
+          0,
+          56
+        ],
+        "color": "rgb(0, 0, 0)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "font": "400 10px/normal",
+        "pad": "0px",
+        "margin": "0px",
+        "border": "0px none rgb(0, 0, 0)",
+        "opacity": "1",
+        "fill": "rgb(0, 0, 0)",
+        "text": "Home Shorts Subscriptions You History Sign in to like videos, comment,"
+      }
+    },
+    "rootBg": "rgb(255, 255, 255)",
+    "appBg": "rgb(255, 255, 255)",
+    "bodyBg": "rgba(0, 0, 0, 0)",
+    "bodyColor": "rgb(0, 0, 0)"
+  }
+}

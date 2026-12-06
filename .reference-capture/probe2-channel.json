@@ -1,0 +1,1744 @@
+{
+  "href": "https://www.youtube.com/@NASA/videos",
+  "title": "NASA - YouTube",
+  "watchIds": [
+    "Lbnb_HZP9io",
+    "TQUqnOtUC_M",
+    "224QFgY9PTM",
+    "K8DG7LUTbaM",
+    "eXrd5sNdacA",
+    "hQsM8aYR5mw",
+    "61S764A-TKo",
+    "Zezt6EsG9WE",
+    "5b3n-u_0QAI",
+    "ErAqN6gXqZQ",
+    "IwZVXmQdX1E",
+    "90Kgw_SvK4w"
+  ],
+  "shortIds": [],
+  "outline": {
+    "searchbox": {
+      "tag": "yt-searchbox",
+      "cls": "ytSearchboxComponentHost ytSearchboxComponentDesktop ytd-masthead ytSearchboxComponentHost",
+      "box": [
+        640,
+        40,
+        366,
+        8
+      ],
+      "display": "flex",
+      "pad": "0px 4px",
+      "margin": "0px 0px 0px 40px",
+      "color": "rgb(15, 15, 15)",
+      "kids": [
+        {
+          "tag": "input",
+          "cls": "ytSearchboxComponentHiddenFileInput",
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "display": "none",
+          "color": "rgb(15, 15, 15)",
+          "font": "400 13.3333px/normal"
+        },
+        {
+          "tag": "div",
+          "cls": "ytSearchboxComponentInputWrapper",
+          "box": [
+            632,
+            40,
+            370,
+            8
+          ],
+          "display": "block",
+          "color": "rgb(15, 15, 15)",
+          "kids": [
+            {
+              "tag": "div",
+              "cls": "ytSearchboxComponentInputContainer",
+              "box": [
+                632,
+                40,
+                370,
+                8
+              ],
+              "display": "flex",
+              "color": "rgb(15, 15, 15)",
+              "kids": [
+                {
+                  "tag": "div",
+                  "cls": "ytSearchboxComponentInputBox",
+                  "box": [
+                    536,
+                    40,
+                    402,
+                    8
+                  ],
+                  "display": "flex",
+                  "pad": "0px 4px 0px 16px",
+                  "margin": "0px 0px 0px 32px",
+                  "bg": "rgb(255, 255, 255)",
+                  "color": "rgb(15, 15, 15)",
+                  "radius": "40px 0px 0px 40px",
+                  "kids": [
+                    {
+                      "tag": "form",
+                      "cls": "ytSearchboxComponentSearchForm",
+                      "box": [
+                        515,
+                        24,
+                        419,
+                        16
+                      ],
+                      "display": "flex",
+                      "color": "rgb(15, 15, 15)",
+                      "kids": [
+                        {
+                          "tag": "input",
+                          "cls": "ytSearchboxComponentInput yt-searchbox-input title",
+                          "box": [
+                            515,
+                            24,
+                            419,
+                            16
+                          ],
+                          "display": "block",
+                          "pad": "1px 0px",
+                          "color": "rgb(15, 15, 15)",
+                          "font": "400 16px/22px"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "button",
+                  "cls": "ytSearchboxComponentSearchButton",
+                  "box": [
+                    64,
+                    40,
+                    938,
+                    8
+                  ],
+                  "display": "block",
+                  "bg": "rgb(248, 248, 248)",
+                  "color": "rgb(15, 15, 15)",
+                  "radius": "0px 40px 40px 0px",
+                  "font": "400 13.3333px/normal",
+                  "border": "1px solid rgb(211, 211, 211)",
+                  "kids": [
+                    {
+                      "tag": "span",
+                      "cls": "ytIconWrapperHost",
+                      "box": [
+                        24,
+                        24,
+                        958,
+                        16
+                      ],
+                      "display": "inline-flex",
+                      "color": "rgb(15, 15, 15)",
+                      "font": "400 13.3333px/normal",
+                      "kids": [
+                        {
+                          "tag": "span",
+                          "cls": "yt-icon-shape ytSpecIconShapeHost",
+                          "box": [
+                            24,
+                            24,
+                            958,
+                            16
+                          ],
+                          "display": "flex",
+                          "color": "rgb(15, 15, 15)",
+                          "font": "400 13.3333px/normal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "id": "i0",
+          "cls": "ytSearchboxComponentSuggestionsContainer ytSearchboxComponentSuggestionsContainerScrollabl",
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "display": "none",
+          "pad": "8px 0px",
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(15, 15, 15)",
+          "radius": "12px"
+        }
+      ]
+    },
+    "masthead": {
+      "tag": "ytd-masthead",
+      "id": "masthead",
+      "cls": "masthead-finish",
+      "box": [
+        1440,
+        56,
+        0,
+        0
+      ],
+      "display": "block",
+      "color": "rgb(0, 0, 0)",
+      "kids": [
+        {
+          "tag": "iron-media-query",
+          "cls": "style-scope ytd-masthead",
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "display": "none",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "tag": "div",
+          "id": "ticker",
+          "cls": "style-scope ytd-masthead",
+          "box": [
+            1440,
+            0,
+            0,
+            0
+          ],
+          "display": "block",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "tag": "div",
+          "id": "interstitial",
+          "cls": "style-scope ytd-masthead",
+          "box": [
+            1440,
+            0,
+            0,
+            0
+          ],
+          "display": "block",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "tag": "div",
+          "id": "background",
+          "cls": "style-scope ytd-masthead",
+          "box": [
+            1440,
+            56,
+            0,
+            0
+          ],
+          "display": "block",
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "tag": "div",
+          "id": "container",
+          "cls": "style-scope ytd-masthead",
+          "box": [
+            1440,
+            56,
+            0,
+            0
+          ],
+          "display": "flex",
+          "pad": "0px 16px",
+          "color": "rgb(0, 0, 0)",
+          "kids": [
+            {
+              "tag": "div",
+              "id": "start",
+              "cls": "style-scope ytd-masthead",
+              "box": [
+                169,
+                56,
+                16,
+                0
+              ],
+              "display": "flex",
+              "color": "rgb(0, 0, 0)",
+              "kids": [
+                {
+                  "tag": "yt-icon-button",
+                  "id": "back-button",
+                  "cls": "style-scope ytd-masthead",
+                  "box": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "display": "none",
+                  "pad": "8px",
+                  "margin": "0px 8px 0px 0px",
+                  "color": "rgb(15, 15, 15)",
+                  "font": "400 0px/normal"
+                },
+                {
+                  "tag": "tp-yt-paper-tooltip",
+                  "id": "back-button-tooltip",
+                  "cls": "style-scope ytd-masthead",
+                  "box": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "display": "none",
+                  "color": "rgb(0, 0, 0)"
+                },
+                {
+                  "tag": "yt-icon-button",
+                  "id": "guide-button",
+                  "cls": "style-scope ytd-masthead",
+                  "box": [
+                    40,
+                    40,
+                    16,
+                    8
+                  ],
+                  "display": "block",
+                  "pad": "8px",
+                  "color": "rgb(15, 15, 15)",
+                  "font": "400 0px/normal"
+                },
+                {
+                  "tag": "ytd-topbar-logo-renderer",
+                  "id": "logo",
+                  "cls": "style-scope ytd-masthead",
+                  "box": [
+                    129,
+                    56,
+                    56,
+                    0
+                  ],
+                  "display": "flex",
+                  "color": "rgb(0, 0, 0)"
+                },
+                {
+                  "tag": "div",
+                  "id": "skip-navigation",
+                  "cls": "style-scope ytd-masthead",
+                  "box": [
+                    127.91,
+                    40,
+                    16,
+                    -1000
+                  ],
+                  "display": "block",
+                  "bg": "rgb(255, 255, 255)",
+                  "color": "rgb(0, 0, 0)",
+                  "radius": "18px"
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "id": "center",
+              "cls": "style-scope ytd-masthead",
+              "box": [
+                732,
+                40,
+                326,
+                8
+              ],
+              "display": "flex",
+              "color": "rgb(0, 0, 0)",
+              "kids": [
+                {
+                  "tag": "yt-searchbox",
+                  "cls": "ytSearchboxComponentHost ytSearchboxComponentDesktop ytd-masthead ytSearchboxComponentHost",
+                  "box": [
+                    640,
+                    40,
+                    366,
+                    8
+                  ],
+                  "display": "flex",
+                  "pad": "0px 4px",
+                  "margin": "0px 0px 0px 40px",
+                  "color": "rgb(15, 15, 15)"
+                },
+                {
+                  "tag": "yt-icon-button",
+                  "id": "search-button-narrow",
+                  "cls": "style-scope ytd-masthead",
+                  "box": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "display": "none",
+                  "pad": "8px",
+                  "margin": "0px 8px 0px 0px",
+                  "color": "rgb(15, 15, 15)",
+                  "font": "400 0px/normal"
+                },
+                {
+                  "tag": "div",
+                  "id": "voice-search-button",
+                  "cls": "style-scope ytd-masthead",
+                  "box": [
+                    40,
+                    40,
+                    1018,
+                    8
+                  ],
+                  "display": "block",
+                  "margin": "0px 0px 0px 12px",
+                  "bg": "rgba(0, 0, 0, 0.05)",
+                  "color": "rgb(0, 0, 0)",
+                  "radius": "100px"
+                },
+                {
+                  "tag": "div",
+                  "id": "ai-companion-button",
+                  "cls": "style-scope ytd-masthead",
+                  "box": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "display": "none",
+                  "margin": "0px 12px",
+                  "color": "rgb(0, 0, 0)"
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "id": "end",
+              "cls": "style-scope ytd-masthead",
+              "box": [
+                225,
+                40,
+                1199,
+                8
+              ],
+              "display": "flex",
+              "color": "rgb(0, 0, 0)",
+              "kids": [
+                {
+                  "tag": "div",
+                  "id": "masthead-skeleton-icons",
+                  "box": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "display": "none",
+                  "color": "rgb(0, 0, 0)"
+                },
+                {
+                  "tag": "div",
+                  "id": "buttons",
+                  "cls": "style-scope ytd-masthead",
+                  "box": [
+                    152.63,
+                    40,
+                    1271.38,
+                    8
+                  ],
+                  "display": "flex",
+                  "color": "rgb(0, 0, 0)"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "richItem": {
+      "tag": "ytd-rich-item-renderer",
+      "cls": "style-scope ytd-rich-grid-renderer",
+      "box": [
+        347.33,
+        273.36,
+        295,
+        564.47
+      ],
+      "display": "block",
+      "margin": "0px 8px 32px 0px",
+      "color": "rgb(0, 0, 0)",
+      "kids": [
+        {
+          "tag": "div",
+          "id": "content",
+          "cls": "style-scope ytd-rich-item-renderer",
+          "box": [
+            347.33,
+            273.36,
+            295,
+            564.47
+          ],
+          "display": "flex",
+          "color": "rgb(0, 0, 0)",
+          "kids": [
+            {
+              "tag": "yt-lockup-view-model",
+              "box": [
+                347.33,
+                251.36,
+                295,
+                564.47
+              ],
+              "display": "flex",
+              "color": "rgb(0, 0, 0)",
+              "kids": [
+                {
+                  "tag": "div",
+                  "cls": "ytLockupViewModelHost ytLockupViewModelVertical content-id-Lbnb_HZP9io ytLockupViewModelRi",
+                  "box": [
+                    347.33,
+                    251.36,
+                    295,
+                    564.47
+                  ],
+                  "display": "flex",
+                  "color": "rgb(0, 0, 0)",
+                  "kids": [
+                    {
+                      "tag": "yt-touch-feedback-shape",
+                      "cls": "ytSpecTouchFeedbackShapeHost ytSpecTouchFeedbackShapeTouchResponse ytSpecTouchFeedbackShap",
+                      "box": [
+                        371.33,
+                        275.36,
+                        283,
+                        552.47
+                      ],
+                      "display": "block",
+                      "margin": "-12px",
+                      "color": "rgb(0, 0, 0)",
+                      "kids": [
+                        {
+                          "tag": "div",
+                          "cls": "ytSpecTouchFeedbackShapeHoverEffect",
+                          "box": [
+                            334.2,
+                            247.82,
+                            301.57,
+                            566.24
+                          ],
+                          "display": "block",
+                          "bg": "rgba(69, 118, 201, 0.13)",
+                          "color": "rgb(0, 0, 0)",
+                          "radius": "16px"
+                        },
+                        {
+                          "tag": "div",
+                          "cls": "ytSpecTouchFeedbackShapeStroke",
+                          "box": [
+                            371.33,
+                            275.36,
+                            283,
+                            552.47
+                          ],
+                          "display": "block",
+                          "color": "rgb(0, 0, 0)",
+                          "radius": "16px",
+                          "border": "1px solid rgba(69, 118, 201, 0.13)"
+                        },
+                        {
+                          "tag": "div",
+                          "cls": "ytSpecTouchFeedbackShapeFill",
+                          "box": [
+                            371.33,
+                            275.36,
+                            283,
+                            552.47
+                          ],
+                          "display": "block",
+                          "bg": "rgba(69, 118, 201, 0.13)",
+                          "color": "rgb(0, 0, 0)",
+                          "radius": "16px"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "a",
+                      "cls": "ytLockupViewModelContentImage",
+                      "box": [
+                        347.33,
+                        207.36,
+                        295,
+                        564.47
+                      ],
+                      "display": "flex",
+                      "pad": "0px 0px 12px",
+                      "color": "rgb(0, 0, 238)",
+                      "kids": [
+                        {
+                          "tag": "yt-thumbnail-view-model",
+                          "box": [
+                            347.33,
+                            195.36,
+                            295,
+                            564.47
+                          ],
+                          "display": "block",
+                          "pad": "195.359px 0px 0px",
+                          "color": "rgb(0, 0, 238)",
+                          "radius": "12px",
+                          "kids": [
+                            {
+                              "tag": "div",
+                              "cls": "ytThumbnailViewModelImage",
+                              "box": [
+                                347.33,
+                                195.36,
+                                295,
+                                564.46
+                              ],
+                              "display": "block",
+                              "color": "rgb(0, 0, 238)"
+                            },
+                            {
+                              "tag": "yt-thumbnail-bottom-overlay-view-model",
+                              "cls": "ytThumbnailBottomOverlayViewModelHost",
+                              "box": [
+                                347.33,
+                                28,
+                                295,
+                                731.83
+                              ],
+                              "display": "flex",
+                              "color": "rgb(0, 0, 238)"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "div",
+                      "cls": "ytLockupViewModelMetadata",
+                      "box": [
+                        347.33,
+                        44,
+                        295,
+                        771.83
+                      ],
+                      "display": "flex",
+                      "color": "rgb(0, 0, 0)",
+                      "kids": [
+                        {
+                          "tag": "yt-lockup-metadata-view-model",
+                          "cls": "ytLockupMetadataViewModelHost ytLockupMetadataViewModelVertical ytLockupMetadataViewModelS",
+                          "box": [
+                            347.33,
+                            44,
+                            295,
+                            771.83
+                          ],
+                          "display": "flex",
+                          "color": "rgb(0, 0, 0)",
+                          "kids": [
+                            {
+                              "tag": "div",
+                              "cls": "ytLockupMetadataViewModelTextContainer",
+                              "box": [
+                                309.36,
+                                44,
+                                295,
+                                771.83
+                              ],
+                              "display": "flex",
+                              "color": "rgb(0, 0, 0)"
+                            },
+                            {
+                              "tag": "div",
+                              "cls": "ytLockupMetadataViewModelMenuButton",
+                              "box": [
+                                40,
+                                40,
+                                612.33,
+                                765.83
+                              ],
+                              "display": "block",
+                              "color": "rgb(0, 0, 0)"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "yt-interaction",
+          "id": "interaction",
+          "cls": "extended rounded-large style-scope ytd-rich-item-renderer",
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "display": "none",
+          "margin": "-4px",
+          "color": "rgb(0, 0, 0)",
+          "kids": [
+            {
+              "tag": "div",
+              "cls": "stroke style-scope yt-interaction",
+              "box": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "display": "block",
+              "color": "rgb(0, 0, 0)",
+              "radius": "12px",
+              "border": "1px solid rgb(0, 0, 0)"
+            },
+            {
+              "tag": "div",
+              "cls": "fill style-scope yt-interaction",
+              "box": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "display": "block",
+              "bg": "rgb(0, 0, 0)",
+              "color": "rgb(0, 0, 0)",
+              "radius": "12px"
+            }
+          ]
+        }
+      ]
+    },
+    "richGrid": {
+      "tag": "ytd-rich-grid-renderer",
+      "cls": "style-scope ytd-two-column-browse-results-renderer",
+      "box": [
+        1090,
+        3185.59,
+        295,
+        492.47
+      ],
+      "display": "flex",
+      "color": "rgb(0, 0, 0)",
+      "kids": [
+        {
+          "tag": "div",
+          "id": "header",
+          "cls": "style-scope ytd-rich-grid-renderer",
+          "box": [
+            1090,
+            48,
+            295,
+            492.47
+          ],
+          "display": "block",
+          "color": "rgb(0, 0, 0)",
+          "kids": [
+            {
+              "tag": "chip-bar-view-model",
+              "box": [
+                1090,
+                48,
+                295,
+                492.47
+              ],
+              "display": "flex",
+              "pad": "16px 8px 0px",
+              "color": "rgb(0, 0, 0)"
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "id": "big-yoodle",
+          "cls": "style-scope ytd-rich-grid-renderer",
+          "box": [
+            1090,
+            0,
+            295,
+            540.47
+          ],
+          "display": "block",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "tag": "div",
+          "id": "masthead-ad",
+          "cls": "style-scope ytd-rich-grid-renderer",
+          "box": [
+            1090,
+            0,
+            295,
+            540.47
+          ],
+          "display": "flex",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "tag": "div",
+          "id": "title-container",
+          "cls": "style-scope ytd-rich-grid-renderer",
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "display": "none",
+          "margin": "24px 0px 0px",
+          "color": "rgb(0, 0, 0)",
+          "kids": [
+            {
+              "tag": "div",
+              "id": "title",
+              "cls": "style-scope ytd-rich-grid-renderer",
+              "box": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "display": "flow-root",
+              "margin": "0px 24px",
+              "color": "rgb(15, 15, 15)",
+              "font": "700 20px/28px"
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "id": "contents",
+          "cls": "style-scope ytd-rich-grid-renderer",
+          "box": [
+            1090,
+            3137.59,
+            295,
+            540.47
+          ],
+          "display": "flex",
+          "pad": "24px 0px 0px",
+          "color": "rgb(0, 0, 0)",
+          "kids": [
+            {
+              "tag": "ytd-rich-item-renderer",
+              "cls": "style-scope ytd-rich-grid-renderer",
+              "box": [
+                347.33,
+                273.36,
+                295,
+                564.47
+              ],
+              "display": "block",
+              "margin": "0px 8px 32px 0px",
+              "color": "rgb(0, 0, 0)"
+            },
+            {
+              "tag": "ytd-rich-item-renderer",
+              "cls": "style-scope ytd-rich-grid-renderer",
+              "box": [
+                347.33,
+                273.36,
+                658.33,
+                564.47
+              ],
+              "display": "block",
+              "margin": "0px 8px 32px",
+              "color": "rgb(0, 0, 0)"
+            },
+            {
+              "tag": "ytd-rich-item-renderer",
+              "cls": "style-scope ytd-rich-grid-renderer",
+              "box": [
+                347.33,
+                273.36,
+                1021.66,
+                564.47
+              ],
+              "display": "block",
+              "margin": "0px 8px 32px",
+              "color": "rgb(0, 0, 0)"
+            },
+            {
+              "tag": "ytd-rich-item-renderer",
+              "cls": "style-scope ytd-rich-grid-renderer",
+              "box": [
+                347.33,
+                273.36,
+                295,
+                869.83
+              ],
+              "display": "block",
+              "margin": "0px 8px 32px 0px",
+              "color": "rgb(0, 0, 0)"
+            },
+            {
+              "tag": "ytd-rich-item-renderer",
+              "cls": "style-scope ytd-rich-grid-renderer",
+              "box": [
+                347.33,
+                273.36,
+                658.33,
+                869.83
+              ],
+              "display": "block",
+              "margin": "0px 8px 32px",
+              "color": "rgb(0, 0, 0)"
+            },
+            {
+              "tag": "ytd-rich-item-renderer",
+              "cls": "style-scope ytd-rich-grid-renderer",
+              "box": [
+                347.33,
+                273.36,
+                1021.66,
+                869.83
+              ],
+              "display": "block",
+              "margin": "0px 8px 32px",
+              "color": "rgb(0, 0, 0)"
+            },
+            {
+              "tag": "ytd-rich-item-renderer",
+              "cls": "style-scope ytd-rich-grid-renderer",
+              "box": [
+                347.33,
+                273.36,
+                295,
+                1175.19
+              ],
+              "display": "block",
+              "margin": "0px 8px 32px 0px",
+              "color": "rgb(0, 0, 0)"
+            },
+            {
+              "tag": "ytd-rich-item-renderer",
+              "cls": "style-scope ytd-rich-grid-renderer",
+              "box": [
+                347.33,
+                273.36,
+                658.33,
+                1175.19
+              ],
+              "display": "block",
+              "margin": "0px 8px 32px",
+              "color": "rgb(0, 0, 0)"
+            },
+            {
+              "tag": "ytd-rich-item-renderer",
+              "cls": "style-scope ytd-rich-grid-renderer",
+              "box": [
+                347.33,
+                273.36,
+                1021.66,
+                1175.19
+              ],
+              "display": "block",
+              "margin": "0px 8px 32px",
+              "color": "rgb(0, 0, 0)"
+            },
+            {
+              "tag": "ytd-rich-item-renderer",
+              "cls": "style-scope ytd-rich-grid-renderer",
+              "box": [
+                347.33,
+                273.36,
+                295,
+                1480.55
+              ],
+              "display": "block",
+              "margin": "0px 8px 32px 0px",
+              "color": "rgb(0, 0, 0)"
+            },
+            {
+              "tag": "ytd-rich-item-renderer",
+              "cls": "style-scope ytd-rich-grid-renderer",
+              "box": [
+                347.33,
+                273.36,
+                658.33,
+                1480.55
+              ],
+              "display": "block",
+              "margin": "0px 8px 32px",
+              "color": "rgb(0, 0, 0)"
+            },
+            {
+              "tag": "ytd-rich-item-renderer",
+              "cls": "style-scope ytd-rich-grid-renderer",
+              "box": [
+                347.33,
+                273.36,
+                1021.66,
+                1480.55
+              ],
+              "display": "block",
+              "margin": "0px 8px 32px",
+              "color": "rgb(0, 0, 0)"
+            },
+            {
+              "tag": "ytd-rich-item-renderer",
+              "cls": "style-scope ytd-rich-grid-renderer",
+              "box": [
+                347.33,
+                273.36,
+                295,
+                1785.91
+              ],
+              "display": "block",
+              "margin": "0px 8px 32px 0px",
+              "color": "rgb(0, 0, 0)"
+            },
+            {
+              "tag": "ytd-rich-item-renderer",
+              "cls": "style-scope ytd-rich-grid-renderer",
+              "box": [
+                347.33,
+                273.36,
+                658.33,
+                1785.91
+              ],
+              "display": "block",
+              "margin": "0px 8px 32px",
+              "color": "rgb(0, 0, 0)"
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "id": "reload-content",
+          "cls": "style-scope ytd-rich-grid-renderer",
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "display": "none",
+          "margin": "24px 0px 0px",
+          "color": "rgb(0, 0, 0)"
+        }
+      ]
+    },
+    "videoRenderer": null,
+    "lockup": {
+      "tag": "yt-lockup-view-model",
+      "box": [
+        347.33,
+        251.36,
+        295,
+        564.47
+      ],
+      "display": "flex",
+      "color": "rgb(0, 0, 0)",
+      "kids": [
+        {
+          "tag": "div",
+          "cls": "ytLockupViewModelHost ytLockupViewModelVertical content-id-Lbnb_HZP9io ytLockupViewModelRi",
+          "box": [
+            347.33,
+            251.36,
+            295,
+            564.47
+          ],
+          "display": "flex",
+          "color": "rgb(0, 0, 0)",
+          "kids": [
+            {
+              "tag": "yt-touch-feedback-shape",
+              "cls": "ytSpecTouchFeedbackShapeHost ytSpecTouchFeedbackShapeTouchResponse ytSpecTouchFeedbackShap",
+              "box": [
+                371.33,
+                275.36,
+                283,
+                552.47
+              ],
+              "display": "block",
+              "margin": "-12px",
+              "color": "rgb(0, 0, 0)",
+              "kids": [
+                {
+                  "tag": "div",
+                  "cls": "ytSpecTouchFeedbackShapeHoverEffect",
+                  "box": [
+                    334.2,
+                    247.82,
+                    301.57,
+                    566.24
+                  ],
+                  "display": "block",
+                  "bg": "rgba(69, 118, 201, 0.13)",
+                  "color": "rgb(0, 0, 0)",
+                  "radius": "16px"
+                },
+                {
+                  "tag": "div",
+                  "cls": "ytSpecTouchFeedbackShapeStroke",
+                  "box": [
+                    371.33,
+                    275.36,
+                    283,
+                    552.47
+                  ],
+                  "display": "block",
+                  "color": "rgb(0, 0, 0)",
+                  "radius": "16px",
+                  "border": "1px solid rgba(69, 118, 201, 0.13)"
+                },
+                {
+                  "tag": "div",
+                  "cls": "ytSpecTouchFeedbackShapeFill",
+                  "box": [
+                    371.33,
+                    275.36,
+                    283,
+                    552.47
+                  ],
+                  "display": "block",
+                  "bg": "rgba(69, 118, 201, 0.13)",
+                  "color": "rgb(0, 0, 0)",
+                  "radius": "16px"
+                }
+              ]
+            },
+            {
+              "tag": "a",
+              "cls": "ytLockupViewModelContentImage",
+              "box": [
+                347.33,
+                207.36,
+                295,
+                564.47
+              ],
+              "display": "flex",
+              "pad": "0px 0px 12px",
+              "color": "rgb(0, 0, 238)",
+              "kids": [
+                {
+                  "tag": "yt-thumbnail-view-model",
+                  "box": [
+                    347.33,
+                    195.36,
+                    295,
+                    564.47
+                  ],
+                  "display": "block",
+                  "pad": "195.359px 0px 0px",
+                  "color": "rgb(0, 0, 238)",
+                  "radius": "12px",
+                  "kids": [
+                    {
+                      "tag": "div",
+                      "cls": "ytThumbnailViewModelImage",
+                      "box": [
+                        347.33,
+                        195.36,
+                        295,
+                        564.46
+                      ],
+                      "display": "block",
+                      "color": "rgb(0, 0, 238)",
+                      "kids": [
+                        {
+                          "tag": "img",
+                          "cls": "ytCoreImageHost ytCoreImageFillParentHeight ytCoreImageFillParentWidth ytCoreImageContentM",
+                          "box": [
+                            347.33,
+                            195.36,
+                            295,
+                            564.46
+                          ],
+                          "display": "inline-block",
+                          "color": "rgb(0, 0, 238)"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "yt-thumbnail-bottom-overlay-view-model",
+                      "cls": "ytThumbnailBottomOverlayViewModelHost",
+                      "box": [
+                        347.33,
+                        28,
+                        295,
+                        731.83
+                      ],
+                      "display": "flex",
+                      "color": "rgb(0, 0, 238)",
+                      "kids": [
+                        {
+                          "tag": "div",
+                          "cls": "ytThumbnailBottomOverlayViewModelBadgeContainer ytThumbnailBottomOverlayViewModelBadgeCont",
+                          "box": [
+                            60.44,
+                            28,
+                            581.89,
+                            731.83
+                          ],
+                          "display": "flex",
+                          "pad": "0px 8px 8px 0px",
+                          "color": "rgb(0, 0, 238)"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "cls": "ytLockupViewModelMetadata",
+              "box": [
+                347.33,
+                44,
+                295,
+                771.83
+              ],
+              "display": "flex",
+              "color": "rgb(0, 0, 0)",
+              "kids": [
+                {
+                  "tag": "yt-lockup-metadata-view-model",
+                  "cls": "ytLockupMetadataViewModelHost ytLockupMetadataViewModelVertical ytLockupMetadataViewModelS",
+                  "box": [
+                    347.33,
+                    44,
+                    295,
+                    771.83
+                  ],
+                  "display": "flex",
+                  "color": "rgb(0, 0, 0)",
+                  "kids": [
+                    {
+                      "tag": "div",
+                      "cls": "ytLockupMetadataViewModelTextContainer",
+                      "box": [
+                        309.36,
+                        44,
+                        295,
+                        771.83
+                      ],
+                      "display": "flex",
+                      "color": "rgb(0, 0, 0)",
+                      "kids": [
+                        {
+                          "tag": "h3",
+                          "cls": "ytLockupMetadataViewModelHeadingReset",
+                          "box": [
+                            309.36,
+                            22,
+                            295,
+                            771.83
+                          ],
+                          "display": "block",
+                          "color": "rgb(0, 0, 0)",
+                          "font": "700 11.7px/normal"
+                        },
+                        {
+                          "tag": "div",
+                          "cls": "ytLockupMetadataViewModelMetadata",
+                          "box": [
+                            309.36,
+                            22,
+                            295,
+                            793.83
+                          ],
+                          "display": "block",
+                          "color": "rgb(96, 96, 96)"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "div",
+                      "cls": "ytLockupMetadataViewModelMenuButton",
+                      "box": [
+                        40,
+                        40,
+                        612.33,
+                        765.83
+                      ],
+                      "display": "block",
+                      "color": "rgb(0, 0, 0)",
+                      "kids": [
+                        {
+                          "tag": "button-view-model",
+                          "cls": "ytSpecButtonViewModelHost",
+                          "box": [
+                            40,
+                            40,
+                            612.33,
+                            765.83
+                          ],
+                          "display": "flex",
+                          "color": "rgb(0, 0, 0)"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "chips": null,
+    "chipBar": null,
+    "guideEntry": {
+      "tag": "ytd-guide-entry-renderer",
+      "cls": "style-scope ytd-guide-section-renderer",
+      "box": [
+        204,
+        40,
+        12,
+        68
+      ],
+      "display": "block",
+      "color": "rgb(0, 0, 0)",
+      "radius": "10px",
+      "kids": [
+        {
+          "tag": "a",
+          "id": "endpoint",
+          "cls": "yt-simple-endpoint style-scope ytd-guide-entry-renderer",
+          "box": [
+            204,
+            40,
+            12,
+            68
+          ],
+          "display": "flex",
+          "color": "rgb(15, 15, 15)",
+          "kids": [
+            {
+              "tag": "tp-yt-paper-item",
+              "cls": "style-scope ytd-guide-entry-renderer",
+              "box": [
+                204,
+                40,
+                12,
+                68
+              ],
+              "display": "flex",
+              "pad": "0px 12px",
+              "color": "rgb(15, 15, 15)",
+              "font": "400 16px/24px",
+              "kids": [
+                {
+                  "tag": "yt-icon",
+                  "cls": "guide-icon style-scope ytd-guide-entry-renderer",
+                  "box": [
+                    24,
+                    24,
+                    24,
+                    76
+                  ],
+                  "display": "flex",
+                  "margin": "0px 24px 0px 0px",
+                  "color": "rgb(15, 15, 15)",
+                  "font": "400 16px/24px",
+                  "kids": [
+                    {
+                      "tag": "span",
+                      "cls": "yt-icon-shape style-scope yt-icon ytSpecIconShapeHost",
+                      "box": [
+                        24,
+                        24,
+                        24,
+                        76
+                      ],
+                      "display": "flex",
+                      "color": "rgb(15, 15, 15)",
+                      "font": "400 16px/24px"
+                    }
+                  ]
+                },
+                {
+                  "tag": "yt-img-shadow",
+                  "cls": "style-scope ytd-guide-entry-renderer no-transition",
+                  "box": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "display": "none",
+                  "margin": "0px 24px 0px 0px",
+                  "color": "rgb(15, 15, 15)",
+                  "radius": "50%",
+                  "font": "400 16px/24px",
+                  "kids": [
+                    {
+                      "tag": "img",
+                      "id": "img",
+                      "cls": "style-scope yt-img-shadow",
+                      "box": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "display": "block",
+                      "margin": "0px auto",
+                      "color": "rgb(15, 15, 15)",
+                      "font": "400 16px/24px"
+                    }
+                  ]
+                },
+                {
+                  "tag": "yt-formatted-string",
+                  "cls": "title style-scope ytd-guide-entry-renderer",
+                  "box": [
+                    132,
+                    20,
+                    72,
+                    78
+                  ],
+                  "display": "block",
+                  "color": "rgb(15, 15, 15)",
+                  "font": "400 14px/20px"
+                },
+                {
+                  "tag": "yt-icon",
+                  "cls": "arrow-icon style-scope ytd-guide-entry-renderer",
+                  "box": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "display": "none",
+                  "color": "rgb(15, 15, 15)",
+                  "font": "400 16px/24px"
+                },
+                {
+                  "tag": "span",
+                  "cls": "guide-entry-count style-scope ytd-guide-entry-renderer",
+                  "box": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "display": "none",
+                  "color": "rgb(15, 15, 15)",
+                  "font": "400 14px/20px"
+                },
+                {
+                  "tag": "yt-icon",
+                  "cls": "guide-entry-badge style-scope ytd-guide-entry-renderer",
+                  "box": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "display": "none",
+                  "color": "rgb(225, 0, 45)",
+                  "font": "400 16px/24px"
+                },
+                {
+                  "tag": "div",
+                  "id": "newness-dot",
+                  "cls": "style-scope ytd-guide-entry-renderer",
+                  "box": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "display": "none",
+                  "margin": "0px 6px",
+                  "bg": "rgb(6, 95, 212)",
+                  "color": "rgb(15, 15, 15)",
+                  "radius": "50%",
+                  "font": "400 16px/24px"
+                }
+              ]
+            },
+            {
+              "tag": "ps-dom-if",
+              "cls": "style-scope ytd-guide-entry-renderer",
+              "box": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "display": "none",
+              "color": "rgb(15, 15, 15)",
+              "kids": [
+                {
+                  "tag": "template",
+                  "box": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "display": "none",
+                  "color": "rgb(15, 15, 15)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "yt-interaction",
+          "cls": "style-scope ytd-guide-entry-renderer",
+          "box": [
+            204,
+            40,
+            12,
+            68
+          ],
+          "display": "block",
+          "color": "rgb(0, 0, 0)",
+          "radius": "10px",
+          "kids": [
+            {
+              "tag": "div",
+              "cls": "stroke style-scope yt-interaction",
+              "box": [
+                204,
+                40,
+                12,
+                68
+              ],
+              "display": "block",
+              "color": "rgb(0, 0, 0)",
+              "border": "1px solid rgb(0, 0, 0)"
+            },
+            {
+              "tag": "div",
+              "cls": "fill style-scope yt-interaction",
+              "box": [
+                204,
+                40,
+                12,
+                68
+              ],
+              "display": "block",
+              "bg": "rgb(0, 0, 0)",
+              "color": "rgb(0, 0, 0)"
+            }
+          ]
+        },
+        {
+          "tag": "ps-dom-if",
+          "cls": "style-scope ytd-guide-entry-renderer",
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "display": "none",
+          "color": "rgb(0, 0, 0)",
+          "kids": [
+            {
+              "tag": "template",
+              "box": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "display": "none",
+              "color": "rgb(0, 0, 0)"
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "id": "brand-rim",
+          "cls": "style-scope ytd-guide-entry-renderer",
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "display": "none",
+          "color": "rgb(0, 0, 0)"
+        }
+      ]
+    },
+    "miniGuide": {
+      "tag": "ytd-mini-guide-renderer",
+      "cls": "style-scope ytd-app",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "display": "none",
+      "pad": "0px 4px",
+      "color": "rgb(0, 0, 0)",
+      "kids": [
+        {
+          "tag": "div",
+          "id": "items",
+          "cls": "style-scope ytd-mini-guide-renderer",
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "display": "flex",
+          "margin": "4px 0px 0px",
+          "color": "rgb(0, 0, 0)"
+        }
+      ]
+    },
+    "promo": null,
+    "reel": null
+  },
+  "searchInputs": [
+    {
+      "id": "",
+      "name": "",
+      "type": "file",
+      "cls": "ytSearchboxComponentHiddenFileInput",
+      "ph": "",
+      "box": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "",
+      "name": "search_query",
+      "type": "text",
+      "cls": "ytSearchboxComponentInput yt-searchbox-input title",
+      "ph": "Search",
+      "box": [
+        515,
+        24
+      ]
+    },
+    {
+      "id": "",
+      "name": "query",
+      "type": "text",
+      "cls": "style-scope tp-yt-paper-input",
+      "ph": "",
+      "box": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "",
+      "name": "",
+      "type": "checkbox",
+      "cls": "ytp-share-panel-include-playlist-checkbox",
+      "ph": "",
+      "box": [
+        0,
+        0
+      ]
+    }
+  ],
+  "buttons": [
+    {
+      "tag": "button",
+      "id": "button",
+      "aria": "Back",
+      "title": "",
+      "box": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "tag": "button",
+      "id": "button",
+      "aria": "Guide",
+      "title": "",
+      "box": [
+        24,
+        24,
+        24
+      ]
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "aria": "Skip navigation",
+      "title": "",
+      "box": [
+        127.91,
+        40,
+        16
+      ]
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "aria": "Search",
+      "title": "Search",
+      "box": [
+        64,
+        40,
+        938
+      ]
+    },
+    {
+      "tag": "button",
+      "id": "button",
+      "aria": "Search",
+      "title": "",
+      "box": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "aria": "Search with your voice",
+      "title": "",
+      "box": [
+        40,
+        40,
+        1018
+      ]
+    },
+    {
+      "tag": "button",
+      "id": "button",
+      "aria": "Settings",
+      "title": "",
+      "box": [
+        24,
+        24,
+        1279.38
+      ]
+    }
+  ]
+}

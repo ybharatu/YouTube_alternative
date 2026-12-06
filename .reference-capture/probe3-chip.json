@@ -1,0 +1,82 @@
+{
+  "href": "https://www.youtube.com/",
+  "selector": "yt-chip-cloud-chip-renderer",
+  "found": true,
+  "rows": [
+    {
+      "t": "div.ytChipShapeChip.ytChipShapeActive.ytChipShapeOnlyTextPadding",
+      "box": [
+        40.42,
+        32,
+        264,
+        68
+      ],
+      "font": "500 14px/20px",
+      "fam": "Roboto",
+      "color": "rgb(241, 241, 241)",
+      "bg": "rgb(15, 15, 15)",
+      "pad": "0px 12px",
+      "radius": "8px",
+      "display": "flex"
+    },
+    {
+      "t": "div.ytChipShapeText",
+      "box": [
+        16.42,
+        20,
+        276,
+        74
+      ],
+      "font": "500 14px/20px",
+      "fam": "Roboto",
+      "color": "rgb(241, 241, 241)",
+      "overflow": "hidden",
+      "display": "block",
+      "text": "All"
+    },
+    {
+      "t": "yt-touch-feedback-shape.ytSpecTouchFeedbackShapeHost.ytSpecTouchFeedbackShapeTouchResponse.ytSpecTouchFeedbackShapeTriggerEvents",
+      "box": [
+        40.42,
+        32,
+        264,
+        68
+      ],
+      "font": "500 14px/20px",
+      "fam": "Roboto",
+      "color": "rgb(241, 241, 241)",
+      "radius": "8px",
+      "display": "block"
+    },
+    {
+      "t": "div.ytSpecTouchFeedbackShapeStroke",
+      "box": [
+        40.42,
+        32,
+        264,
+        68
+      ],
+      "font": "500 14px/20px",
+      "fam": "Roboto",
+      "color": "rgb(241, 241, 241)",
+      "radius": "8px",
+      "display": "block"
+    },
+    {
+      "t": "div.ytSpecTouchFeedbackShapeFill",
+      "box": [
+        40.42,
+        32,
+        264,
+        68
+      ],
+      "font": "500 14px/20px",
+      "fam": "Roboto",
+      "color": "rgb(241, 241, 241)",
+      "bg": "rgb(0, 0, 0)",
+      "radius": "8px",
+      "display": "block"
+    }
+  ],
+  "deep": null
+}
