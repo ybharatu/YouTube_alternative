@@ -116,6 +116,31 @@ export async function getUnreadNotificationCount(userId: string): Promise<number
   return prisma.notification.count({ where: { userId, readAt: null } });
 }
 
+/**
+ * Which page-block the Shorts view should start from.
+ *
+ * Shorts are a browsing surface, so the same first dozen every visit is a
+ * feature nobody wants. The position advances by one block per visit and wraps,
+ * so consecutive visits show different shorts while the ranking inside each
+ * window is still strictly by score.
+ */
+export async function getShortsRotation(userId: string): Promise<number> {
+  const row = await prisma.userSettings.findUnique({
+    where: { userId },
+    select: { shortsRotation: true },
+  });
+  return row?.shortsRotation ?? 0;
+}
+
+/** Stores the next start block for the Shorts view. */
+export async function setShortsRotation(userId: string, value: number): Promise<void> {
+  await prisma.userSettings.upsert({
+    where: { userId },
+    create: { userId, shortsRotation: value },
+    update: { shortsRotation: value },
+  });
+}
+
 export async function getSubscriptionState(userId: string, channelYoutubeId: string): Promise<boolean> {
   const sub = await prisma.subscription.findFirst({
     where: { userId, channel: { youtubeId: channelYoutubeId } },

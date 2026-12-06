@@ -1,6 +1,6 @@
 import 'server-only';
 import { prisma } from './db';
-import { buildFeed, inferTopic, type Candidate, type FeedPage } from './rank';
+import { buildFeed, inferTopic, type Candidate, type FeedPage, type ScoredVideo } from './rank';
 import { buildUserContext } from './user-context';
 import { FIXTURE_CHANNELS, fixtureVideos } from './youtube/fixtures';
 import { toRankable, upsertVideos, ensureVideos, normalizeYtVideo } from './youtube/ingest';
@@ -363,9 +363,59 @@ async function runFeedPages(
 export const buildHomeFeedPages = (userId: string, pageCount: number, topic?: string) =>
   runFeedPages(userId, 'home', pageCount, { topic });
 
-/** Shorts for pages 0..pageCount-1, gathered once. */
-export const buildShortsFeedPages = (userId: string, pageCount: number) =>
-  runFeedPages(userId, 'shorts', pageCount);
+/**
+ * Shorts for pages 0..pageCount-1, gathered once, starting at `startBlock`.
+ *
+ * The Shorts view rotates its start position between visits so a refresh shows
+ * different videos. The blocks wrap, so "Show more" keeps going rather than
+ * dead-ending, and `totalBlocks` lets the caller say when everything has been
+ * seen. Score order inside each block is untouched.
+ */
+export async function buildShortsFeedPages(userId: string, pageCount: number, startBlock = 0) {
+  const ctx = await buildUserContext(userId, { page: 0, pageSize: PAGE_SIZE });
+  const { candidates, notices } = await gatherCandidates(userId, ctx, 'shorts');
+  const probe = buildFeed({ candidates, context: { ...ctx, page: 0 } });
+  const totalBlocks = Math.max(1, Math.ceil(probe.rankedTotal / PAGE_SIZE));
+  const start = ((startBlock % totalBlocks) + totalBlocks) % totalBlocks;
+
+  /*
+   * The whole served pool is assembled first, then rotated, then sliced.
+   *
+   * Rotating inside the scorer does not work: each page is re-sorted by score
+   * after selection, so a rotated window still surfaces the same top item. And
+   * rotating the *page index* runs into the per-page caps, which produced
+   * shrinking pages (12, 10, 5, 4…). Assembling once and rotating the finished
+   * list gives every visit a full page starting somewhere else.
+   */
+  const pool: ScoredVideo[] = [];
+  for (let b = 0; b < totalBlocks; b += 1) {
+    pool.push(...buildFeed({ candidates, context: { ...ctx, page: b } }).items);
+  }
+
+  const offset = pool.length > 0 ? (start * PAGE_SIZE) % pool.length : 0;
+  const ordered = offset > 0 ? [...pool.slice(offset), ...pool.slice(0, offset)] : pool;
+
+  const pages: FeedPage[] = [];
+  for (let p = 0; p < Math.max(1, pageCount); p += 1) {
+    const items = ordered.slice(p * PAGE_SIZE, (p + 1) * PAGE_SIZE);
+    pages.push({
+      items,
+      exhausted: (p + 1) * PAGE_SIZE >= ordered.length,
+      page: p,
+      pageSize: PAGE_SIZE,
+      excluded: probe.excluded,
+    });
+  }
+  return {
+    pages,
+    notices,
+    totalBlocks,
+    rankedTotal: probe.rankedTotal,
+    startBlock: start,
+    demoMode: isDemoMode(),
+    quota: await quotaSnapshot(),
+  };
+}
 export const buildSubscriptionsFeed = (userId: string, page = 0) => runFeed(userId, 'subscriptions', page);
 export const buildSearchFeed = (
   userId: string, query: string, page = 0, filters: SearchFilters = {},

@@ -1,3 +1,4 @@
+import { ShowMoreLink } from '@/components/ShowMoreLink';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CaughtUp, FeedGrid } from '@/components/FeedGrid';
@@ -145,7 +146,7 @@ export default async function ChannelPage({
               {last.page.exhausted ? (
                 <CaughtUp />
               ) : (
-                <Link href={moreHref} className="cc-btn" data-testid="show-more">Show more</Link>
+                <ShowMoreLink href={moreHref} />
               )}
             </div>
           ) : null}

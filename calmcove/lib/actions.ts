@@ -8,6 +8,10 @@ import {
   createSession, destroySession, getCurrentUser, hashPassword, requireUser, verifyPassword,
 } from './auth';
 import { getSettings } from './user-context';
+import {
+  LOGIN_IP_POLICY, LOGIN_PAIR_POLICY, SIGNUP_IP_POLICY,
+  checkLimit, clearFailures, getClientIp, inviteMatches, inviteRequired, recordFailure, retryMessage,
+} from './rate-limit';
 import { ensureVideos } from './youtube/ingest';
 
 export interface ActionState {
@@ -24,6 +28,20 @@ const credentialsSchema = z.object({
 
 /** Creates a local account. CalmCove has no third-party identity provider. */
 export async function signUpAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  const ip = await getClientIp();
+  const signupKey = `signup:ip:${ip}`;
+  const signupLimit = await checkLimit(signupKey, SIGNUP_IP_POLICY);
+  if (!signupLimit.allowed) {
+    return { ok: false, error: retryMessage(signupLimit.retryAfterSeconds) };
+  }
+
+  // Invite gate. Off when CALMCOVE_INVITE_CODE is unset, which is intended for
+  // local development only — DEPLOY.md says to set it in production.
+  if (inviteRequired() && !inviteMatches(String(formData.get('inviteCode') ?? ''))) {
+    await recordFailure(signupKey);
+    return { ok: false, error: 'That invite code is not valid.' };
+  }
+
   const parsed = credentialsSchema.safeParse({
     email: formData.get('email'),
     username: formData.get('username'),
@@ -47,6 +65,7 @@ export async function signUpAction(_prev: ActionState, formData: FormData): Prom
   });
   // Settings row and a starter interest keep the first feed non-empty in demo mode.
   await getSettings(user.id);
+  await clearFailures(signupKey);
   await createSession(user.id);
   redirect('/');
 }
@@ -57,10 +76,26 @@ export async function signInAction(_prev: ActionState, formData: FormData): Prom
   const next = String(formData.get('next') ?? '/');
   if (!email || !password) return { ok: false, error: 'Enter your email and password.' };
 
+  // Two limits, because either one alone is easy to defeat: per (IP + email)
+  // stops password guessing against one account, per IP stops address rotation.
+  const ip = await getClientIp();
+  const pairKey = `login:pair:${ip}:${email}`;
+  const ipKey = `login:ip:${ip}`;
+  const [pairLimit, ipLimit] = await Promise.all([
+    checkLimit(pairKey, LOGIN_PAIR_POLICY),
+    checkLimit(ipKey, LOGIN_IP_POLICY),
+  ]);
+  if (!pairLimit.allowed) return { ok: false, error: retryMessage(pairLimit.retryAfterSeconds) };
+  if (!ipLimit.allowed) return { ok: false, error: retryMessage(ipLimit.retryAfterSeconds) };
+
   const user = await prisma.user.findUnique({ where: { email } });
   if (!user || !(await verifyPassword(password, user.passwordHash))) {
+    // Record the same failure whether the account exists or not, so the response
+    // does not reveal which emails are registered.
+    await Promise.all([recordFailure(pairKey), recordFailure(ipKey)]);
     return { ok: false, error: 'Incorrect email or password.' };
   }
+  await Promise.all([clearFailures(pairKey), clearFailures(ipKey)]);
   await createSession(user.id);
   redirect(next.startsWith('/') ? next : '/');
 }

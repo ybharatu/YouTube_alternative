@@ -1,0 +1,48 @@
+# Fly.io configuration for CalmCove.
+#
+# IMPORTANT: change `app` to a name that is unique across Fly.io, or delete the
+# line and let `fly launch` pick one. `fly doctor`/`fly deploy` will tell you if
+# the name is taken.
+
+app = "calmcove"
+primary_region = "iad"          # Ashburn — one of the two cheapest regions
+
+[build]
+
+[env]
+  NODE_ENV = "production"
+  PORT = "3000"
+  HOSTNAME = "0.0.0.0"
+  YOUTUBE_QUOTA_DAILY = "10000"
+
+# HTTPS is required: the session cookie is `secure` in production, so the app
+# cannot sign anyone in over plain HTTP. Fly terminates TLS for you.
+[http_service]
+  internal_port = 3000
+  force_https = true
+
+  # Stop the machine when nothing is hitting it and start it on demand. This is
+  # the main lever on cost; the trade is a 1-3 second cold start on the first
+  # request after a quiet spell. Set auto_stop_machines = false to keep it warm.
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 20
+    hard_limit = 40
+
+# The smallest machine. Measured at ~84 MB RSS under real load, so 256 MB leaves
+# roughly 3x headroom. $2.19/month running continuously in iad.
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+
+# Persistent storage for the SQLite database. Create it once with:
+#   fly volumes create calmcove_data --region iad --size 1
+# 1 GB is plenty — the database is a few MB. Volumes are billed whether or not
+# the machine is running, so don't over-provision.
+[[mounts]]
+  source = "calmcove_data"
+  destination = "/data"

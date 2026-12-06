@@ -1,10 +1,12 @@
 import Link from 'next/link';
 import { NoticeBanner } from '@/components/NoticeBanner';
+import { ShowMoreLink } from '@/components/ShowMoreLink';
 import { requireUser } from '@/lib/auth';
 import { toCardData } from '@/lib/card';
 import { buildShortsFeedPages } from '@/lib/feed';
 import { formatDuration } from '@/lib/format';
 import { SHORT_MAX_SECONDS } from '@/lib/video-kind';
+import { getShortsRotation, setShortsRotation } from '@/lib/library';
 import { PlayIcon, ShortsIcon } from '@/components/icons';
 
 export const dynamic = 'force-dynamic';
@@ -31,12 +33,19 @@ export default async function ShortsPage({
   const pages = Number.isFinite(requested) ? Math.max(1, Math.min(MAX_PAGES, Math.floor(requested))) : 1;
 
   // One gathering pass, then pages 0..pages-1 concatenated, so "Show more"
-  // appends instead of replacing.
-  const { pages: builtPages, notices } = await buildShortsFeedPages(user.id, pages);
+  // appends instead of replacing. The window starts at the stored rotation, so
+  // each visit shows different shorts rather than the same first dozen.
+  const rotation = await getShortsRotation(user.id);
+  const { pages: builtPages, notices, totalBlocks, rankedTotal } = await buildShortsFeedPages(
+    user.id, pages, rotation,
+  );
+  // Advance for next time. Wrapping means the rotation is always valid.
+  await setShortsRotation(user.id, (rotation + 1) % totalBlocks);
+
   // The feed already returns only videos whose length is known and within the
   // Shorts bound, so no client-side split is needed.
   const shorts = builtPages.flatMap((p) => p.items).map(toCardData);
-  const last = builtPages[builtPages.length - 1];
+  const caughtUp = pages >= totalBlocks;
   const moreHref = `/shorts?pages=${Math.min(MAX_PAGES, pages + 1)}`;
 
   return (
@@ -55,13 +64,11 @@ export default async function ShortsPage({
           style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap', margin: '0 0 14px' }}
         >
           <p className="cc-field__hint" style={{ margin: 0 }} data-testid="shorts-count">
-            Showing {shorts.length} short{shorts.length === 1 ? '' : 's'}
-            {last.exhausted ? ' — that is everything CalmCove has.' : '.'}
+            Showing {shorts.length} of {rankedTotal} short{rankedTotal === 1 ? '' : 's'}
+            {caughtUp ? ' — that is everything CalmCove has.' : ' · refresh for different ones.'}
           </p>
-          {!last.exhausted ? (
-            <Link href={moreHref} className="cc-btn" data-testid="shorts-show-more-top">
-              Show more shorts
-            </Link>
+          {!caughtUp ? (
+            <ShowMoreLink href={moreHref} label="Show more shorts" testId="shorts-show-more-top" />
           ) : null}
         </div>
       ) : null}
@@ -113,15 +120,14 @@ export default async function ShortsPage({
               by scrolling through the shorts. This one is inside the scroll area.
             */}
             <div className="cc-shorts__more">
-              {last.exhausted ? (
+              {caughtUp ? (
                 <p className="cc-field__hint" style={{ margin: 0 }} data-testid="shorts-caught-up">
-                  You have seen every short CalmCove found. Search for another topic to bring in more.
+                  You have seen every short in this pass. Refresh for a different starting point,
+                  or search for another topic to bring in more.
                 </p>
               ) : (
                 <>
-                  <Link href={moreHref} className="cc-btn" data-testid="shorts-show-more">
-                    Show more shorts
-                  </Link>
+                  <ShowMoreLink href={moreHref} label="Show more shorts" testId="shorts-show-more" />
                   <p className="cc-field__hint" style={{ margin: '10px 0 0' }}>
                     {shorts.length} shown so far.
                   </p>

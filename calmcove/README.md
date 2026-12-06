@@ -62,11 +62,26 @@ Optional variables: `YOUTUBE_QUOTA_DAILY` (default `10000`, the Google default) 
 | `npm run db:seed` | Seed demo accounts and the fixture catalogue |
 | `npx tsx scripts/inspect-db.ts` | Read-only database inspector |
 
+## Deploying
+
+See [DEPLOY.md](DEPLOY.md) for a Fly.io walkthrough: one small machine with a
+persistent volume, about **$2.35/month** against Fly's $5 monthly Free-plan
+credit. It covers the one-machine rule (`fly deploy --ha=false`), the secrets to
+set, backups, and the failure modes to expect.
+
+Two things to know before you put this on a public URL:
+
+- Set `CALMCOVE_INVITE_CODE` or **anyone with the link can create an account** and
+  spend your YouTube API quota.
+- The session cookie is `secure` in production, so the app must be served over
+  HTTPS. Every host that terminates TLS handles this; a bare IP will not.
+
 ## Documentation
 
 - [`docs/reference-spec.md`](docs/reference-spec.md) — what was observed in the reference UI, with measurements, screenshots and an explicit list of what could not be observed.
 - [`docs/ranking-spec.md`](docs/ranking-spec.md) — the ranking contract: the formula, every component, the anti-rut rules, determinism, and how feedback changes future ranking.
 - [`docs/progress.md`](docs/progress.md) — build status, verification results, implementation decisions and known limitations.
+- [`DEPLOY.md`](DEPLOY.md) — hosting on Fly.io, with cost expectations and backups.
 
 ## How it is put together
 

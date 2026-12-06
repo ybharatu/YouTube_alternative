@@ -252,6 +252,18 @@ explicit `now`, so there is no hidden clock read. Ordering is total:
 score DESC → publishedAt DESC → youtubeId ASC
 ```
 
+**One documented exception lives outside the ranker.** The Shorts *view*
+(`buildShortsFeedPages` in `lib/feed.ts`) starts at a rotating position that advances by one page
+per visit and wraps, so refreshing shows different shorts instead of the same first dozen. The
+rotation is applied to the finished pool — after scoring and paging — so score order inside the
+window is untouched. `buildFeed` itself remains a pure function; the rotation is a caller
+decision, and the position is stored per user (`UserSettings.shortsRotation`).
+
+> Rotating *inside* the scorer does not work: each page is re-sorted by score after selection, so
+> a rotated window still surfaced the same top item. Rotating the page *index* runs into the
+> per-page caps and produced shrinking pages (12, 10, 5, 4…). Assembling the pool once and
+> rotating the finished list is the only approach that gives a full page starting somewhere new.
+
 A page is always sorted by score, so the ranking is never overridden. `explorationSeed`
 breaks ties between items whose scores are **exactly equal** (`seededTiebreak`, an FNV-style
 hash of the video id and the seed). Changing the seed therefore varies the feed without ever

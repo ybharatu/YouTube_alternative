@@ -163,7 +163,15 @@ export function AppShell({
         onClick={() => setMobileOpen(false)}
       >
         {PRIMARY.map(({ href, label, icon: Icon }) => (
-          <Link key={href} href={href} className="cc-guide__entry" aria-current={isActive(href) ? 'page' : undefined}>
+          // The Shorts view advances its rotation per render, so it must not be
+          // prefetched on hover or the position would move without a visit.
+          <Link
+            key={href}
+            href={href}
+            prefetch={href === '/shorts' ? false : undefined}
+            className="cc-guide__entry"
+            aria-current={isActive(href) ? 'page' : undefined}
+          >
             <Icon /> <span className="cc-guide__label">{label}</span>
           </Link>
         ))}

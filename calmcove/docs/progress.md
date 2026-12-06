@@ -447,6 +447,84 @@ list. More variety comes from either paging deeper or searching a new topic, whi
 videos into the pool. A "shuffle" would only reorder items of identical score, so it would not
 visibly change anything.
 
+### Fix: "Show more" threw you back to the top
+
+Every paginated feed links to `?pages=N` and re-renders server-side. Next.js keeps scroll
+position by default, but **if the newly rendered page content is not inside the viewport it
+scrolls to the top of the first page element** — so pressing "Show more" at the bottom of the
+home feed jumped the reader to the top and they had to scroll all the way down again.
+
+Fixed with `scroll={false}`, which the Next.js docs give as the remedy. Rather than adding it
+to six call sites (and forgetting the next one), the control now lives in
+`components/ShowMoreLink.tsx`, used by the home feed, search results, subscriptions, channel
+pages and both Shorts controls.
+
+**Verified in the browser:** scroll to the bottom of the home feed, press Show more, and the
+scroll offset is unchanged (`923 → 923`) while the card count goes `12 → 24` and page height
+grows `1823 → 3415`. On the Shorts column the browser's scroll anchoring keeps the pressed
+control in view and the "N shown so far" count updates in place.
+
+### Fix: the Shorts page showed the same dozen every visit
+
+A user asked to see different shorts on refresh. The Shorts view is deterministic, so a reload
+returned the identical first page.
+
+The view now starts at a rotating position, advanced by one page per visit and wrapped, stored in
+`UserSettings.shortsRotation` (migration `20261206130000_shorts_rotation`). The rotation is applied
+to the **finished pool**, after scoring and paging, so score order inside the window is unchanged and
+`buildFeed` stays a pure function. The header says so: "Showing 12 of 62 shorts · refresh for
+different ones."
+
+Two approaches were tried and rejected, both worth recording:
+
+1. **Rotating inside the scorer** — no effect in practice. Each page is re-sorted by score after
+   selection, so a rotated window still surfaced the same top item.
+2. **Rotating the page index** — hit the per-page caps and produced shrinking pages
+   (12, 10, 5, 4, 4) as the window moved toward the thin end of the pool.
+
+Also disabled prefetch on the Shorts sidebar link, since the rotation advances per render and a
+hover-prefetch would move it without a visit.
+
+**Verified:** four consecutive visits returned four different sets — `#metallica …` → `5
+Mind-Blowing Facts About Goats …` → `share your perfect book …` → `Swallowed By A Sperm Whale?! …`,
+each 12 of 62.
+
+### Deployment prep
+
+Added a Fly.io deployment path, plus the two hardening items a public URL needs.
+
+- **`Dockerfile`** — multi-stage, Debian slim, runs as a non-root user, migrations
+  applied by `docker-entrypoint.sh` on boot. It deliberately runs `next start`
+  rather than Next's `output: "standalone"`: the entrypoint needs the Prisma CLI to
+  apply migrations, and that CLI pulls in a real dependency tree
+  (`@prisma/config` → `effect`, `c12`, …) which a traced standalone image omits —
+  it fails with `MODULE_NOT_FOUND` at boot. Shipping production dependencies keeps
+  migrations reliable; the image is larger and that costs nothing meaningful on Fly.
+- **`fly.toml`** — one 256 MB machine in `iad`, auto-stop on, volume mounted at
+  `/data`. The `[[vm]]` and `[[mounts]]` blocks carry comments explaining the cost
+  reasoning, including why `--ha=false` matters.
+- **`.dockerignore`** excludes `.env`, `node_modules`, `.next` and `prisma/*.db`,
+  so local secrets and data never enter the image.
+- **Invite-code gate** (`CALMCOVE_INVITE_CODE`): sign-up refuses a wrong code.
+  Unset means open sign-up, which is right for local development and wrong for a
+  public URL — DEPLOY.md says so.
+- **Login rate limiting** (`lib/rate-limit.ts`, `lib/auth-policy.ts`): five failed
+  attempts per IP+email per 15 minutes, and twenty per IP. Both are checked,
+  because either alone is easy to defeat — per-email alone lets an attacker lock a
+  known account out, per-IP alone lets them rotate addresses. Only failures count,
+  and a successful sign-in clears the record. Attempt rows are pruned after 24 h.
+
+**Verified locally:** the production build; a runner layout assembled the same way
+the Dockerfile assembles it runs `prisma migrate deploy` against a **fresh**
+database and then serves `/login` over HTTP 200; the invite gate rejects a wrong
+code and accepts the right one; the limiter allows five wrong passwords and blocks
+the sixth with "Try again in about 15 minutes"; 88 tests, ESLint and tsc clean.
+
+**Not verified:** Docker is not installed on the development machine, so **the
+image has never been built or run**, and **nothing has been deployed to Fly**. The
+Dockerfile is reasoned-about rather than tested; the first `fly deploy` is the real
+test. Fly's prices and free-plan terms are from their published docs and do change.
+
 ## Known problems and limitations
 
 - **Demo-mode ranking spread is modest.** The fixture catalogue uses real public video IDs
@@ -456,6 +534,8 @@ visibly change anything.
 - **Quality is a proxy, not a verdict.** Subscriber count, views and likes measure reach and
   approval; they cannot tell a well-made video from a popular shallow one. A sensational
   channel with real engagement still scores well.
+- **No email verification or password reset.** An account is an email, a username
+  and a password. Losing the password means creating another account.
 - **Small genuine channels are disadvantaged.** A new or niche creator with 500 subscribers
   scores `authority` around 0.36 even if the video is excellent. The educational-name bonus
   softens this for known institutions only.

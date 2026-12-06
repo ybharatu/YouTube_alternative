@@ -11,7 +11,16 @@ const INITIAL: ActionState = { ok: false };
  * Local email/password form. CalmCove has no third-party sign-in: accounts and
  * sessions live entirely in the local SQLite database.
  */
-export function AuthForm({ mode, next }: { mode: 'login' | 'signup'; next?: string }) {
+export function AuthForm({
+  mode,
+  next,
+  inviteRequired = false,
+}: {
+  mode: 'login' | 'signup';
+  next?: string;
+  /** When true, sign-up is gated and the invite field is shown. */
+  inviteRequired?: boolean;
+}) {
   const action = mode === 'login' ? signInAction : signUpAction;
   const [state, formAction, pending] = useActionState(action, INITIAL);
 
@@ -35,6 +44,22 @@ export function AuthForm({ mode, next }: { mode: 'login' | 'signup'; next?: stri
           <div className="cc-field">
             <label htmlFor="username">Username</label>
             <input id="username" name="username" type="text" autoComplete="username" required minLength={2} />
+          </div>
+        ) : null}
+        {mode === 'signup' && inviteRequired ? (
+          <div className="cc-field">
+            <label htmlFor="inviteCode">Invite code</label>
+            <input
+              id="inviteCode"
+              name="inviteCode"
+              type="text"
+              autoComplete="off"
+              required
+              data-testid="invite-code"
+            />
+            <span className="cc-field__hint">
+              CalmCove is invite-only. Ask whoever sent you the link for the code.
+            </span>
           </div>
         ) : null}
         <div className="cc-field">

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { CaughtUp, FeedGrid } from '@/components/FeedGrid';
 import { NoticeBanner } from '@/components/NoticeBanner';
+import { ShowMoreLink } from '@/components/ShowMoreLink';
 import { requireUser } from '@/lib/auth';
 import { toCardData } from '@/lib/card';
 import { buildSubscriptionsFeed, PAGE_SIZE } from '@/lib/feed';
@@ -133,9 +134,7 @@ export default async function SubscriptionsPage({
           {last.page.exhausted ? (
             <CaughtUp />
           ) : (
-            <Link href={moreHref} className="cc-btn" data-testid="show-more">
-              Show more
-            </Link>
+            <ShowMoreLink href={moreHref} />
           )}
         </div>
       ) : null}
