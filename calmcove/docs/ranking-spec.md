@@ -1,0 +1,222 @@
+# CalmCove ranking specification
+
+Status: implemented in `lib/rank/` and covered by `tests/rank.test.ts` (21 tests).
+This document is the contract: if the code and this document disagree, that is a bug.
+
+CalmCove is a **heuristic filter**, not a recommendation system trained on behaviour and
+not mental-health treatment. It makes no clinical claim and has not been evaluated
+clinically. It reorders a pool of videos that other sources produced; it never invents
+videos and never claims to know what will make any individual feel better.
+
+---
+
+## 1. Where candidates come from
+
+The ranker is pure: callers hand it a candidate pool. `lib/feed.ts` builds that pool.
+
+| Source | How it is fetched | Cost | Why |
+| --- | --- | --- | --- |
+| `subscription` | Each subscribed channel's **uploads playlist** (`playlistItems.list`) | 1 unit/channel | Cheapest way to get a channel's recent videos. `search.list` would be 100×. |
+| `interest` | `search.list` for up to 2 of the user's interest topics, cached 12 h | 100 units/search | Expensive, so capped per feed build and cached. |
+| `chart` | `videos.list?chart=mostPopular` for Education / Music / Science & Technology | 1 unit/chart | Cheap variety and a natural exploration source. |
+| `search` | `search.list` for the user's query (search page only) | 100 units | Only on explicit search. |
+| `exploration` | Same pool, but flagged when it falls outside the user's recent and declared interests | — | Drives the exploration reservation. |
+
+**Autoplay-driven "related video" chains are deliberately not a candidate source.** The
+up-next list on the watch page is produced by this same ranker, not by YouTube's related
+feed.
+
+---
+
+## 2. The score
+
+```
+final = relevance × calm × freshness
+```
+
+All three factors are in `[0, 1]`, so `final` is too. Every factor and every sub-component
+is returned with the item so the UI can explain it (`components/WhyPanel.tsx`, the
+"Why this video?" panel).
+
+### 2.1 `calm` — how soothing the metadata looks
+
+Starts at `1.0` and applies signed adjustments. Each penalty is capped so one repeated
+word cannot dominate. All penalties are multiplied by the strictness multiplier
+`k ∈ { relaxed: 0.6, balanced: 1.0, strict: 1.55 }`.
+
+| Component | Rule | Cap |
+| --- | --- | --- |
+| `outrage` | `−0.055 ×` distinct conflict/outrage terms matched | `−0.30` |
+| `fear` | `−0.06 ×` distinct fear/doom terms matched | `−0.32` |
+| `clickbait` | `−0.075 ×` distinct curiosity-gap/hype phrases matched | `−0.30` |
+| `caps` | ALL-CAPS ratio above 25 % of title words: `−0.6 × (ratio − 0.25)` | `−0.12` |
+| `punctuation` | `−0.03 ×` excess `!` (above 1) and `?` (above 2) | `−0.10` |
+| `emoji` | `−0.02 ×` emoji above 2 | `−0.08` |
+| `sensitivity` | `−max(categoryPenalty, topicPenalty)` — see below | `−0.55` |
+| `positives` | `+0.09 ×` distinct calm/educational/craft/nature/music terms | `+0.35` |
+| `channelTrust` | `+0.25` if the user marked this channel calming | — |
+| `stressedFeedback` | `−0.30` same video, `−0.18` same channel, `−0.15` same topic | `−0.45` |
+| `toxicity` | Optional comment-sample check, **off by default** | `−0.30` |
+| `llm` | Optional LLM classifier, **off by default** | `−0.30` |
+
+Matching is case-insensitive over `title + description(≤1200 chars) + tags`, with curly
+apostrophes normalised so `you won’t believe` and `you won't believe` both match.
+The word lists live in `lib/rank/lexicon.ts` and are meant to be edited.
+
+**Sensitive topics.** Base penalties before `k`: `news 0.45`, `politics 0.50`,
+`true-crime 0.50`, `conflict 0.55`, plus YouTube category penalties
+(`News & Politics 0.45`, `Nonprofits & Activism 0.35`). The larger of the topic and
+category penalty is used, never both.
+
+Sensitive content is **penalised, not hidden**: a separate per-day allowance
+(`newsAllowancePerDay`, default 2) controls how many sensitive items may appear, and the
+count already seen today is subtracted. This is the "stay informed" control.
+
+### 2.2 `relevance` — how much it matches this person
+
+```
+base        = 0.25 + 0.5 × interest + subscription
+relevance   = clamp( (base + calmingFeedback) × sourceWeight − watchedPenalty − topicDecay , 0.01, 1 )
+```
+
+| Term | Value |
+| --- | --- |
+| `interest` | `0.8 × min(1, weight/1.5)` if the topic matches an interest, else `0.5 × …` if an interest word appears in the text |
+| `subscription` | `+0.35` from a subscribed channel |
+| `sourceWeight` | subscription `1.0`, interest `0.95`, search `0.9`, chart `0.7`, exploration `0.6` |
+| `calmingFeedback` | `+0.15` same channel, `+0.10` same topic (capped `+0.25`) |
+| `watchedPenalty` | `+0.7` if already in the user's history |
+| `topicDecay` | `min(0.4, (recent count − 1) × 0.12)` for topics watched repeatedly in the last 3 days |
+
+### 2.3 `freshness` — exponential decay
+
+```
+freshness = 0.5 ^ (ageHours / halfLifeHours)
+```
+
+Half-lives: subscription `72 h`, chart `48 h`, search/interest `336 h` (two weeks),
+exploration `168 h`. A future-dated video is treated as age 0.
+
+---
+
+## 3. Anti-rut rules
+
+These are what stop CalmCove becoming a filter bubble.
+
+1. **Per-channel cap** (`perChannelCap`, default 2) — at most N videos from one channel on a page.
+2. **Per-topic cap** (`perTopicCap`, default 4) — at most N videos on one inferred topic on a page.
+3. **Exploration reservation** (`exploreShare`, default 0.18) — that share of every page is
+   reserved for videos outside the user's recent topics, declared interests and subscriptions.
+   Exploration items are interleaved at seeded positions spread through the page rather than
+   pushed to the bottom.
+4. **Topic decay** — repeated watching of one topic lowers its relevance for a while (§2.2).
+5. **No infinite feed** — the page reports `exhausted` and the UI shows a clear
+   "You're all caught up" end state. There is no autoplay-next and autoplay is off by default.
+6. **Already-watched videos are heavily demoted** rather than silently repeated.
+
+Caps are enforced **per page** and reset at each page boundary. To keep pagination stable
+while doing that, the pool is consumed exactly once in a single deterministic pass that
+emits blocks of `pageSize`; page *N* therefore always contains the same items for the same
+inputs, and an item never appears on two pages.
+
+---
+
+## 4. Determinism
+
+`buildFeed` is a pure function of `(candidates, UserContext)`; `UserContext` carries an
+explicit `now`, so there is no hidden clock read. Ordering is total:
+
+```
+score DESC → publishedAt DESC → youtubeId ASC
+```
+
+The single non-sorted step is the exploration shuffle, which uses **mulberry32** seeded with
+`explorationSeed + blockIndex`. The same inputs therefore always produce byte-identical
+output; changing `explorationSeed` (Settings → exploration seed) changes which exploration
+items appear and where, and nothing else.
+
+Tested by `tests/rank.test.ts` → "produces byte-identical output for identical inputs" and
+"mulberry32 is a reproducible PRNG".
+
+---
+
+## 5. Feedback → ranking
+
+| Control | Stored as | Effect on future ranking |
+| --- | --- | --- |
+| **Felt calming** | `Feedback(kind='calming')` + channel added to `calmingChannels` | `+0.25` calm for that channel, `+0.15` relevance for its videos |
+| **Too stressful** | `Feedback(kind='stressful')` | `−0.30` same video, `−0.18` same channel, `−0.15` same topic |
+| **Not now** | `Feedback(kind='not_now')` | That video is excluded from all feeds |
+| **Don't recommend this channel** | `Feedback` + `Mute(kind='channel')` | Excluded everywhere |
+| **Mute this topic** | `Feedback` + `Mute(kind='topic')` | Excluded everywhere |
+
+All feedback is per-user; the ranking context is built from the signed-in user's rows only.
+"Felt calming" on one account therefore cannot change another account's feed (verified in
+§7). A channel counts as calming only while it has calming feedback and no stressful
+feedback.
+
+Mutes are absolute: `excludeReason()` runs before scoring, and excluded items are reported
+in `FeedPage.excluded` with a machine-readable reason so the UI can show why something is
+missing.
+
+---
+
+## 6. Settings that change ranking
+
+| Setting | Default | Effect |
+| --- | --- | --- |
+| `strictness` | `balanced` | Multiplies every penalty by 0.6 / 1.0 / 1.55 |
+| `exploreShare` | `0.18` | Exploration reservation per page |
+| `perChannelCap` | `2` | Anti-rut channel cap |
+| `perTopicCap` | `4` | Anti-rut topic cap |
+| `newsAllowancePerDay` | `2` | How many sensitive items may surface per day |
+| `explorationSeed` | `20261205` | Reproducible exploration order |
+| `hideViewCounts` / `hideLikeCounts` | `false` | Display only — never used in scoring |
+| `showComments` | `false` | Display only |
+| `autoplay` | `false` | Display/player only |
+| `toxicityCheckEnabled` | `false` | Optional extra `calm` penalty |
+| `llmClassifierEnabled` | `false` | Optional extra `calm` penalty |
+
+CalmCove never uses view or like counts as a ranking input — popularity is not calmness.
+
+---
+
+## 7. Test coverage map
+
+| Requirement | Test |
+| --- | --- |
+| Calm/educational beats outrage/clickbait at equal relevance | "ranks a calm educational video above outrage and clickbait at equal relevance" |
+| Strict penalises sensitive content more than relaxed | "penalises a sensitive topic more under strict than under relaxed" |
+| Channel cap enforced | "caps how many videos from one channel appear on a page" |
+| Topic cap enforced | "caps how many videos on one topic appear on a page" |
+| Exploration share enforced | "reserves the configured share of a page for exploration" |
+| Muted topic never appears | "never serves a muted topic" |
+| Muted keyword never appears | "never serves a muted keyword" |
+| "Stay informed" allowance | "limits sensitive items by the daily allowance" / "drops … to zero once the quota is used" |
+| "Too stressful" lowers similar items | "lowers later items from a channel marked too stressful" |
+| "Felt calming" raises similar items | "raises later items from a channel marked felt calming" |
+| "Not now" hides the video | "hides a video the user marked not now" |
+| Topic decay | "demotes topics the user has watched a lot recently" |
+| Watched videos demoted | "demotes a video the user already watched" |
+| Pagination + end state | "paginates without repeating items and reports when the feed is exhausted" |
+| Determinism | "produces byte-identical output for identical inputs" |
+| Explainability | "reports the score components needed by the Why this video panel" |
+
+Run them with `npm test`.
+
+---
+
+## 8. Known limitations
+
+- **Metadata only.** Scoring uses title, description and tags. A calm-sounding title on a
+  stressful video will score well; the optional classifier exists to narrow that gap and is
+  off by default.
+- **English-centric lexicon.** Non-English titles mostly fall through to the neutral score.
+- **Topic inference is keyword-based** (`TOPIC_RULES`), so mislabelled topics are possible;
+  the per-topic cap and topic decay inherit that error.
+- **No personalisation model.** Nothing is learned; feedback only adjusts the explicit
+  weights above.
+- **No clinical evaluation.** CalmCove cannot and does not claim to reduce anger or anxiety
+  in any measured sense.
+- **Optional components are unexercised.** The toxicity and LLM paths exist in the scoring
+  contract but are disabled by default and are not covered end-to-end by tests.

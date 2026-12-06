@@ -1,0 +1,350 @@
+import 'server-only';
+import { prisma } from './db';
+import { buildFeed, inferTopic, type Candidate, type FeedPage } from './rank';
+import { buildUserContext } from './user-context';
+import { FIXTURE_CHANNELS, fixtureVideos } from './youtube/fixtures';
+import { toRankable, upsertVideos, ensureVideos, normalizeYtVideo } from './youtube/ingest';
+import {
+  ApiDisabledError, InvalidApiKeyError, MissingApiKeyError, NetworkError, QuotaExhaustedError,
+  YouTubeError, fetchChannelUploads, fetchMostPopular, fetchVideosByIds, isDemoMode, readQuota,
+  searchVideoIds,
+} from './youtube/client';
+import type { NormalizedVideo } from './youtube/types';
+
+export interface FeedNotice {
+  kind: 'demo' | 'quota' | 'error' | 'info';
+  message: string;
+}
+
+export interface FeedResult {
+  page: FeedPage;
+  notices: FeedNotice[];
+  demoMode: boolean;
+  quota: { used: number; limit: number; remaining: number; resetsAt: string } | null;
+}
+
+export const PAGE_SIZE = 12;
+
+/** Search filters that map onto real YouTube Data API search parameters. */
+export type DurationFilter = 'any' | 'short' | 'medium' | 'long';
+
+export interface SearchFilters {
+  /** Only videos published within this many days. */
+  withinDays?: number;
+  duration?: DurationFilter;
+}
+
+/** YouTube's own duration buckets, in seconds. */
+export function matchesDuration(seconds: number | null, duration: DurationFilter): boolean {
+  if (duration === 'any') return true;
+  if (seconds === null) return false;
+  if (duration === 'short') return seconds < 240;
+  if (duration === 'medium') return seconds >= 240 && seconds <= 1200;
+  return seconds > 1200; // long
+}
+
+/** Category ids that CalmCove uses for cheap "variety" charts (1 unit each). */
+const CHART_CATEGORY_IDS = ['27', '10', '28']; // Education, Music, Science & Technology
+
+const MAX_SUBSCRIPTION_CHANNELS = 8;
+const MAX_INTEREST_SEARCHES = 2;
+const UPLOADS_PER_CHANNEL = 6;
+
+function describeError(err: unknown): string {
+  if (err instanceof QuotaExhaustedError) return err.message;
+  if (err instanceof MissingApiKeyError) return 'No YouTube API key configured.';
+  if (err instanceof InvalidApiKeyError) return 'The YouTube API key was rejected. Check YOUTUBE_API_KEY.';
+  if (err instanceof ApiDisabledError) return 'The YouTube Data API v3 is not enabled for this key/project.';
+  if (err instanceof NetworkError) return 'Could not reach the YouTube API. Showing locally cached results.';
+  if (err instanceof YouTubeError) return err.message;
+  return `Unexpected error: ${(err as Error).message}`;
+}
+
+let fixturesSeededFor: string | null = null;
+
+/** Demo mode stores the fixture rows once per process, then reads them locally. */
+async function ensureFixtures(now = new Date()) {
+  const stamp = now.toISOString().slice(0, 13);
+  if (fixturesSeededFor === stamp) return;
+  // SQLite does not support createMany({ skipDuplicates }), so upsert each row.
+  for (const channel of FIXTURE_CHANNELS) {
+    await prisma.youTubeChannel.upsert({
+      where: { youtubeId: channel.youtubeId },
+      create: { ...channel },
+      update: { title: channel.title, topic: channel.topic },
+    });
+  }
+  await upsertVideos(fixtureVideos(now));
+  fixturesSeededFor = stamp;
+}
+
+function candidateSourceFor(
+  video: { channelYoutubeId: string; topic: string | null },
+  subscribed: ReadonlySet<string>,
+  interestTopics: ReadonlySet<string>,
+): Candidate['source'] {
+  if (subscribed.has(video.channelYoutubeId)) return 'subscription';
+  if (video.topic && interestTopics.has(video.topic)) return 'interest';
+  return 'exploration';
+}
+
+/** Builds the candidate pool for a feed scope, respecting quota and cache. */
+export async function gatherCandidates(
+  userId: string,
+  ctx: Awaited<ReturnType<typeof buildUserContext>>,
+  scope: 'home' | 'subscriptions' | 'search' | 'channel' | 'shorts',
+  options: {
+    query?: string; channelYoutubeId?: string; topic?: string;
+    withinDays?: number; duration?: DurationFilter;
+  } = {},
+): Promise<{ candidates: Candidate[]; notices: FeedNotice[] }> {
+  const notices: FeedNotice[] = [];
+
+  // ---------------------------------------------------------------- demo mode
+  if (isDemoMode()) {
+    await ensureFixtures(ctx.now);
+    const all = await prisma.video.findMany({ where: { isFixture: true }, include: { channel: true } });
+    const subscribed = new Set(ctx.subscribedChannelIds);
+    const interestTopics = new Set(ctx.interests.map((i) => i.topic));
+    const query = options.query?.toLowerCase() ?? '';
+    const filtered = all.filter((v) => {
+      if (scope === 'subscriptions') return subscribed.has(v.channel?.youtubeId ?? '');
+      if (scope === 'channel') return v.channel?.youtubeId === options.channelYoutubeId;
+      if (scope === 'search') {
+        if (!query) return false;
+        const hay = `${v.title} ${v.description} ${v.tags} ${v.topic ?? ''} ${v.categoryName ?? ''} ${v.channel?.title ?? ''}`.toLowerCase();
+        return query.split(/\s+/).filter(Boolean).every((term) => hay.includes(term));
+      }
+      return true;
+    });
+    // These rows already carry their channel relation from ensureFixtures().
+    const candidates: Candidate[] = filtered.map((v) => {
+      const rankable = toRankable(v);
+      return {
+        video: rankable,
+        source: scope === 'subscriptions' ? 'subscription' : candidateSourceFor(rankable, subscribed, interestTopics),
+      };
+    });
+    notices.push({
+      kind: 'demo',
+      message: 'Demo mode: no YOUTUBE_API_KEY is set, so CalmCove is showing a local fixture dataset of real public video IDs.',
+    });
+    const cutoff = options.withinDays
+      ? ctx.now.getTime() - options.withinDays * 86_400_000
+      : null;
+    const scoped = candidates.filter((c) => {
+      if (options.topic && inferTopic(c.video) !== options.topic) return false;
+      if (options.duration && !matchesDuration(c.video.durationSeconds, options.duration)) return false;
+      if (cutoff !== null) {
+        const published = new Date(c.video.publishedAt).getTime();
+        if (published < cutoff) return false;
+      }
+      return true;
+    });
+    return { candidates: scoped.slice(0, 60), notices };
+  }
+
+  // ---------------------------------------------------------------- live mode
+  const wanted: string[] = [];
+  const sourceById = new Map<string, Candidate['source']>();
+  const subscribed = new Set(ctx.subscribedChannelIds);
+  const interestTopics = new Set(ctx.interests.map((i) => i.topic));
+
+  const addIds = (ids: readonly string[], source: Candidate['source']) => {
+    for (const id of ids) {
+      if (!sourceById.has(id)) {
+        sourceById.set(id, source);
+        wanted.push(id);
+      }
+    }
+  };
+
+  if (scope === 'search') {
+    const q = options.query?.trim();
+    if (q) {
+      try {
+        const ids = await searchVideoIds({
+          query: q,
+          maxResults: 25,
+          safeSearch: 'moderate',
+          ...(options.duration && options.duration !== 'any' ? { videoDuration: options.duration } : {}),
+          ...(options.withinDays
+            ? { publishedAfter: new Date(ctx.now.getTime() - options.withinDays * 86_400_000) }
+            : {}),
+        });
+        addIds(ids, 'search');
+      } catch (err) {
+        notices.push({ kind: err instanceof QuotaExhaustedError ? 'quota' : 'error', message: describeError(err) });
+      }
+    }
+  } else {
+    // 1. Subscribed channels' uploads playlists (1 unit per channel, not 100).
+    if (scope === 'home' || scope === 'subscriptions') {
+      const subs = await prisma.subscription.findMany({
+        where: { userId },
+        include: { channel: true },
+        orderBy: { createdAt: 'desc' },
+        take: MAX_SUBSCRIPTION_CHANNELS,
+      });
+      for (const sub of subs) {
+        try {
+          const ids = await fetchChannelUploads(sub.channel.youtubeId, UPLOADS_PER_CHANNEL);
+          addIds(ids, 'subscription');
+        } catch (err) {
+          notices.push({ kind: err instanceof QuotaExhaustedError ? 'quota' : 'error', message: describeError(err) });
+          if (err instanceof QuotaExhaustedError) break;
+        }
+      }
+    }
+
+    // 2. A small number of interest searches (100 units each, cached 12h).
+    if (scope === 'home') {
+      const interests = await prisma.interest.findMany({
+        where: { userId }, orderBy: { weight: 'desc' }, take: MAX_INTEREST_SEARCHES,
+      });
+      for (const interest of interests) {
+        try {
+          const ids = await searchVideoIds({
+            query: interest.topic, maxResults: 12, safeSearch: 'moderate', videoDuration: 'medium',
+          });
+          addIds(ids, 'interest');
+        } catch (err) {
+          notices.push({ kind: err instanceof QuotaExhaustedError ? 'quota' : 'error', message: describeError(err) });
+          if (err instanceof QuotaExhaustedError) break;
+        }
+      }
+    }
+
+    // 3. Category charts: cheap (1 unit) and a good source of exploration.
+    if (scope === 'home' || scope === 'channel') {
+      for (const categoryId of CHART_CATEGORY_IDS.slice(0, scope === 'home' ? 2 : 1)) {
+        try {
+          const ids = await fetchMostPopular({ videoCategoryId: categoryId, maxResults: 12 });
+          addIds(ids, 'chart');
+        } catch (err) {
+          notices.push({ kind: err instanceof QuotaExhaustedError ? 'quota' : 'error', message: describeError(err) });
+          if (err instanceof QuotaExhaustedError) break;
+        }
+      }
+    }
+
+    // 4. Channel scope: that channel's uploads only.
+    if (scope === 'channel' && options.channelYoutubeId) {
+      try {
+        const ids = await fetchChannelUploads(options.channelYoutubeId, 24);
+        addIds(ids, 'interest');
+      } catch (err) {
+        notices.push({ kind: err instanceof QuotaExhaustedError ? 'quota' : 'error', message: describeError(err) });
+      }
+    }
+  }
+
+  if (wanted.length === 0) {
+    return { candidates: [], notices };
+  }
+
+  let rows: Awaited<ReturnType<typeof ensureVideos>> = [];
+  try {
+    rows = await ensureVideos(wanted, 6 * 60 * 60 * 1000);
+  } catch (err) {
+    notices.push({ kind: err instanceof QuotaExhaustedError ? 'quota' : 'error', message: describeError(err) });
+    // Fall back to whatever is already cached locally.
+    rows = await prisma.video.findMany({ where: { youtubeId: { in: wanted } }, include: { channel: true } });
+  }
+
+  const candidates: Candidate[] = rows.map((v) => {
+    const rankable = toRankable(v);
+    const source = scope === 'subscriptions'
+      ? 'subscription'
+      : sourceById.get(v.youtubeId) ?? candidateSourceFor(rankable, subscribed, interestTopics);
+    return { video: rankable, source };
+  });
+
+  const cutoff = options.withinDays ? ctx.now.getTime() - options.withinDays * 86_400_000 : null;
+  const scoped = candidates.filter((c) => {
+    if (options.topic && inferTopic(c.video) !== options.topic) return false;
+    if (options.duration && !matchesDuration(c.video.durationSeconds, options.duration)) return false;
+    if (cutoff !== null && new Date(c.video.publishedAt).getTime() < cutoff) return false;
+    return true;
+  });
+  return { candidates: scoped, notices };
+}
+
+async function quotaSnapshot() {
+  if (isDemoMode()) return null;
+  try {
+    const q = await readQuota();
+    return { used: q.used, limit: q.limit, remaining: q.remaining, resetsAt: q.resetsAt.toISOString() };
+  } catch {
+    return null;
+  }
+}
+
+async function runFeed(
+  userId: string,
+  scope: 'home' | 'subscriptions' | 'search' | 'channel' | 'shorts',
+  page: number,
+  options: {
+    query?: string; channelYoutubeId?: string; topic?: string;
+    withinDays?: number; duration?: DurationFilter;
+  } = {},
+): Promise<FeedResult> {
+  const ctx = await buildUserContext(userId, { page, pageSize: PAGE_SIZE });
+  const { candidates, notices } = await gatherCandidates(userId, ctx, scope, options);
+  const result = buildFeed({ candidates, context: ctx });
+  return {
+    page: result,
+    notices,
+    demoMode: isDemoMode(),
+    quota: await quotaSnapshot(),
+  };
+}
+
+export const buildHomeFeed = (userId: string, page = 0, topic?: string) =>
+  runFeed(userId, 'home', page, { topic });
+export const buildSubscriptionsFeed = (userId: string, page = 0) => runFeed(userId, 'subscriptions', page);
+export const buildSearchFeed = (
+  userId: string, query: string, page = 0, filters: SearchFilters = {},
+) => runFeed(userId, 'search', page, { query, ...filters });
+export const buildChannelFeed = (userId: string, channelYoutubeId: string, page = 0) =>
+  runFeed(userId, 'channel', page, { channelYoutubeId });
+export const buildShortsFeed = (userId: string, page = 0) => runFeed(userId, 'shorts', page);
+
+/** A calm-ranked up-next list for the watch page. */
+export async function buildUpNext(userId: string, currentYoutubeId: string, limit = 10) {
+  const ctx = await buildUserContext(userId, { page: 0, pageSize: limit + 1 });
+  const { candidates } = await gatherCandidates(userId, ctx, 'home');
+  const withoutCurrent = candidates.filter((c) => c.video.youtubeId !== currentYoutubeId);
+  const result = buildFeed({ candidates: withoutCurrent, context: { ...ctx, pageSize: limit } });
+  return result.items.slice(0, limit);
+}
+
+/** Resolves one video for the watch page, fetching or reusing the local cache. */
+export async function getVideoForWatch(youtubeId: string) {
+  const existing = await prisma.video.findUnique({
+    where: { youtubeId }, include: { channel: true },
+  });
+  if (existing && Date.now() - existing.cachedAt.getTime() < 6 * 60 * 60 * 1000) return existing;
+
+  if (isDemoMode()) {
+    const fixtures = fixtureVideos(new Date());
+    const match = fixtures.find((f) => f.youtubeId === youtubeId);
+    if (match) {
+      const rows = await upsertVideos([match]);
+      return rows[0] ?? existing;
+    }
+    return existing;
+  }
+
+  try {
+    const items = await fetchVideosByIds([youtubeId]);
+    const normalized = items.map((i) => normalizeYtVideo(i)).filter((v): v is NormalizedVideo => v !== null);
+    if (normalized.length > 0) {
+      const rows = await upsertVideos(normalized);
+      return rows[0] ?? existing;
+    }
+  } catch {
+    // Fall through to the cached row so the page still renders.
+  }
+  return existing;
+}

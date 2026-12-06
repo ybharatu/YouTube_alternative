@@ -1,0 +1,71 @@
+'use client';
+
+import Link from 'next/link';
+import { useActionState } from 'react';
+import { signInAction, signUpAction, type ActionState } from '@/lib/actions';
+import { WaveIcon } from './icons';
+
+const INITIAL: ActionState = { ok: false };
+
+/**
+ * Local email/password form. CalmCove has no third-party sign-in: accounts and
+ * sessions live entirely in the local SQLite database.
+ */
+export function AuthForm({ mode, next }: { mode: 'login' | 'signup'; next?: string }) {
+  const action = mode === 'login' ? signInAction : signUpAction;
+  const [state, formAction, pending] = useActionState(action, INITIAL);
+
+  return (
+    <div style={{ maxWidth: 420, margin: '8vh auto', padding: 24 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
+        <span style={{ color: 'var(--cc-accent)', display: 'inline-flex' }}><WaveIcon size={28} /></span>
+        <span style={{ fontSize: 24, fontWeight: 700 }}>CalmCove</span>
+      </div>
+      <p className="cc-field__hint" style={{ marginBottom: 20 }}>
+        A calm-first video feed. Sign in to keep your own subscriptions, history and calm settings.
+      </p>
+
+      <form action={formAction}>
+        {next ? <input type="hidden" name="next" value={next} /> : null}
+        <div className="cc-field">
+          <label htmlFor="email">Email</label>
+          <input id="email" name="email" type="email" autoComplete="email" required />
+        </div>
+        {mode === 'signup' ? (
+          <div className="cc-field">
+            <label htmlFor="username">Username</label>
+            <input id="username" name="username" type="text" autoComplete="username" required minLength={2} />
+          </div>
+        ) : null}
+        <div className="cc-field">
+          <label htmlFor="password">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+            required
+            minLength={mode === 'signup' ? 8 : undefined}
+          />
+          {mode === 'signup' ? <span className="cc-field__hint">At least 8 characters.</span> : null}
+        </div>
+
+        {state.error ? (
+          <p className="cc-notice cc-notice--error" data-testid="auth-error" role="alert">{state.error}</p>
+        ) : null}
+
+        <button className="cc-btn cc-btn--primary" type="submit" disabled={pending} style={{ width: '100%', justifyContent: 'center' }}>
+          {pending ? 'Please wait…' : mode === 'login' ? 'Sign in' : 'Create account'}
+        </button>
+      </form>
+
+      <p style={{ marginTop: 16, fontSize: 13, color: 'var(--cc-text-secondary)' }}>
+        {mode === 'login' ? (
+          <>No account yet? <Link href="/signup" style={{ color: 'var(--cc-accent)' }}>Create one</Link>.</>
+        ) : (
+          <>Already have an account? <Link href="/login" style={{ color: 'var(--cc-accent)' }}>Sign in</Link>.</>
+        )}
+      </p>
+    </div>
+  );
+}
