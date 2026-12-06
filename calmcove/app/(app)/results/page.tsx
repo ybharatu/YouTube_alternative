@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { CaughtUp, FeedGrid } from '@/components/FeedGrid';
 import { NoticeBanner } from '@/components/NoticeBanner';
 import { ShowMoreLink } from '@/components/ShowMoreLink';
+import { SearchIcon } from '@/components/icons';
 import { requireUser } from '@/lib/auth';
 import { toCardData } from '@/lib/card';
 import { buildSearchFeed } from '@/lib/feed';
@@ -9,6 +10,33 @@ import { getLibraryFlags } from '@/lib/library';
 import { getSettings } from '@/lib/user-context';
 
 export const dynamic = 'force-dynamic';
+
+/**
+ * The search field for this page.
+ *
+ * Needed because below ~700px the masthead search is hidden and replaced by an
+ * icon that links here with no query — so without this there was nowhere in the
+ * app to type a search on a phone. Shared by both branches so the empty state
+ * and the results state cannot drift apart.
+ */
+function SearchBox({ q }: { q: string }) {
+  return (
+    <form action="/results" method="get" role="search" className="cc-search cc-search--page">
+      <input
+        className="cc-search__input"
+        type="search"
+        name="q"
+        defaultValue={q}
+        placeholder="Search calmly"
+        aria-label="Search CalmCove"
+        data-testid="results-search-input"
+      />
+      <button className="cc-search__btn" type="submit" aria-label="Search" data-testid="results-search-submit">
+        <SearchIcon />
+      </button>
+    </form>
+  );
+}
 
 const MAX_PAGES = 5;
 
@@ -91,10 +119,11 @@ export default async function ResultsPage({
   if (!q) {
     return (
       <div className="cc-page cc-page--narrow">
+        <SearchBox q="" />
         <div className="cc-empty" data-testid="search-empty">
           <h1 style={{ fontSize: 20, margin: '0 0 8px' }}>Search CalmCove</h1>
           <p style={{ margin: 0 }}>
-            Type something into the search box above. Results are ranked by calm, not by clicks —
+            Type a topic into the box above. Results are ranked by calm, not by clicks —
             {' '}there is no autoplay chain waiting at the bottom.
           </p>
         </div>
@@ -116,13 +145,19 @@ export default async function ResultsPage({
 
   return (
     <div className="cc-page">
+      <SearchBox q={q} />
+
       <h1 style={{ fontSize: 22, fontWeight: 700, margin: '0 0 4px' }}>
-        Results for <span style={{ color: 'var(--cc-accent-strong)' }}>{q}</span>
+        {q
+          ? <>Results for <span style={{ color: 'var(--cc-accent-strong)' }}>{q}</span></>
+          : 'Search CalmCove'}
       </h1>
       <p className="cc-field__hint" style={{ margin: '0 0 16px' }}>
-        {cards.length === 0
-          ? 'Nothing matched.'
-          : `${cards.length} result${cards.length === 1 ? '' : 's'} ranked by calm relevance.`}
+        {q === ''
+          ? 'Type a topic above. Results are ranked by calm, and you can filter by upload date and length.'
+          : cards.length === 0
+            ? 'Nothing matched.'
+            : `${cards.length} result${cards.length === 1 ? '' : 's'} ranked by calm relevance.`}
         {last.quota ? ` YouTube API quota used today: ${last.quota.used}/${last.quota.limit} units.` : ''}
       </p>
 

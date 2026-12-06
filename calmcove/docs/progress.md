@@ -569,6 +569,27 @@ explains how to keep the machine warm (`auto_stop_machines = false`,
 **Measured locally** on the home feed: **3569 ms** to first byte with the API cache
 cleared, versus **676 ms** warm. `scripts/clear-cache.ts` reproduces the cold case.
 
+### Fix: search was impossible on a phone
+
+A user reported being unable to search on their phone. That was a genuine break,
+not a polish issue.
+
+Below ~700px the responsive rules hide the masthead search field and show an icon
+instead — that part mirrors the reference. But the icon was a `Link` to `/results`
+**with no query**, and the results page had **no search input of its own**. So on a
+phone the path was: tap search → land on a page saying "Nothing matched" with
+nowhere to type. Search was unreachable at any width under 700px.
+
+The results page now renders its own search box, shared by both of its branches
+(the empty state and the results state) so they cannot drift apart again. It is
+shown at every width, since a search page with no search field is odd on desktop
+too. It is a plain `GET` form to `/results`, so it works without JavaScript.
+
+**Verified at 390×844:** the field is visible (286 px), the submit button is
+visible, the masthead search is correctly hidden, the form is `GET /results` with
+input name `q`, and `/results?q=whale facts` renders 12 results with the field
+still present and pre-filled.
+
 ## Known problems and limitations
 
 - **Demo-mode ranking spread is modest.** The fixture catalogue uses real public video IDs

@@ -1000,3 +1000,21 @@ button {
   border-radius: var(--cc-thumb-radius);
   text-align: center;
 }
+
+/* ------------------------------------------------- search box on the results page */
+/*
+ * On phones the masthead search is hidden below 700px and replaced by an icon,
+ * so this page needs its own field or there is nowhere to type a query.
+ * It is shown at every width, because a search page with no search box is odd
+ * even on desktop.
+ */
+.cc-search--page {
+  max-width: 640px;
+  margin: 0 0 20px;
+}
+
+@media (max-width: 699px) {
+  .cc-search--page {
+    max-width: none;
+  }
+}
