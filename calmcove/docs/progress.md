@@ -204,6 +204,57 @@ are listed under "Known problems and limitations" below.
 
 ---
 
+### Live YouTube Data API v3 — verified with a real key
+
+A real `YOUTUBE_API_KEY` was supplied and the live path was exercised end to end. Every
+claim below is from an actual run against `www.googleapis.com/youtube/v3`.
+
+**Raw credential** (`node --env-file=.env scripts/api-smoke.mjs`, 105 units):
+
+| Endpoint | Result |
+| --- | --- |
+| `videos.list` (2 ids) | 2 items, 280 ms — real titles/durations returned |
+| `channels.list` (+`contentDetails`) | uploads playlist resolved (`UU…`) |
+| `playlistItems.list` | 3 recent uploads |
+| `videos.list?chart=mostPopular` | 1 item |
+| `videoCategories.list` | 32 categories |
+| `search.list` | 3 items (deliberate 100-unit call) |
+
+**Through the app, in live mode:**
+
+| Check | Result |
+| --- | --- |
+| Demo banner | Gone. No notices anywhere. |
+| Home feed | Real videos with real titles, channels, view counts and ages; no fixture rows. |
+| Search (`?q=calm piano music`) | 9 real results, ranked by calm. |
+| Channel page (real channel id) | Real channel header + 3 uploads-playlist cards. |
+| Watch page (real video) | Real metadata, 10 up-next items, official player mounted. |
+| **Actual playback** | Confirmed: after a genuine user click the player state is `Playing` and the position readout advances (`0:12 / 11:53`). |
+| Watch-time tracking | `Watched today: 0:27` after ~12 s of playback. |
+| Local history | Real video recorded with `isFixture=false`. |
+| **Quota accounting** | First feed build cost **209 units**; a full reload of the same feed cost **0 additional units** (served from cache, ledger unchanged). |
+| Local store after live use | 55 videos, 46 channels cached. |
+
+**Explainability on real data.** The "Why this video?" panel shows the true components, e.g.
+`relevance 63% × calm 100% × freshness 73% = 0.4602`, with `−0.180 Your past "too stressful"
+feedback`, `−0.240 You have watched a lot of music recently` and `+0.350 Calm / educational
+signal`. The feedback and anti-rut rules are visibly acting on live candidates.
+
+**Bug found and fixed during this test.** Re-opening the same watch page created a new
+history row each time (four rows for one video). `recordWatchAction` now keeps **one history
+entry per video**, moving the existing row to the top instead of duplicating — which also
+makes the write idempotent against React's development double-invoke. Existing duplicates
+were collapsed (`scripts/dedupe-history.ts`: 17 rows → 8). Verified: loading the same watch
+page twice still yields exactly one row.
+
+**Autoplay note.** Enabling the autoplay setting passes `autoplay=1` to the embed, but a
+fresh browser profile blocks unmuted autoplay until the page has user activation — that is
+Chrome's autoplay policy, and the player correctly reports `Paused` rather than pretending to
+play. Playback starts normally on a real click.
+
+The API key is read server-side only and is never printed by these scripts;
+`scripts/api-smoke.mjs` outputs lengths and results, never the credential.
+
 ## Known problems and limitations
 
 - **Demo-mode ranking spread is modest.** The fixture catalogue uses real public video IDs
@@ -220,6 +271,17 @@ are listed under "Known problems and limitations" below.
   channel-level community/Discussion tabs, live chat, and the miniplayer are out of scope
   (see `docs/reference-spec.md` → differences).
 - **Out of scope by instruction**: direct messaging and video uploading.
+- **The calm lexicon is English-only, observed on live data.** The Education chart
+  (`videoCategoryId=27`) returned a Hindi news video whose title contains no English
+  outrage/fear terms, so it received no language penalty and only the mild category
+  treatment. This is exactly the limitation described in `docs/ranking-spec.md` §8:
+  non-English metadata falls through to a neutral calm score. Adding per-language lexicons
+  would fix it and is not implemented.
+- **Uploader-declared categories are unreliable.** The same chart result shows that relying
+  on `categoryId` for sensitivity is weak, which is why the ranker also infers a topic from
+  the text and prefers the larger of the two penalties.
+- **Comments remain unexercised end to end.** They are off by default; turning them on makes
+  a real `commentThreads.list` call, which was not run with the live key.
 - The optional toxicity and LLM classifiers exist in the scoring contract but are disabled
   by default and are not covered end-to-end.
 - `next dev` prints a cross-origin note for `/_next/hmr` unless `allowedDevOrigins` includes

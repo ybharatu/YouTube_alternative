@@ -166,8 +166,11 @@ export async function toggleWatchLaterAction(formData: FormData): Promise<void> 
 
 /**
  * Records a watch. Called once per watch-page mount by the client recorder.
- * Events within 30 seconds of the previous one for the same video are ignored
- * so React's development double-invoke cannot double count.
+ *
+ * History keeps one row per video: re-watching moves the existing entry to the
+ * top instead of inserting a duplicate, which is how the reference behaves and
+ * keeps the history page readable. The write is therefore idempotent, so React's
+ * development double-invoke cannot create extra rows.
  */
 export async function recordWatchAction(youtubeId: string, source: string, secondsWatched = 0): Promise<void> {
   const user = await getCurrentUser();
@@ -175,13 +178,25 @@ export async function recordWatchAction(youtubeId: string, source: string, secon
   const videoId = await localVideoId(youtubeId);
   if (!videoId) return;
 
-  const recent = await prisma.watchEvent.findFirst({
-    where: { userId: user.id, videoId, watchedAt: { gte: new Date(Date.now() - 30_000) } },
+  const existing = await prisma.watchEvent.findFirst({
+    where: { userId: user.id, videoId },
+    orderBy: { watchedAt: 'desc' },
   });
-  if (recent) return;
+
+  if (existing) {
+    await prisma.watchEvent.update({
+      where: { id: existing.id },
+      data: {
+        watchedAt: new Date(),
+        source: source.slice(0, 32),
+        secondsWatched: Math.max(existing.secondsWatched, Math.round(secondsWatched)),
+      },
+    });
+    return;
+  }
 
   await prisma.watchEvent.create({
-    data: { userId: user.id, videoId, source: source.slice(0, 32), secondsWatched },
+    data: { userId: user.id, videoId, source: source.slice(0, 32), secondsWatched: Math.round(secondsWatched) },
   });
 }
 
