@@ -5,7 +5,9 @@ import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { prisma } from './db';
 import {
-  createSession, destroySession, getCurrentUser, hashPassword, requireUser, verifyPassword,
+  DUMMY_PASSWORD_HASH, createSession, destroySession, findUserByIdentifier,
+  forgetAccount, forgetAllAccounts, getCurrentUser, hashPassword, listDeviceAccounts,
+  requireUser, setActiveAccount, verifyPassword,
 } from './auth';
 import { getSettings } from './user-context';
 import {
@@ -71,10 +73,15 @@ export async function signUpAction(_prev: ActionState, formData: FormData): Prom
 }
 
 export async function signInAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
-  const email = String(formData.get('email') ?? '').trim().toLowerCase();
+  // Accepts either an email address or a username. The field is still called
+  // `email` on older forms, so both names are read.
+  const identifier = String(formData.get('identifier') ?? formData.get('email') ?? '').trim();
   const password = String(formData.get('password') ?? '');
   const next = String(formData.get('next') ?? '/');
-  if (!email || !password) return { ok: false, error: 'Enter your email and password.' };
+  if (!identifier || !password) {
+    return { ok: false, error: 'Enter your email or username, and your password.' };
+  }
+  const email = identifier.toLowerCase();
 
   // Two limits, because either one alone is easy to defeat: per (IP + email)
   // stops password guessing against one account, per IP stops address rotation.
@@ -88,20 +95,67 @@ export async function signInAction(_prev: ActionState, formData: FormData): Prom
   if (!pairLimit.allowed) return { ok: false, error: retryMessage(pairLimit.retryAfterSeconds) };
   if (!ipLimit.allowed) return { ok: false, error: retryMessage(ipLimit.retryAfterSeconds) };
 
-  const user = await prisma.user.findUnique({ where: { email } });
-  if (!user || !(await verifyPassword(password, user.passwordHash))) {
-    // Record the same failure whether the account exists or not, so the response
-    // does not reveal which emails are registered.
+  const found = await findUserByIdentifier(identifier);
+  // Always run the hash comparison, even with no account, so the response time
+  // does not reveal whether the email or username exists.
+  const okPassword = await verifyPassword(password, found?.passwordHash ?? DUMMY_PASSWORD_HASH);
+  if (!found || !okPassword) {
+    // The message is the same whether the account exists or not, for the same
+    // reason — and it names all three possibilities.
     await Promise.all([recordFailure(pairKey), recordFailure(ipKey)]);
-    return { ok: false, error: 'Incorrect email or password.' };
+    return { ok: false, error: 'Incorrect email, username or password.' };
   }
   await Promise.all([clearFailures(pairKey), clearFailures(ipKey)]);
-  await createSession(user.id);
+  await createSession(found.id);
   redirect(next.startsWith('/') ? next : '/');
 }
 
+/**
+ * Signs out of the active account only.
+ *
+ * Other accounts signed in on this device stay put, so this switches to the next
+ * one rather than dumping the viewer back at the login screen.
+ */
 export async function signOutAction(): Promise<void> {
+  const user = await getCurrentUser();
+  const remaining = (await listDeviceAccounts()).filter((a) => a.userId !== user?.id);
   await destroySession();
+
+  const nextAccount = remaining[0];
+  if (nextAccount && (await setActiveAccount(nextAccount.id))) redirect('/');
+  redirect('/login');
+}
+
+/** Switches the active account on this device. No password required. */
+export async function switchAccountAction(formData: FormData): Promise<void> {
+  const sessionId = String(formData.get('sessionId') ?? '');
+  const next = String(formData.get('next') ?? '/');
+  const ok = await setActiveAccount(sessionId);
+  redirect(ok ? (next.startsWith('/') ? next : '/') : '/login');
+}
+
+/** Removes one account from this device and revokes its session. */
+export async function removeAccountAction(formData: FormData): Promise<void> {
+  const sessionId = String(formData.get('sessionId') ?? '');
+  const current = await getCurrentUser();
+  const accounts = await listDeviceAccounts();
+  const target = accounts.find((a) => a.id === sessionId);
+  if (!target) redirect('/');
+
+  const wasActive = target.userId === current?.id;
+  await forgetAccount(sessionId);
+
+  if (wasActive) {
+    const nextAccount = (await listDeviceAccounts())[0];
+    if (nextAccount && (await setActiveAccount(nextAccount.id))) redirect('/');
+    redirect('/login');
+  }
+  redirect('/');
+}
+
+/** Signs out of every account on this device. */
+export async function signOutAllAction(): Promise<void> {
+  await forgetAllAccounts();
   redirect('/login');
 }
 

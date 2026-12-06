@@ -3,16 +3,11 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState, useSyncExternalStore } from 'react';
-import { signOutAction } from '@/lib/actions';
+import { AccountMenu, type AccountSummary } from '@/components/AccountMenu';
 import {
   BellIcon, HistoryIcon, HomeIcon, LikeIcon, MenuIcon, PlaylistIcon, SaveIcon, SearchIcon,
   SettingsIcon, ShortsIcon, SubscriptionsIcon, UserIcon, WaveIcon,
 } from './icons';
-
-export interface ShellUser {
-  username: string;
-  email: string;
-}
 
 export interface ShellChannel {
   youtubeId: string;
@@ -88,12 +83,12 @@ const YOU = [
  * the wordmark, icons and palette are CalmCove's own.
  */
 export function AppShell({
-  user,
+  accounts,
   unreadCount,
   subscriptions,
   children,
 }: {
-  user: ShellUser;
+  accounts: AccountSummary[];
   unreadCount: number;
   subscriptions: ShellChannel[];
   children: React.ReactNode;
@@ -191,16 +186,7 @@ export function AppShell({
             ) : null}
           </Link>
           <Link href="/settings" className="cc-icon-btn" aria-label="Settings"><SettingsIcon /></Link>
-          <form action={signOutAction}>
-            <button
-              type="submit"
-              className="cc-avatar"
-              title={`Signed in as ${user.username} — click to sign out`}
-              data-testid="sign-out"
-            >
-              {user.username.slice(0, 1).toUpperCase()}
-            </button>
-          </form>
+          <AccountMenu accounts={accounts} />
         </div>
       </header>
 

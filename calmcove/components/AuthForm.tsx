@@ -15,11 +15,14 @@ export function AuthForm({
   mode,
   next,
   inviteRequired = false,
+  adding = false,
 }: {
   mode: 'login' | 'signup';
   next?: string;
   /** When true, sign-up is gated and the invite field is shown. */
   inviteRequired?: boolean;
+  /** True when adding another account to the device rather than signing in fresh. */
+  adding?: boolean;
 }) {
   const action = mode === 'login' ? signInAction : signUpAction;
   const [state, formAction, pending] = useActionState(action, INITIAL);
@@ -30,15 +33,38 @@ export function AuthForm({
         <span style={{ color: 'var(--cc-accent)', display: 'inline-flex' }}><WaveIcon size={28} /></span>
         <span style={{ fontSize: 24, fontWeight: 700 }}>CalmCove</span>
       </div>
+      <h1 style={{ fontSize: 20, fontWeight: 700, margin: '0 0 6px' }}>
+        {adding ? 'Add another account' : mode === 'login' ? 'Sign in' : 'Create your account'}
+      </h1>
       <p className="cc-field__hint" style={{ marginBottom: 20 }}>
-        A calm-first video feed. Sign in to keep your own subscriptions, history and calm settings.
+        {adding
+          ? 'Sign in below and this account is added to the switcher. Your other accounts stay signed in.'
+          : 'A calm-first video feed. Sign in to keep your own subscriptions, history and calm settings.'}
       </p>
 
       <form action={formAction}>
         {next ? <input type="hidden" name="next" value={next} /> : null}
+        {/*
+          Sign-in accepts either identifier. `type="email"` would refuse a
+          username, so the login field is plain text and is only validated as an
+          email on the sign-up path.
+        */}
         <div className="cc-field">
-          <label htmlFor="email">Email</label>
-          <input id="email" name="email" type="email" autoComplete="email" required />
+          <label htmlFor={mode === 'login' ? 'identifier' : 'email'}>
+            {mode === 'login' ? 'Email or username' : 'Email'}
+          </label>
+          {mode === 'login' ? (
+            <input
+              id="identifier"
+              name="identifier"
+              type="text"
+              autoComplete="username"
+              required
+              data-testid="identifier"
+            />
+          ) : (
+            <input id="email" name="email" type="email" autoComplete="email" required />
+          )}
         </div>
         {mode === 'signup' ? (
           <div className="cc-field">

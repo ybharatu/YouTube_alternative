@@ -1,5 +1,5 @@
 import { AppShell } from '@/components/AppShell';
-import { requireUser } from '@/lib/auth';
+import { listDeviceAccounts, requireUser } from '@/lib/auth';
 import { getSubscriptions, getUnreadNotificationCount } from '@/lib/library';
 
 /** Every page inside this group requires a signed-in user. */
@@ -10,9 +10,14 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     getUnreadNotificationCount(user.id),
   ]);
 
+  // Every account signed in on this device, for the switcher.
+  const accounts = await listDeviceAccounts();
+
   return (
     <AppShell
-      user={{ username: user.username, email: user.email }}
+      accounts={accounts.map((a) => ({
+        id: a.id, username: a.username, email: a.email, active: a.active,
+      }))}
       unreadCount={unread}
       subscriptions={subscriptions.map((s) => ({ youtubeId: s.channel.youtubeId, title: s.channel.title }))}
     >

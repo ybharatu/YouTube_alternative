@@ -1169,3 +1169,106 @@ button {
   z-index: 44;
   background: rgba(0, 0, 0, 0.55);
 }
+
+/* ------------------------------------------------------------ account switcher */
+.cc-account {
+  position: relative;
+}
+
+.cc-account__panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  width: min(320px, calc(100vw - 24px));
+  padding: 8px;
+  border: 1px solid var(--cc-border);
+  border-radius: 12px;
+  background: var(--cc-surface);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+.cc-account__heading {
+  margin: 4px 8px 8px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--cc-text-dim);
+}
+
+.cc-account__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 10px;
+}
+
+.cc-account__row[data-active='true'] {
+  background: var(--cc-surface-2, rgba(255, 255, 255, 0.04));
+}
+
+.cc-account__who {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.cc-account__who strong {
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cc-account__who .cc-field__hint {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cc-account__active {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--cc-accent);
+}
+
+.cc-avatar--sm {
+  width: 28px;
+  height: 28px;
+  font-size: 12px;
+  cursor: default;
+}
+
+.cc-account__actions {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--cc-border);
+  display: flex;
+  flex-direction: column;
+}
+
+.cc-account__action {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 9px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--cc-text);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.cc-account__action:hover {
+  background: var(--cc-surface-2, rgba(255, 255, 255, 0.06));
+}
+
+.cc-account__action--danger {
+  color: var(--cc-danger, #ff8a8a);
+}

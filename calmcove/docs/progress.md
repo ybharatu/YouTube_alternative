@@ -652,6 +652,39 @@ drawer is never overlapped.
 and the backdrop closes it again. **At 1440px** the same button still collapses the
 guide 240px → 72px with no backdrop, so desktop behaviour is unchanged.
 
+### Multiple accounts on a device, and sign-in by username
+
+Two requests: switch accounts without retyping a password, and sign in with either
+an email or a username.
+
+**Sign in by email or username.** `findUserByIdentifier` tries the email
+(lowercased), then an exact username, then a lowercased username — `mode:
+'insensitive'` is not available on SQLite, so the third attempt covers
+capitalisation. The login field is plain text; `type="email"` would refuse a
+username. Timing is equalised by always running the hash comparison, using a
+correctly-shaped dummy hash when no account matched — it must pass
+`verifyPassword`'s `scrypt$salt$hash` format check or that function returns early
+and the timing difference it exists to hide comes straight back.
+
+**Account switching.** A second httpOnly cookie holds the session tokens for every
+account signed in on this device, newest first, capped at 5. Switching is a form
+POST carrying only the **session id**; the server maps that back to the token from
+the cookie, so the credential never reaches the DOM. `listDeviceAccounts` prunes
+expired and revoked sessions, so signing out elsewhere removes the account from the
+switcher.
+
+Signing out of the active account removes just that one and switches to the next,
+rather than dumping the viewer at the login screen.
+
+**The trade-off to be aware of:** a device with several accounts holds several
+valid credentials in one cookie, so stealing it is worth more than stealing one
+session. Both cookies are httpOnly, `secure` in production and SameSite=Lax.
+
+**Verified in the browser:** signing in with the username `demo` (not the email);
+the menu listing one active account; `?add=1` adding `tester` so both appear;
+switching to `tester` and back to `demo` with no password field involved; and
+signing out of the active account leaving the other active and still signed in.
+
 ## Known problems and limitations
 
 - **Demo-mode ranking spread is modest.** The fixture catalogue uses real public video IDs
