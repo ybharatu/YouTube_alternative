@@ -11,8 +11,10 @@
 import {
   CLICKBAIT_PATTERNS,
   FEAR_WORDS,
+  NEUTRALISING_PHRASES,
   OUTRAGE_WORDS,
   POSITIVE_WORDS,
+  SEVERE_WORDS,
   SENSITIVE_CATEGORIES,
   SENSITIVE_TOPICS,
   STRICTNESS_MULTIPLIER,
@@ -23,18 +25,28 @@ import {
   FEAR_WORDS_HI, FEAR_WORDS_MR,
   OUTRAGE_WORDS_HI, OUTRAGE_WORDS_MR,
   POSITIVE_WORDS_HI, POSITIVE_WORDS_MR,
+  SEVERE_WORDS_HI, SEVERE_WORDS_MR,
   TOPIC_KEYWORDS_HI_MR,
-  detectScript, devanagariTokens, guessLanguage, matchEntries, mergeDevanagari,
+  collapseRedundant,
+  detectScript, guessLanguage, matchEntries, mergeDevanagari, wordTokens,
 } from './lexicon.devanagari';
 
 /*
  * One merged list per signal. `matchEntries` picks the right matching rule per
  * entry from its script, so English and Devanagari can share a list safely.
  */
-const ALL_OUTRAGE = mergeDevanagari(OUTRAGE_WORDS, OUTRAGE_WORDS_HI, OUTRAGE_WORDS_MR);
-const ALL_FEAR = mergeDevanagari(FEAR_WORDS, FEAR_WORDS_HI, FEAR_WORDS_MR);
-const ALL_CLICKBAIT = mergeDevanagari(CLICKBAIT_PATTERNS, CLICKBAIT_PATTERNS_HI, CLICKBAIT_PATTERNS_MR);
-const ALL_POSITIVE = mergeDevanagari(POSITIVE_WORDS, POSITIVE_WORDS_HI, POSITIVE_WORDS_MR);
+const ALL_OUTRAGE = collapseRedundant(mergeDevanagari(OUTRAGE_WORDS, OUTRAGE_WORDS_HI, OUTRAGE_WORDS_MR));
+const ALL_FEAR = collapseRedundant(mergeDevanagari(FEAR_WORDS, FEAR_WORDS_HI, FEAR_WORDS_MR));
+const ALL_CLICKBAIT = collapseRedundant(mergeDevanagari(CLICKBAIT_PATTERNS, CLICKBAIT_PATTERNS_HI, CLICKBAIT_PATTERNS_MR));
+const ALL_POSITIVE = collapseRedundant(mergeDevanagari(POSITIVE_WORDS, POSITIVE_WORDS_HI, POSITIVE_WORDS_MR));
+const ALL_SEVERE = collapseRedundant(mergeDevanagari(SEVERE_WORDS, SEVERE_WORDS_HI, SEVERE_WORDS_MR));
+
+/**
+ * Upper bound on the calm score once a severe term is present, per strictness.
+ * Without this, a distressing title could still score highly because the
+ * description happened to contain several calm words.
+ */
+const SEVERE_FLOOR: Record<string, number> = { relaxed: 0.72, balanced: 0.6, strict: 0.5 };
 
 /** Topic rules with the Hindi/Marathi keywords merged in, computed once. */
 const MERGED_TOPIC_RULES = TOPIC_RULES.map((rule) => ({
@@ -56,7 +68,7 @@ import type {
 } from './types';
 
 const EMOJI_RE = /\p{Extended_Pictographic}/gu;
-const WORD_RE = /[\p{L}\p{N}']+/gu;
+const WORD_RE = /[\p{L}\p{M}\p{N}']+/gu;
 
 export function words(text: string): string[] {
   return (text.toLowerCase().match(WORD_RE) ?? []).filter(Boolean);
@@ -83,9 +95,18 @@ export function analyzeLanguage(video: RankableVideo): LanguageSignals {
   const tags = (video.tags ?? []).join(' ');
   const raw = `${title} ${description} ${tags}`;
   const haystack = normalize(raw);
-  const tokens = devanagariTokens(haystack);
+  const tokens = wordTokens(haystack);
 
-  const hit = (list: readonly string[]) => matchEntries(haystack, tokens, list);
+  const rawHit = (list: readonly string[]) => matchEntries(haystack, tokens, list);
+
+  // Domain terms that look alarming but are not, e.g. "killer whale".
+  const neutralised = new Set<string>();
+  for (const rule of NEUTRALISING_PHRASES) {
+    if (haystack.includes(rule.phrase)) {
+      for (const term of rule.neutralises) neutralised.add(term);
+    }
+  }
+  const hit = (list: readonly string[]) => rawHit(list).filter((h) => !neutralised.has(h));
 
   const titleWords = (title.match(WORD_RE) ?? []).filter((w) => w.length >= 3);
   const upperWords = titleWords.filter((w) => w === w.toUpperCase() && /\p{L}/u.test(w));
@@ -98,6 +119,7 @@ export function analyzeLanguage(video: RankableVideo): LanguageSignals {
   return {
     outrageHits: hit(ALL_OUTRAGE),
     fearHits: hit(ALL_FEAR),
+    severeHits: hit(ALL_SEVERE),
     clickbaitHits: hit(ALL_CLICKBAIT),
     positiveHits: hit(ALL_POSITIVE),
     capsRatio,
@@ -120,7 +142,7 @@ export function inferTopic(video: {
 }): string {
   if (video.topic) return video.topic;
   const haystack = normalize(`${video.title ?? ''} ${(video.description ?? '').slice(0, 400)} ${(video.tags ?? []).join(' ')}`);
-  const tokens = devanagariTokens(haystack);
+  const tokens = wordTokens(haystack);
   for (const rule of MERGED_TOPIC_RULES) {
     if (matchEntries(haystack, tokens, rule.keywords).length > 0) return rule.topic;
   }
@@ -146,9 +168,11 @@ export function computeCalm(
 
   // Scale each raw penalty by how much signal there is, with a per-signal cap so
   // one repeated word cannot dominate.
-  const outrage = -Math.min(0.3, signals.outrageHits.length * 0.055) * k;
-  const fear = -Math.min(0.32, signals.fearHits.length * 0.06) * k;
-  const clickbait = -Math.min(0.3, signals.clickbaitHits.length * 0.075) * k;
+  const outrage = -Math.min(0.32, signals.outrageHits.length * 0.07) * k;
+  const fear = -Math.min(0.4, signals.fearHits.length * 0.1) * k;
+  const clickbait = -Math.min(0.32, signals.clickbaitHits.length * 0.09) * k;
+  // Heavier tier: intensity, not framing.
+  const severe = -Math.min(0.45, signals.severeHits.length * 0.2) * k;
 
   const caps = signals.capsRatio > 0.25
     ? -Math.min(0.12, (signals.capsRatio - 0.25) * 0.6) * k
@@ -164,7 +188,8 @@ export function computeCalm(
   const sensitiveBase = Math.max(categoryPenalty, topicPenalty);
   const topicSensitivity = sensitiveBase > 0 ? -sensitiveBase * k : 0;
 
-  const positives = Math.min(0.35, signals.positiveHits.length * 0.09) * (settings.strictness === 'strict' ? 1.15 : 1);
+  // Capped low on purpose: calm words must not cancel genuine distress.
+  const positives = Math.min(0.2, signals.positiveHits.length * 0.05) * (settings.strictness === 'strict' ? 1.15 : 1);
 
   const channelTrust = calmingChannels.includes(video.channelYoutubeId) ? 0.25 : 0;
 
@@ -181,15 +206,19 @@ export function computeCalm(
   const toxicity = extras.toxicity != null ? -Math.min(0.3, Math.max(0, extras.toxicity)) : 0;
   const llm = extras.llm != null ? -Math.min(0.3, Math.max(0, extras.llm)) : 0;
 
-  const raw = 1 + outrage + fear + clickbait + caps + punctuation + emoji
+  const raw = 1 + outrage + fear + clickbait + severe + caps + punctuation + emoji
     + topicSensitivity + positives + channelTrust + stressedFeedback + toxicity + llm;
-  const calm = Math.max(0, Math.min(1, raw));
+  let calm = Math.max(0, Math.min(1, raw));
+  if (signals.severeHits.length > 0) {
+    calm = Math.min(calm, SEVERE_FLOOR[settings.strictness] ?? 0.6);
+  }
 
   const push = (code: string, label: string, delta: number, detail?: string) => {
     if (delta !== 0) factors.push({ code, label, delta: round(delta), detail });
   };
   push('outrage', 'Conflict / outrage wording', outrage, signals.outrageHits.join(', '));
   push('fear', 'Fear / doom wording', fear, signals.fearHits.join(', '));
+  push('severe', 'Distressing language', severe, signals.severeHits.join(', '));
   push('clickbait', 'Clickbait pattern', clickbait, signals.clickbaitHits.join(', '));
   push('caps', 'ALL-CAPS shouting', caps, `${Math.round(signals.capsRatio * 100)}% of words`);
   push('punctuation', 'Excessive punctuation', punctuation);
@@ -204,12 +233,12 @@ export function computeCalm(
   return {
     calm,
     breakdown: {
-      outrage, fear, clickbait, caps, punctuation, emoji,
+      outrage, fear, severe, clickbait, caps, punctuation, emoji,
       category: categoryPenalty > 0 ? -categoryPenalty : 0,
       topicSensitivity, positives, channelTrust, stressedFeedback, toxicity, llm,
       language: signals,
       matchedPhrases: [
-        ...signals.outrageHits, ...signals.fearHits, ...signals.clickbaitHits,
+        ...signals.outrageHits, ...signals.fearHits, ...signals.severeHits, ...signals.clickbaitHits,
       ],
     },
     factors,
@@ -275,23 +304,43 @@ export function computeRelevance(
   };
 }
 
-/** Exponential freshness decay with a per-source half-life, in 0..1. */
+/**
+ * Freshness never decays below this floor.
+ *
+ * A pure exponential decay drives anything more than a few months old to
+ * effectively zero, which made the final score zero no matter how calm or
+ * relevant the video was. Searching "whale facts" therefore buried every
+ * evergreen nature documentary below the most recent upload. A floor keeps
+ * recency a strong signal — a fresh video still scores up to ~2.2x an old one —
+ * without letting age alone decide the feed.
+ */
+export const FRESHNESS_FLOOR = 0.45;
+
+/**
+ * Per-source half-lives, in hours. Search and interest use a long half-life
+ * because people searching for information want the best answer, not the
+ * newest one; subscriptions and charts stay short because recency is the point.
+ */
+const HALF_LIFE_HOURS: Record<SourceKind, number> = {
+  subscription: 72,
+  chart: 48,
+  search: 1440,   // 60 days
+  interest: 1440,
+  exploration: 720,
+};
+
+/** Freshness in 0..1: a floored exponential decay with a per-source half-life. */
 export function computeFreshness(
   video: RankableVideo,
   source: SourceKind,
   now: Date,
 ): { freshness: number; ageHours: number; halfLifeHours: number } {
-  const halfLifeHours = ({
-    subscription: 72,
-    search: 336,
-    interest: 336,
-    chart: 48,
-    exploration: 168,
-  } as Record<SourceKind, number>)[source] ?? 168;
+  const halfLifeHours = HALF_LIFE_HOURS[source] ?? 720;
   const published = video.publishedAt instanceof Date ? video.publishedAt : new Date(video.publishedAt);
   const ageMs = Math.max(0, now.getTime() - published.getTime());
   const ageHours = ageMs / 3_600_000;
-  const freshness = Math.pow(0.5, ageHours / halfLifeHours);
+  const decay = Math.pow(0.5, ageHours / halfLifeHours);
+  const freshness = FRESHNESS_FLOOR + (1 - FRESHNESS_FLOOR) * decay;
   return { freshness, ageHours, halfLifeHours };
 }
 

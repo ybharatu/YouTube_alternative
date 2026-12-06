@@ -101,6 +101,20 @@ export const POSITIVE_WORDS_MR: readonly string[] = [
   'प्रयोग', 'प्रवास', 'संग्रहालय', 'अवकाश', 'तारे',
 ];
 
+/** The most distressing terms (Hindi), scored as a heavier tier. */
+export const SEVERE_WORDS_HI: readonly string[] = [
+  'खून', 'खूनी', 'हत्या', 'कत्ल', 'मौत', 'मौतें', 'मृत्यु', 'लाश', 'रक्त',
+  'भयानक', 'भयंकर', 'संहार', 'तबाही', 'प्रलय', 'बर्बादी', 'पीड़ा', 'यातना',
+  'नरसंहार', 'हिंसा', 'जख्म', 'घायल', 'मरना', 'आतंकी', 'दुर्घटना',
+];
+
+/** The most distressing terms (Marathi), scored as a heavier tier. */
+export const SEVERE_WORDS_MR: readonly string[] = [
+  'खून', 'हत्या', 'मृत्यू', 'मृत', 'रक्त', 'रक्तरंजित', 'भयंकर',
+  'भीतीदायक', 'संहार', 'नाश', 'प्रलय', 'छळ', 'हिंसा', 'जखमी', 'मरणे',
+  'आतंक', 'अपघात',
+];
+
 /* ---------------------------------------------------------- topic keywords */
 
 /** Extra topic keywords for Hindi and Marathi, merged into TOPIC_RULES. */
@@ -131,33 +145,74 @@ export function devanagariTokens(text: string): string[] {
 }
 
 /**
+ * Every word token in the text, used for whole-word matching of Latin entries.
+ * Latin words are space-delimited, so exact token matching is both sufficient
+ * and far more precise than substring matching.
+ */
+export function wordTokens(text: string): string[] {
+  // \p{M} matters: Devanagari vowel signs (matras) are combining marks, not
+  // letters, so without it "शिका" tokenises as ["श", "क"].
+  return (text.toLowerCase().match(/[\p{L}\p{M}\p{N}']+/gu) ?? []);
+}
+
+/**
  * Matches lexicon entries against normalised text.
  *
- * - Latin entries: substring of the text (unchanged from the English-only version).
- * - Devanagari multi-word entries: substring of the text.
- * - Devanagari single words: prefix of a whole token, so inflections match but
- *   mid-word fragments do not.
+ * - Multi-word entries (any script): substring of the normalised text.
+ * - Devanagari single words: prefix of a whole token, so inflections match
+ *   ("खतर" → खतरनाक) but mid-word fragments do not ("डर" inside "अंडर").
+ * - Latin single words: **whole token**, or that token plus a plural "s".
+ *
+ * The Latin rule used to be a plain substring test, which produced real false
+ * positives: "warm" matched "war", "families" matched "lie", "familiar" matched
+ * "liar" and "deadline" matched "dead". On a search for "whale facts" that was
+ * enough to label a David Attenborough documentary as conflict content. Whole-word
+ * matching removes the class of bug; inflected forms are listed explicitly.
  */
 export function matchEntries(
   normalizedText: string,
   tokens: readonly string[],
   entries: readonly string[],
 ): string[] {
+  const tokenSet = new Set(tokens.map((t) => t.toLowerCase()));
   const out: string[] = [];
   for (const entry of entries) {
     if (!entry) continue;
     const needle = entry.toLowerCase();
-    if (!DEVANAGARI_RE.test(needle)) {
+    if (needle.includes(' ')) {
       if (normalizedText.includes(needle)) out.push(entry);
       continue;
     }
-    if (needle.includes(' ')) {
-      if (normalizedText.includes(needle)) out.push(entry);
-    } else if (tokens.some((t) => t.startsWith(needle))) {
-      out.push(entry);
+    if (DEVANAGARI_RE.test(needle)) {
+      if (tokens.some((t) => t.startsWith(needle))) out.push(entry);
+      continue;
     }
+    // Latin single word: whole token, or its plural.
+    if (tokenSet.has(needle) || tokenSet.has(`${needle}s`)) out.push(entry);
   }
   return out;
+}
+
+/**
+ * Removes entries that another entry already covers, so one word cannot count
+ * twice. "nightmares" is dropped because "nightmare" plus the plural rule already
+ * matches it, and "खूनी" is dropped because the Devanagari prefix rule already
+ * matches it from "खून". The result is that a hit count means "distinct concepts
+ * matched", which is what the penalty weights assume.
+ */
+export function collapseRedundant(entries: readonly string[]): string[] {
+  const list = [...new Set(entries)];
+  const set = new Set(list);
+  return list.filter((entry) => {
+    if (DEVANAGARI_RE.test(entry)) {
+      return !list.some((other) => other !== entry && other.length < entry.length
+        && entry.startsWith(other) && !other.includes(' '));
+    }
+    if (entry.endsWith('s') && !entry.includes(' ')) {
+      return !set.has(entry.slice(0, -1));
+    }
+    return true;
+  });
 }
 
 /** Merged Hindi + Marathi lists, with duplicates removed. */

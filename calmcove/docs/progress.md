@@ -293,6 +293,54 @@ ranker through your own Hindi/Marathi searches, your subscriptions and the up-ne
 CalmCove does not yet *search* in those languages on its own. That is the natural next step
 if the feed itself should surface Indic content.
 
+### Fix: the "whale facts" report
+
+A user searched for *whale facts* and got "Deep Sea Nightmares" and a bloody whale
+thumbnail at the top. Reproducing it against the live API (`scripts/rank-diagnose.ts`, which
+runs a real search through the real ranker) showed the algorithm was not merely lenient — on
+that query it was working **backwards**. Four separate defects:
+
+1. **Latin entries matched as substrings.** "warm" matched `war`, "families" matched `lie`,
+   "familiar" matched `liar`, "deadline" matched `dead`. The practical effect was that
+   *"Are Whales Smarter Than We Think? | Narrated by David Attenborough"* was tagged as
+   **conflict** content and took the full sensitive-topic penalty, while genuinely
+   distressing titles were barely touched. Latin single words now match whole words plus the
+   plural, and `collapseRedundant()` stops one word counting twice via singular and plural
+   entries.
+2. **Distress was too cheap and could be cancelled.** One fear word cost `0.06` and a few
+   calm words in the description outweighed it. A severe tier was added (`nightmare`,
+   `bloody`, `massacre`, …) worth `−0.20` each and **capping** calm at `0.72 / 0.60 / 0.50`
+   by strictness, and the `positives` cap was cut from `+0.35` to `+0.20`.
+3. **Domain terms were misread as distress.** "Killer whale" tripped the severe tier on a
+   calm orca documentary. `NEUTRALISING_PHRASES` now suppresses `killer` in "killer whale",
+   `blood` in "cold-blooded" and "blood pressure", and `dead` in "dead sea".
+4. **Freshness buried evergreen content.** A pure exponential decay gave a one-year-old video
+   a freshness of `0.000000`, so every calm documentary scored zero and recent junk won by
+   default. Freshness now has a `0.45` floor with a 60-day half-life for search and interest.
+
+**A fifth bug was found by the test suite during the fix:** switching to whole-word matching
+required tokenising all scripts, and `\p{L}` does not match Devanagari combining marks — so
+"शिका" was tokenised as `["श", "क"]` and no Hindi or Marathi word could ever match. The
+character class now includes `\p{M}`.
+
+**Result on the original query** (live API, `scripts/rank-diagnose.ts`):
+
+| Before | After |
+| --- | --- |
+| Attenborough documentary: calm 64 %, tagged `conflict` | calm 100 %, tagged `nature` |
+| "Most Feared Animal in the Ocean": calm 100 % | calm 55 % |
+| "The Entire Ocean Is Terrified of Blue Whales": calm 100 % | calm 40 % |
+| Ordering: fear-framed videos first | Ordering: every calm documentary at 100 % on top, fear-framed at the bottom |
+
+**Not fixed, and worth saying plainly:** the *thumbnail* was never analysed and still is not.
+The ranker reads title, description and tags only, so a graphic image on a neutrally-titled
+video is invisible to it. That needs a vision model or a user-side control like blurring
+thumbnails — neither is implemented. See the limitations section.
+
+**Tests**: `tests/rank.regression.test.ts` adds 23 tests (59 total) pinning every defect
+above, including the exact false-positive words, the severe cap, the neutralising phrases,
+the freshness floor and Devanagari tokenisation.
+
 ## Known problems and limitations
 
 - **Demo-mode ranking spread is modest.** The fixture catalogue uses real public video IDs

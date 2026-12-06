@@ -102,6 +102,8 @@ export interface ScoreFactor {
 export interface LanguageSignals {
   outrageHits: string[];
   fearHits: string[];
+  /** The most distressing terms, scored as a heavier tier. */
+  severeHits: string[];
   clickbaitHits: string[];
   positiveHits: string[];
   capsRatio: number;
@@ -119,6 +121,7 @@ export interface CalmBreakdown {
   /** Penalties are negative, bonuses positive; base starts at 1. */
   outrage: number;
   fear: number;
+  severe: number;
   clickbait: number;
   caps: number;
   punctuation: number;

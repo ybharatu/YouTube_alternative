@@ -46,22 +46,53 @@ word cannot dominate. All penalties are multiplied by the strictness multiplier
 
 | Component | Rule | Cap |
 | --- | --- | --- |
-| `outrage` | `−0.055 ×` distinct conflict/outrage terms matched | `−0.30` |
-| `fear` | `−0.06 ×` distinct fear/doom terms matched | `−0.32` |
-| `clickbait` | `−0.075 ×` distinct curiosity-gap/hype phrases matched | `−0.30` |
+| `outrage` | `−0.07 ×` distinct conflict/outrage terms matched | `−0.32` |
+| `fear` | `−0.10 ×` distinct fear/doom terms matched | `−0.40` |
+| `severe` | `−0.20 ×` distinct distressing terms matched (see below) | `−0.45` |
+| `clickbait` | `−0.09 ×` distinct curiosity-gap/hype phrases matched | `−0.32` |
 | `caps` | ALL-CAPS ratio above 25 % of title words: `−0.6 × (ratio − 0.25)` | `−0.12` |
 | `punctuation` | `−0.03 ×` excess `!` (above 1) and `?` (above 2) | `−0.10` |
 | `emoji` | `−0.02 ×` emoji above 2 | `−0.08` |
 | `sensitivity` | `−max(categoryPenalty, topicPenalty)` — see below | `−0.55` |
-| `positives` | `+0.09 ×` distinct calm/educational/craft/nature/music terms | `+0.35` |
+| `positives` | `+0.05 ×` distinct calm/educational/craft/nature/music terms | `+0.20` |
 | `channelTrust` | `+0.25` if the user marked this channel calming | — |
 | `stressedFeedback` | `−0.30` same video, `−0.18` same channel, `−0.15` same topic | `−0.45` |
 | `toxicity` | Optional comment-sample check, **off by default** | `−0.30` |
 | `llm` | Optional LLM classifier, **off by default** | `−0.30` |
 
+**The severe tier.** `SEVERE_WORDS` (plus `SEVERE_WORDS_HI` / `SEVERE_WORDS_MR`) is a
+separate, heavier tier chosen for *intensity* rather than framing: `nightmare`, `bloody`,
+`massacre`, `terrifying`, `death`, `gore` and their Hindi/Marathi equivalents. When any of
+them match, the calm score is additionally **capped**:
+
+| Strictness | Cap once a severe term matches |
+| --- | --- |
+| relaxed | `0.72` |
+| balanced | `0.60` |
+| strict | `0.50` |
+
+Without that cap a distressing title could still score highly because its description
+happened to contain several calm words. The `positives` cap was also reduced from `+0.35`
+to `+0.20` for the same reason: calm words are a tie-breaker, not a counterweight.
+
+**Neutralising phrases.** `NEUTRALISING_PHRASES` stops domain terms from being read as
+distress: `killer whale` suppresses `killer`, `cold-blooded` and `blood pressure` suppress
+`blood`, `dead sea` suppresses `dead`. Before this, a David Attenborough documentary about
+orcas tripped the severe tier purely because its description mentioned killer whales. The
+trade-off is deliberate: if a description contains both "killer whale" and a genuinely
+violent use of "killer", the term is not counted.
+
 Matching is case-insensitive over `title + description(≤1200 chars) + tags`, with curly
 apostrophes normalised so `you won’t believe` and `you won't believe` both match.
 The word lists live in `lib/rank/lexicon.ts` and are meant to be edited.
+
+**How entries match.** Multi-word entries match as substrings of the normalised text.
+Single words match **whole words**, plus the plural (`war` matches "war" and "wars" but not
+"warm"; `nightmare` matches "nightmares"). The original implementation used plain substring
+matching, which produced real false positives — "warm" matched `war`, "families" matched
+`lie`, "familiar" matched `liar`, "deadline" matched `dead` — and was enough to tag a whale
+documentary as conflict content. `collapseRedundant()` then drops entries another entry
+already covers, so a hit count means *distinct concepts matched*.
 
 **Sensitive topics.** Base penalties before `k`: `news 0.45`, `politics 0.50`,
 `true-crime 0.50`, `conflict 0.55`, plus YouTube category penalties
@@ -88,14 +119,22 @@ relevance   = clamp( (base + calmingFeedback) × sourceWeight − watchedPenalty
 | `watchedPenalty` | `+0.7` if already in the user's history |
 | `topicDecay` | `min(0.4, (recent count − 1) × 0.12)` for topics watched repeatedly in the last 3 days |
 
-### 2.3 `freshness` — exponential decay
+### 2.3 `freshness` — floored exponential decay
 
 ```
-freshness = 0.5 ^ (ageHours / halfLifeHours)
+freshness = 0.45 + 0.55 × 0.5 ^ (ageHours / halfLifeHours)
 ```
 
-Half-lives: subscription `72 h`, chart `48 h`, search/interest `336 h` (two weeks),
-exploration `168 h`. A future-dated video is treated as age 0.
+Half-lives: subscription `72 h`, chart `48 h`, search/interest `1440 h` (60 days),
+exploration `720 h`. A future-dated video is treated as age 0.
+
+The `0.45` floor is load-bearing. A pure exponential drove anything older than a few months
+to effectively zero, so the final score became zero however calm or relevant the video was —
+searching "whale facts" buried every evergreen nature documentary beneath the newest upload.
+With the floor, recency is still a strong signal (a fresh video scores up to ~2.2× an old
+one) but age alone cannot decide the feed. Search and interest use a long half-life because
+someone searching for information wants the best answer, not the newest one; subscriptions
+and charts stay short because there recency *is* the point.
 
 ---
 
@@ -242,6 +281,14 @@ CalmCove never uses view or like counts as a ranking input — popularity is not
 | Pagination + end state | "paginates without repeating items and reports when the feed is exhausted" |
 | Determinism | "produces byte-identical output for identical inputs" |
 | Explainability | "reports the score components needed by the Why this video panel" |
+| Latin entries match whole words | `tests/rank.regression.test.ts` → "does not flag … as outrage or fear" (6 cases) |
+| Plurals still match | "still matches plurals of listed words" |
+| Distress is capped | "caps calm at 0.6 for a severe title at balanced strictness" |
+| Calm words cannot cancel distress | "does not let calm words in the description cancel distress" |
+| Domain terms neutralised | "does not treat killer whale as distress" / "still penalises the alarming word when it is used plainly" |
+| Freshness floor | "keeps freshness above a floor for very old videos" |
+| Evergreen calm beats fresh fear-framing | "ranks an old calm documentary above a fresh fear-framed video" |
+| Devanagari tokenisation with matras | "does not split Devanagari words at their vowel signs" |
 | Hindi outrage/clickbait beaten by calm Hindi | `tests/rank.i18n.test.ts` → "ranks a calm Hindi video above an outrage/clickbait Hindi video" |
 | Marathi outrage/clickbait beaten by calm Marathi | "ranks a calm Marathi video above an outrage Marathi video" |
 | Devanagari prefix matching, no mid-word false positive | "matches inflected words by token prefix" / "does not fire on a mid-word fragment" |
@@ -255,9 +302,16 @@ Run them with `npm test`.
 
 ## 8. Known limitations
 
-- **Metadata only.** Scoring uses title, description and tags. A calm-sounding title on a
-  stressful video will score well; the optional classifier exists to narrow that gap and is
-  off by default.
+- **Metadata only — thumbnails are never analysed.** Scoring uses title, description and
+  tags. CalmCove cannot see a thumbnail, so a graphic image attached to a neutrally-titled
+  video is invisible to it. This was reported directly: a search for "whale facts" showed a
+  bloody whale thumbnail that the ranker could not penalise. Fixing it needs a vision model
+  (a different kind of dependency from the text lexicon) or a user-side control such as
+  blurring thumbnails. Neither is implemented.
+- **A calm-sounding title on a stressful video still scores well.** The optional classifier
+  exists to narrow that gap and is off by default.
+- **Neutralising phrases are a blunt instrument.** If a description contains both
+  "killer whale" and a genuinely violent use of "killer", the term is not counted at all.
 - **Three languages are supported, not every language.** English, Hindi and Marathi have
   lexicons; content in any other language falls through to the neutral calm score, and the
   per-topic rules will not recognise it. Adding a language means adding one lexicon file

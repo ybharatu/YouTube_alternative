@@ -59,6 +59,57 @@ export const CLICKBAIT_PATTERNS: readonly string[] = [
   'no one is talking about',
 ];
 
+/**
+ * The most distressing terms, scored as a separate, heavier tier.
+ *
+ * These are a subset of the outrage/fear lists chosen for intensity rather than
+ * framing: a title containing "nightmare", "bloody" or "massacre" should not be
+ * able to reach a high calm score just because the description also contains
+ * words like "ocean" or "documentary". See `severeFloor` in calm.ts.
+ */
+export const SEVERE_WORDS: readonly string[] = [
+  'nightmare', 'nightmares', 'blood', 'bloody', 'bloodshed', 'gore', 'gory',
+  'corpse', 'corpses', 'carcass', 'death', 'deaths', 'dead', 'deadly',
+  'kill', 'kills', 'killed', 'killing', 'killer', 'killers', 'murder',
+  'murdered', 'murderer', 'massacre', 'slaughter', 'torture', 'tortured',
+  'terrifying', 'terrified', 'horrifying', 'horrific', 'horror',
+  'apocalypse', 'apocalyptic', 'doomsday', 'catastrophe', 'catastrophic',
+  'disaster', 'mutilated', 'decapitated', 'brutal', 'brutally', 'suffering',
+  'starving', 'dying', 'fatal', 'fatalities', 'wounded', 'guts', 'graphic',
+];
+
+/**
+ * Phrases that make an otherwise alarming word benign.
+ *
+ * "Killer whale" is a species name, not violence, and "cold-blooded" is a
+ * biological term. Without this list a calm David Attenborough documentary about
+ * orcas trips the severe tier purely because its description contains "killer".
+ * When the phrase is present anywhere in the metadata, the listed terms are
+ * dropped from that video's signals.
+ *
+ * The trade-off is deliberate and documented: if a description contains both
+ * "killer whale" and a genuinely violent use of "killer", the term is not
+ * counted. Precision on calm nature content matters more here than catching
+ * that rare overlap.
+ */
+export const NEUTRALISING_PHRASES: ReadonlyArray<{ phrase: string; neutralises: readonly string[] }> = [
+  { phrase: 'killer whale', neutralises: ['killer'] },
+  { phrase: 'killer whales', neutralises: ['killer'] },
+  { phrase: 'cold-blooded', neutralises: ['blood'] },
+  { phrase: 'cold blooded', neutralises: ['blood'] },
+  { phrase: 'blood pressure', neutralises: ['blood'] },
+  { phrase: 'blood sugar', neutralises: ['blood'] },
+  { phrase: 'blood type', neutralises: ['blood'] },
+  { phrase: 'blood test', neutralises: ['blood'] },
+  { phrase: 'blood donation', neutralises: ['blood'] },
+  { phrase: 'dead sea', neutralises: ['dead'] },
+  { phrase: 'deadlift', neutralises: ['dead'] },
+  { phrase: 'deadpan', neutralises: ['dead'] },
+  { phrase: 'kills bacteria', neutralises: ['kill'] },
+  { phrase: 'kills germs', neutralises: ['kill'] },
+  { phrase: 'kill switch', neutralises: ['kill'] },
+];
+
 /** Calm, constructive and skill-oriented signals. */
 export const POSITIVE_WORDS: readonly string[] = [
   'how to', 'tutorial', 'walkthrough', 'guide', 'beginners', 'beginner',
