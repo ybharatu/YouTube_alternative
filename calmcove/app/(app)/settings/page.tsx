@@ -107,19 +107,22 @@ export default async function SettingsPage() {
 
         <form action={addInterestAction} style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'flex-end' }}>
           <div className="cc-field" style={{ marginBottom: 0, flex: '1 1 220px' }}>
-            <label htmlFor="interest-topic">Add an interest topic</label>
+            <label htmlFor="interest-topic">Add interest topics</label>
             <input
               id="interest-topic"
               name="topic"
               type="text"
-              maxLength={40}
-              placeholder="pottery"
+              maxLength={400}
+              placeholder="pottery, birdwatching, woodwork"
               required
               data-testid="interest-input"
             />
-            <span className="cc-field__hint">One word or short phrase. Adding an existing topic raises its weight slightly.</span>
+            <span className="cc-field__hint">
+              Separate several with commas and they are all added at once. Adding a topic you
+              already follow raises its weight slightly.
+            </span>
           </div>
-          <button type="submit" className="cc-btn" data-testid="add-interest">Add topic</button>
+          <button type="submit" className="cc-btn" data-testid="add-interest">Add topics</button>
         </form>
       </section>
 
@@ -161,19 +164,28 @@ export default async function SettingsPage() {
             <form action={addMuteAction} style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'flex-end' }}>
               <input type="hidden" name="kind" value={group.kind} />
               <div className="cc-field" style={{ marginBottom: 0, flex: '1 1 220px' }}>
-                <label htmlFor={`mute-${group.kind}`}>Add a muted {group.kind}</label>
+                <label htmlFor={`mute-${group.kind}`}>Add muted {group.kind}s</label>
                 <input
                   id={`mute-${group.kind}`}
                   name="value"
                   type="text"
-                  maxLength={80}
-                  placeholder={group.kind === 'channel' ? 'UCxxxxxxxxxxxxxxxxxxxxxx' : group.kind === 'topic' ? 'politics' : 'shocking'}
+                  maxLength={400}
+                  placeholder={
+                    group.kind === 'channel'
+                      ? 'UCxxxxxxxxxxxxxxxxxxxxxx, UCyyyyyyyyyyyyyyyyyyyyyy'
+                      : group.kind === 'topic'
+                        ? 'politics, gambling'
+                        : 'shocking, you won\'t believe'
+                  }
                   required
                   data-testid={`mute-input-${group.kind}`}
                 />
+                <span className="cc-field__hint">
+                  Separate several with commas — they are all muted at once. Duplicates are ignored.
+                </span>
               </div>
               <button type="submit" className="cc-btn" data-testid={`add-mute-${group.kind}`}>
-                Mute {group.kind}
+                Mute {group.kind}s
               </button>
             </form>
           </div>

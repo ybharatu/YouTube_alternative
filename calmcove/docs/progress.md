@@ -718,6 +718,79 @@ on page 4, 100 on page 20 with the "caught up" state and the button gone. "Show 
 more" keeps the scroll position (291 → 291). Home (12), subscriptions and Shorts
 are unchanged.
 
+### Fix: Shorts needed many clicks to escape, and the position was wrong
+
+A user reported having to press the close button **once per short viewed**. Two
+bugs were behind it, and the second was the more serious one.
+
+**Every Next pushed a history entry.** Closing called `router.back()`, so with five
+shorts viewed there were five entries to unwind. Next/Previous (and the arrow
+keys) now use `replace`, so the whole run of shorts occupies a single history
+entry: grid → short → (replaced) → short. Closing is one click from any depth.
+
+**The player rebuilt its window from the stored rotation, and that was not
+stable.** `/shorts/<id>?w=3` rendered "1 / 12" on one request and "12 / 12" on
+another — the candidate pool changes as videos are cached, so a rotation index
+into it points somewhere different each time. The visible symptom was a wrong
+position counter and a Next button pointing at a video that was no longer in the
+window (so the next page showed "1 / 1" with no neighbours at all).
+
+The grid now carries the **exact window in the link** (`?win=id1,id2,...`), so the
+player never reconstructs it. Twelve ids in a query string is inelegant, but it is
+deterministic, and it made the position counter and both neighbour buttons correct.
+A shared or bookmarked link has no window, and falls back to playing the video with
+no neighbours rather than a dead end.
+
+**Verified at 390x844:** opening the player adds 1 history entry; three Next clicks
+add **0**; the counter steps 2 → 3 → 4 of 12; and one click on the close button
+lands back on `/shorts`.
+
+### Subscribe from the Shorts player
+
+A user asked to be able to subscribe to a channel from the Shorts page.
+
+The full-screen player now shows the channel name with a Subscribe button beside
+it, matching where the YouTube app puts it. It reuses `toggleSubscriptionAction`,
+which revalidates rather than redirecting, so the button flips in place and the
+player is not interrupted.
+
+It is deliberately only in the player, not on the grid tiles: a tile is already a
+`<Link>`, and nesting a `<button>` inside an anchor is invalid HTML. Putting one on
+each tile would mean restructuring the tile so the link covers only the thumbnail,
+which adds clutter to a two-column phone grid.
+
+**Verified at 390x844:** opening a short from "Xia mae Toys" shows "Subscribe"
+with `aria-pressed="false"`; one click gives "Subscribed" / `true`; a second click
+returns to "Subscribe" / `false` — the flip is driven by a server re-render reading
+the database, so it also confirms the subscription was actually written.
+
+### Comma-separated bulk entry in Settings
+
+A user asked to be able to add several muted topics, keywords or interests at once.
+
+The interest and mute inputs now accept comma-separated (or newline-separated)
+values and add them all in one submission. The parsing lives in
+`lib/bulk-input.ts`, kept pure so the fiddly cases are unit-testable:
+
+- commas **and newlines** are separators, so pasting a column works
+- entries are trimmed and truncated to the field's limit
+- empty entries from stray or trailing commas are dropped
+- duplicates within one submission are dropped **case-insensitively**, so
+  "politics, Politics" adds one entry rather than two that filter identically
+- one submission adds at most 50 entries
+
+`addMuteAction` also compares against the values already stored, case-insensitively.
+The unique index is exact-match, so without that check an existing "politics" plus a
+new "Politics" would become two rows that filter exactly the same content.
+
+`createMany` is called without `skipDuplicates` — Prisma does not support that option
+on SQLite, and the filter above is what removes duplicates anyway.
+
+**Verified in the browser:** "zztest-pottery, zztest-birdwatching, zztest-woodwork"
+added all three interests, and "zztest-gambling, ZZTEST-Gambling, zztest-clickbait"
+added exactly **two** mutes — the case-variant duplicate was dropped. Test entries
+were removed afterwards. 9 new tests, 101 total.
+
 ## Known problems and limitations
 
 - **Demo-mode ranking spread is modest.** The fixture catalogue uses real public video IDs

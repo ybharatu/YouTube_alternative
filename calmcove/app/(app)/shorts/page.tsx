@@ -44,7 +44,19 @@ export default async function ShortsPage({
 
   // The feed already returns only videos whose length is known and within the
   // Shorts bound, so no client-side split is needed.
-  const shorts = builtPages.flatMap((p) => p.items).map(toCardData);
+  const rankedItems = builtPages.flatMap((p) => p.items);
+  const shorts = rankedItems.map(toCardData);
+
+  /*
+   * The full-screen player is handed the exact window it is paging through.
+   *
+   * It used to rebuild the window from the stored rotation, which was not stable:
+   * the candidate pool changes as videos are cached, so the same URL could render
+   * position 1 and position 12 on different requests — the Next button then
+   * pointed at a video that was no longer in the window, and the counter was
+   * wrong. Twelve ids in a query string is inelegant but it is deterministic.
+   */
+  const windowParam = rankedItems.map((item) => item.video.youtubeId).join(',');
   const caughtUp = pages >= totalBlocks;
   const moreHref = `/shorts?pages=${Math.min(MAX_PAGES, pages + 1)}`;
 
@@ -93,7 +105,7 @@ export default async function ShortsPage({
             role="region"
             aria-label="Vertical list of short videos, scrollable"
           >
-            {shorts.map((card) => (
+            {shorts.map((card, index) => (
               <article
                 key={card.youtubeId}
                 className="cc-shorts__frame"
@@ -101,7 +113,8 @@ export default async function ShortsPage({
                 data-youtube-id={card.youtubeId}
               >
                 <Link
-                  href={`/shorts/${card.youtubeId}?w=${rotation}`}
+                  href={`/shorts/${card.youtubeId}?win=${windowParam}`}
+                  data-index={index}
                   aria-label={`Play ${card.title}`}
                   className="cc-shorts__link"
                 >

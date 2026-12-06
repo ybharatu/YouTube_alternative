@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { toggleSubscriptionAction } from '@/lib/actions';
 import { loadYouTubeApi, type YTPlayer } from '@/lib/youtube-iframe';
 import { CloseIcon, NextIcon, PauseIcon, PlayIcon, PrevIcon } from '@/components/icons';
 
@@ -28,6 +29,8 @@ export function ShortPlayer({
   youtubeId,
   title,
   channelTitle,
+  channelYoutubeId,
+  subscribed,
   autoplay,
   prev,
   next,
@@ -37,6 +40,8 @@ export function ShortPlayer({
   youtubeId: string;
   title: string;
   channelTitle: string;
+  channelYoutubeId: string;
+  subscribed: boolean;
   autoplay: boolean;
   prev: ShortNeighbour | null;
   next: ShortNeighbour | null;
@@ -198,7 +203,29 @@ export function ShortPlayer({
 
       <div className="cc-short-full__foot">
         <p className="cc-short-full__title">{title}</p>
-        <p className="cc-field__hint" style={{ margin: '4px 0 0' }}>{channelTitle}</p>
+
+        {/*
+          Subscribe without leaving the player, the way the YouTube app does.
+          The action revalidates rather than redirecting, so this re-renders in
+          place and the button flips to "Subscribed".
+        */}
+        <div className="cc-short-full__channel">
+          <span className="cc-field__hint">{channelTitle}</span>
+          {channelYoutubeId ? (
+            <form action={toggleSubscriptionAction}>
+              <input type="hidden" name="channelYoutubeId" value={channelYoutubeId} />
+              <input type="hidden" name="channelTitle" value={channelTitle} />
+              <button
+                type="submit"
+                className={subscribed ? 'cc-btn' : 'cc-btn cc-btn--primary'}
+                aria-pressed={subscribed}
+                data-testid="short-subscribe"
+              >
+                {subscribed ? 'Subscribed' : 'Subscribe'}
+              </button>
+            </form>
+          ) : null}
+        </div>
 
         {/* Explicit neighbours. There is no wrap, so the list always ends. */}
         <div className="cc-short-full__nav">

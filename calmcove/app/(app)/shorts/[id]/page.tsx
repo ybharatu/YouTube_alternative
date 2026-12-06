@@ -2,8 +2,8 @@ import { notFound } from 'next/navigation';
 import { ShortPlayer, type ShortNeighbour } from '@/components/ShortPlayer';
 import { WatchRecorder } from '@/components/WatchRecorder';
 import { requireUser } from '@/lib/auth';
-import { buildShortsFeedPages, getVideoForWatch } from '@/lib/feed';
-import { getShortsRotation } from '@/lib/library';
+import { getVideoForWatch } from '@/lib/feed';
+import { getSubscriptionState } from '@/lib/library';
 import { getSettings } from '@/lib/user-context';
 
 export const dynamic = 'force-dynamic';
@@ -24,56 +24,42 @@ export default async function ShortFullPage({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ w?: string }>;
+  searchParams: Promise<{ win?: string }>;
 }) {
   const { id } = await params;
   const sp = await searchParams;
   const user = await requireUser(`/shorts/${id}`);
+  const settings = await getSettings(user.id);
 
-  const [settings, storedRotation] = await Promise.all([
-    getSettings(user.id),
-    getShortsRotation(user.id),
-  ]);
+  // The window the grid was showing, carried in the URL. Absent for a shared or
+  // bookmarked link, in which case we still play the video, just without
+  // neighbours.
+  const window = (sp.win ?? '').split(',').map((v) => v.trim()).filter(Boolean);
+  const index = window.indexOf(id);
 
-  // Prefer the window in the URL; fall back to whatever is stored, without
-  // advancing it (only the grid advances the rotation).
-  const requested = Number(sp.w);
-  const block = Number.isFinite(requested) && requested >= 0 ? Math.floor(requested) : storedRotation;
+  const hrefFor = (videoId: string) => `/shorts/${videoId}?win=${encodeURIComponent(window.join(','))}`;
 
-  const { pages } = await buildShortsFeedPages(user.id, 1, block);
-  const items = pages[0]?.items ?? [];
-  const index = items.findIndex((v) => v.video.youtubeId === id);
+  const current = await getVideoForWatch(id);
+  if (!current) notFound();
 
-  const hrefFor = (videoId: string) => `/shorts/${videoId}?w=${block}`;
-
-  let title: string;
-  let channelTitle: string;
+  const title = current.title;
+  const channelTitle = current.channel?.title ?? '';
+  const channelYoutubeId = current.channel?.youtubeId ?? '';
+  const subscribed = channelYoutubeId
+    ? await getSubscriptionState(user.id, channelYoutubeId)
+    : false;
   let prev: ShortNeighbour | null = null;
   let next: ShortNeighbour | null = null;
   let position = 0;
-  let total = items.length;
+  let total = window.length;
 
   if (index >= 0) {
-    const here = items[index];
-    title = here.video.title;
-    channelTitle = here.video.channelTitle;
     position = index;
-
-    const before = items[index - 1];
-    const after = items[index + 1];
-    prev = before
-      ? { youtubeId: before.video.youtubeId, title: before.video.title, href: hrefFor(before.video.youtubeId) }
-      : null;
-    next = after
-      ? { youtubeId: after.video.youtubeId, title: after.video.title, href: hrefFor(after.video.youtubeId) }
-      : null;
+    const beforeId = index > 0 ? window[index - 1] : null;
+    const afterId = index < window.length - 1 ? window[index + 1] : null;
+    prev = beforeId ? { youtubeId: beforeId, title: '', href: hrefFor(beforeId) } : null;
+    next = afterId ? { youtubeId: afterId, title: '', href: hrefFor(afterId) } : null;
   } else {
-    // Opened from a shared link, or the set has moved on since. Play it anyway
-    // with no neighbours rather than showing a dead end.
-    const fallback = await getVideoForWatch(id);
-    if (!fallback) notFound();
-    title = fallback.title;
-    channelTitle = fallback.channel?.title ?? '';
     total = 1;
   }
 
@@ -84,6 +70,8 @@ export default async function ShortFullPage({
         youtubeId={id}
         title={title}
         channelTitle={channelTitle}
+        channelYoutubeId={channelYoutubeId}
+        subscribed={subscribed}
         autoplay={settings.autoplay}
         prev={prev}
         next={next}

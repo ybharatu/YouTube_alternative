@@ -1272,3 +1272,18 @@ button {
 .cc-account__action--danger {
   color: var(--cc-danger, #ff8a8a);
 }
+
+/* Channel row and subscribe button inside the full-screen Shorts player. */
+.cc-short-full__channel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.cc-short-full__channel .cc-btn {
+  padding: 6px 14px;
+  font-size: 13px;
+}

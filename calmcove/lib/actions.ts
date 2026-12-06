@@ -9,6 +9,7 @@ import {
   forgetAccount, forgetAllAccounts, getCurrentUser, hashPassword, listDeviceAccounts,
   requireUser, setActiveAccount, verifyPassword,
 } from './auth';
+import { parseBulkValues } from './bulk-input';
 import { getSettings } from './user-context';
 import {
   LOGIN_IP_POLICY, LOGIN_PAIR_POLICY, SIGNUP_IP_POLICY,
@@ -359,12 +360,28 @@ export async function addMuteAction(formData: FormData): Promise<void> {
   const user = await getCurrentUser();
   if (!user) return;
   const kind = String(formData.get('kind') ?? '');
-  const value = String(formData.get('value') ?? '').trim().slice(0, 80);
-  if (!['topic', 'keyword', 'channel'].includes(kind) || !value) return;
-  await prisma.mute.upsert({
-    where: { userId_kind_value: { userId: user.id, kind, value } },
-    create: { userId: user.id, kind, value },
-    update: {},
+  if (!['topic', 'keyword', 'channel'].includes(kind)) return;
+
+  // One or many, comma or newline separated.
+  const values = parseBulkValues(String(formData.get('value') ?? ''), 80);
+  if (values.length === 0) return;
+
+  // Existing values, matched case-insensitively. The unique index is exact-match,
+  // so without this "Politics" would be added alongside an existing "politics" as
+  // a second row that filters exactly the same content.
+  const existing = await prisma.mute.findMany({
+    where: { userId: user.id, kind },
+    select: { value: true },
+  });
+  const have = new Set(existing.map((m) => m.value.toLowerCase()));
+
+  const toAdd = values.filter((value) => !have.has(value.toLowerCase()));
+  if (toAdd.length === 0) return;
+
+  // No `skipDuplicates`: Prisma does not support it on SQLite. The filter above
+  // is what removes duplicates, so it is not needed anyway.
+  await prisma.mute.createMany({
+    data: toAdd.map((value) => ({ userId: user.id, kind, value })),
   });
   revalidatePath('/', 'layout');
 }
@@ -382,18 +399,25 @@ export async function removeMuteAction(formData: FormData): Promise<void> {
 export async function addInterestAction(formData: FormData): Promise<void> {
   const user = await getCurrentUser();
   if (!user) return;
-  const topic = String(formData.get('topic') ?? '').trim().toLowerCase().slice(0, 40);
-  if (!topic) return;
-  const existing = await prisma.interest.findUnique({
-    where: { userId_topic: { userId: user.id, topic } },
-  });
-  if (existing) {
-    await prisma.interest.update({
-      where: { id: existing.id },
-      data: { weight: Math.min(2, existing.weight + 0.2) },
+
+  // One or many, comma or newline separated.
+  const topics = parseBulkValues(String(formData.get('topic') ?? ''), 40).map((t) => t.toLowerCase());
+  if (topics.length === 0) return;
+
+  for (const topic of topics) {
+    const existing = await prisma.interest.findUnique({
+      where: { userId_topic: { userId: user.id, topic } },
     });
-  } else {
-    await prisma.interest.create({ data: { userId: user.id, topic, weight: 1 } });
+    if (existing) {
+      // Re-adding a topic you already follow nudges its weight up, which is the
+      // established behaviour for the single-value form.
+      await prisma.interest.update({
+        where: { id: existing.id },
+        data: { weight: Math.min(2, existing.weight + 0.2) },
+      });
+    } else {
+      await prisma.interest.create({ data: { userId: user.id, topic, weight: 1 } });
+    }
   }
   revalidatePath('/', 'layout');
 }
