@@ -51,10 +51,19 @@ export default async function ShortsPage({
       <NoticeBanner notices={notices} />
 
       {shorts.length > 0 ? (
-        <p className="cc-field__hint" style={{ margin: '0 0 12px' }} data-testid="shorts-count">
-          Showing {shorts.length} short{shorts.length === 1 ? '' : 's'}
-          {last.exhausted ? ' — that is everything CalmCove has.' : '.'}
-        </p>
+        <div
+          style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap', margin: '0 0 14px' }}
+        >
+          <p className="cc-field__hint" style={{ margin: 0 }} data-testid="shorts-count">
+            Showing {shorts.length} short{shorts.length === 1 ? '' : 's'}
+            {last.exhausted ? ' — that is everything CalmCove has.' : '.'}
+          </p>
+          {!last.exhausted ? (
+            <Link href={moreHref} className="cc-btn" data-testid="shorts-show-more-top">
+              Show more shorts
+            </Link>
+          ) : null}
+        </div>
       ) : null}
 
       {shorts.length === 0 ? (
@@ -97,23 +106,32 @@ export default async function ShortsPage({
                 </Link>
               </article>
             ))}
+
+            {/*
+              The column contains its own scroll (overscroll-behavior-y: contain),
+              so a control placed *below* it in the page flow can never be reached
+              by scrolling through the shorts. This one is inside the scroll area.
+            */}
+            <div className="cc-shorts__more">
+              {last.exhausted ? (
+                <p className="cc-field__hint" style={{ margin: 0 }} data-testid="shorts-caught-up">
+                  You have seen every short CalmCove found. Search for another topic to bring in more.
+                </p>
+              ) : (
+                <>
+                  <Link href={moreHref} className="cc-btn" data-testid="shorts-show-more">
+                    Show more shorts
+                  </Link>
+                  <p className="cc-field__hint" style={{ margin: '10px 0 0' }}>
+                    {shorts.length} shown so far.
+                  </p>
+                </>
+              )}
+            </div>
           </div>
 
         </>
       )}
-      {shorts.length > 0 ? (
-        <div style={{ marginTop: 28, textAlign: 'center' }}>
-          {last.exhausted ? (
-            <p className="cc-field__hint" style={{ margin: 0 }} data-testid="shorts-caught-up">
-              You have seen every short CalmCove found. Search for another topic to bring in more.
-            </p>
-          ) : (
-            <Link href={moreHref} className="cc-btn" data-testid="shorts-show-more">
-              Show more shorts
-            </Link>
-          )}
-        </div>
-      ) : null}
     </div>
   );
 }

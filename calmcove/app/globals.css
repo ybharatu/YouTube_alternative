@@ -985,3 +985,18 @@ button {
     grid-template-columns: 1fr;
   }
 }
+
+/* The trailing "Show more" card inside the snap-scrolling Shorts column. */
+.cc-shorts__more {
+  flex: none;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 28px 16px;
+  border: 1px dashed var(--cc-border);
+  border-radius: var(--cc-thumb-radius);
+  text-align: center;
+}
