@@ -389,6 +389,33 @@ are popular and well liked. Distinguishing "sensational" from "good" is the calm
 not the quality signal's, and the lexicon does not yet know words like "vomit" or "swallowed
 by". Tuning that is the obvious next step if those results still bother you.
 
+### Fix: the Shorts page was always empty
+
+A user noticed the Shorts page said it could not find any shorts, while the home feed was
+listing several. Both halves of that were true, and the cause was a single missing branch.
+
+`gatherCandidates` had no case for `scope === 'shorts'`: the subscription branch required
+`home || subscriptions`, the interest branch required `home`, and the chart branch required
+`home || channel`. So a Shorts feed collected **zero** candidates and rendered its empty
+state, while those same Shorts flowed into the home feed through the normal branches.
+
+Fixes:
+
+1. **Shorts now gathers like the home feed** — subscriptions, interest searches and category
+   charts — and its interest searches ask YouTube for `videoDuration: 'short'` directly
+   rather than fetching long videos and discarding them.
+2. **Shorts are excluded from the home and subscriptions feeds**, so they live in one place
+   instead of two. This is the "move" the user asked for.
+3. The 60-second rule moved into `lib/video-kind.ts` (`isShort`, `isLongForm`,
+   `isUnknownLength`) so the feed service and the page cannot drift apart, and so it is
+   unit-testable. A video with an unknown length is **not** treated as a Short — guessing
+   would put ordinary videos in a vertical column.
+4. The Shorts page no longer needs its client-side split, so the dead
+   "Not actually Shorts" section was removed.
+
+**Verified in the browser:** home 12 cards / 0 under 60 s, subscriptions 4 cards / 0 under
+60 s, Shorts page **10 frames** (previously zero).
+
 ## Known problems and limitations
 
 - **Demo-mode ranking spread is modest.** The fixture catalogue uses real public video IDs

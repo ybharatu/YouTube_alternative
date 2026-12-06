@@ -10,6 +10,7 @@ import {
   searchVideoIds,
 } from './youtube/client';
 import type { NormalizedVideo } from './youtube/types';
+import { isShort } from './video-kind';
 
 export interface FeedNotice {
   kind: 'demo' | 'quota' | 'error' | 'info';
@@ -108,6 +109,9 @@ export async function gatherCandidates(
     const interestTopics = new Set(ctx.interests.map((i) => i.topic));
     const query = options.query?.toLowerCase() ?? '';
     const filtered = all.filter((v) => {
+      if (scope === 'shorts') return isShort(v);
+      // Shorts live on the Shorts page; keep them out of the main feeds.
+      if ((scope === 'home' || scope === 'subscriptions') && isShort(v)) return false;
       if (scope === 'subscriptions') return subscribed.has(v.channel?.youtubeId ?? '');
       if (scope === 'channel') return v.channel?.youtubeId === options.channelYoutubeId;
       if (scope === 'search') {
@@ -133,6 +137,9 @@ export async function gatherCandidates(
       ? ctx.now.getTime() - options.withinDays * 86_400_000
       : null;
     const scoped = candidates.filter((c) => {
+      if (scope === 'shorts' && !isShort(c.video)) return false;
+      // Shorts live on the Shorts page; keep them out of the main feeds.
+      if ((scope === 'home' || scope === 'subscriptions') && isShort(c.video)) return false;
       if (options.topic && inferTopic(c.video) !== options.topic) return false;
       if (options.duration && !matchesDuration(c.video.durationSeconds, options.duration)) return false;
       if (cutoff !== null) {
@@ -179,7 +186,9 @@ export async function gatherCandidates(
     }
   } else {
     // 1. Subscribed channels' uploads playlists (1 unit per channel, not 100).
-    if (scope === 'home' || scope === 'subscriptions') {
+    const homeLike = scope === 'home' || scope === 'shorts';
+
+    if (scope === 'home' || scope === 'subscriptions' || scope === 'shorts') {
       const subs = await prisma.subscription.findMany({
         where: { userId },
         include: { channel: true },
@@ -198,14 +207,18 @@ export async function gatherCandidates(
     }
 
     // 2. A small number of interest searches (100 units each, cached 12h).
-    if (scope === 'home') {
+    if (homeLike) {
       const interests = await prisma.interest.findMany({
         where: { userId }, orderBy: { weight: 'desc' }, take: MAX_INTEREST_SEARCHES,
       });
       for (const interest of interests) {
         try {
           const ids = await searchVideoIds({
-            query: interest.topic, maxResults: 12, safeSearch: 'moderate', videoDuration: 'medium',
+            query: interest.topic,
+            maxResults: 12,
+            safeSearch: 'moderate',
+            // The Shorts page only wants short uploads, so ask for them directly.
+            videoDuration: scope === 'shorts' ? 'short' : 'medium',
           });
           addIds(ids, 'interest');
         } catch (err) {
@@ -216,8 +229,8 @@ export async function gatherCandidates(
     }
 
     // 3. Category charts: cheap (1 unit) and a good source of exploration.
-    if (scope === 'home' || scope === 'channel') {
-      for (const categoryId of CHART_CATEGORY_IDS.slice(0, scope === 'home' ? 2 : 1)) {
+    if (homeLike || scope === 'channel') {
+      for (const categoryId of CHART_CATEGORY_IDS.slice(0, homeLike ? 2 : 1)) {
         try {
           const ids = await fetchMostPopular({ videoCategoryId: categoryId, maxResults: 12 });
           addIds(ids, 'chart');
@@ -262,6 +275,9 @@ export async function gatherCandidates(
 
   const cutoff = options.withinDays ? ctx.now.getTime() - options.withinDays * 86_400_000 : null;
   const scoped = candidates.filter((c) => {
+    if (scope === 'shorts' && !isShort(c.video)) return false;
+    // Shorts live on the Shorts page; keep them out of the main feeds.
+    if ((scope === 'home' || scope === 'subscriptions') && isShort(c.video)) return false;
     if (options.topic && inferTopic(c.video) !== options.topic) return false;
     if (options.duration && !matchesDuration(c.video.durationSeconds, options.duration)) return false;
     if (cutoff !== null && new Date(c.video.publishedAt).getTime() < cutoff) return false;
