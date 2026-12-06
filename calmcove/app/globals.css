@@ -943,3 +943,45 @@ button {
     grid-template-columns: 168px minmax(0, 1fr);
   }
 }
+
+/* ------------------------------------------------------- subscriptions list */
+/*
+ * Two columns on wide screens, one on narrow. The channel name gets its own
+ * line and is allowed to wrap: an earlier version forced a single 160px column
+ * with `white-space: nowrap`, which clipped almost every channel name.
+ */
+.cc-sublist {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 12px 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cc-subrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 6px 0;
+}
+
+.cc-subrow__text {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.cc-subrow__name {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+  .cc-sublist {
+    grid-template-columns: 1fr;
+  }
+}

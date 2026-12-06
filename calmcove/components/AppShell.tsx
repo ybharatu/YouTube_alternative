@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useState, useSyncExternalStore } from 'react';
 import { signOutAction } from '@/lib/actions';
 import {
-  BellIcon, HistoryIcon, HomeIcon, LikeIcon, MenuIcon, PlaylistIcon, SearchIcon,
+  BellIcon, HistoryIcon, HomeIcon, LikeIcon, MenuIcon, PlaylistIcon, SaveIcon, SearchIcon,
   SettingsIcon, ShortsIcon, SubscriptionsIcon, UserIcon, WaveIcon,
 } from './icons';
 
@@ -56,6 +56,7 @@ const PRIMARY = [
 const YOU = [
   { href: '/feed/history', label: 'History', icon: HistoryIcon },
   { href: '/playlists', label: 'Playlists', icon: PlaylistIcon },
+  { href: '/feed/watch-later', label: 'Watch later', icon: SaveIcon },
   { href: '/feed/liked', label: 'Liked videos', icon: LikeIcon },
 ];
 

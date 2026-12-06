@@ -61,29 +61,30 @@ export default async function SubscriptionsPage({
             <strong>Subscribe</strong>, or start from a channel page.
           </p>
         ) : (
-          <div className="cc-sublist">
+          <ul className="cc-sublist" data-testid="subscription-list">
             {subscriptions.map((sub) => (
-              <div key={sub.id} style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
+              <li key={sub.id} className="cc-subrow">
                 <Link
                   href={`/channel/${sub.channel.youtubeId}`}
                   className="cc-card__avatar"
-                  style={{ width: 32, height: 32, fontSize: 13 }}
+                  style={{ width: 36, height: 36, fontSize: 14 }}
                   aria-hidden="true"
                   tabIndex={-1}
                 >
                   {initials(sub.channel.title)}
                 </Link>
-                <div style={{ minWidth: 0, flex: '1 1 auto' }}>
+                <div className="cc-subrow__text">
                   <Link
                     href={`/channel/${sub.channel.youtubeId}`}
-                    style={{ fontWeight: 500, fontSize: 13, display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
+                    className="cc-subrow__name"
                     title={sub.channel.title}
+                    data-testid="subscription-name"
                   >
                     {sub.channel.title}
                   </Link>
                   <span className="cc-field__hint">{sub.channel.topic ?? 'no topic label'}</span>
                 </div>
-                <form action={toggleSubscriptionAction}>
+                <form action={toggleSubscriptionAction} style={{ flex: 'none' }}>
                   <input type="hidden" name="channelYoutubeId" value={sub.channel.youtubeId} />
                   <input type="hidden" name="channelTitle" value={sub.channel.title} />
                   <button
@@ -96,9 +97,9 @@ export default async function SubscriptionsPage({
                     Unsubscribe
                   </button>
                 </form>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         )}
       </div>
 
