@@ -4,7 +4,7 @@ import { NoticeBanner } from '@/components/NoticeBanner';
 import { requireUser } from '@/lib/auth';
 import { toCardData } from '@/lib/card';
 import { prisma } from '@/lib/db';
-import { buildHomeFeed } from '@/lib/feed';
+import { buildHomeFeedPages } from '@/lib/feed';
 import { getLibraryFlags, getSubscriptions } from '@/lib/library';
 import { getSettings, toCalmSettings } from '@/lib/user-context';
 import { SUGGESTED_TOPICS } from '@/lib/youtube/fixtures';
@@ -40,16 +40,12 @@ export default async function HomePage({
     getSubscriptions(user.id),
   ]);
 
-  // Assemble pages 0..pages-1 so "Show more" appends rather than replacing.
-  const results = [];
-  for (let p = 0; p < pages; p += 1) {
-    results.push(await buildHomeFeed(user.id, p, topic));
-  }
-  const cards = results.flatMap((r) => r.page.items).map(toCardData);
-  const last = results[results.length - 1];
-  const exhausted = last.page.exhausted;
-  const notices = results.flatMap((r) => r.notices);
-  const quota = last.quota;
+  // One gathering pass, then pages 0..pages-1 concatenated so "Show more"
+  // appends rather than replacing.
+  const { pages: builtPages, notices, quota } = await buildHomeFeedPages(user.id, pages, topic);
+  const cards = builtPages.flatMap((p) => p.items).map(toCardData);
+  const last = builtPages[builtPages.length - 1];
+  const exhausted = last.exhausted;
 
   const interests = await prisma.interest.findMany({
     where: { userId: user.id }, orderBy: { weight: 'desc' },

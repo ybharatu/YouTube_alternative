@@ -2,12 +2,15 @@ import Link from 'next/link';
 import { NoticeBanner } from '@/components/NoticeBanner';
 import { requireUser } from '@/lib/auth';
 import { toCardData } from '@/lib/card';
-import { buildShortsFeed } from '@/lib/feed';
+import { buildShortsFeedPages } from '@/lib/feed';
 import { formatDuration } from '@/lib/format';
 import { SHORT_MAX_SECONDS } from '@/lib/video-kind';
 import { PlayIcon, ShortsIcon } from '@/components/icons';
 
 export const dynamic = 'force-dynamic';
+
+/** Bounded so the column always ends rather than scrolling forever. */
+const MAX_PAGES = 6;
 
 /**
  * Shorts. CalmCove renders one vertical, snap-scrolling column instead of
@@ -17,13 +20,24 @@ export const dynamic = 'force-dynamic';
  * A candidate whose duration is known to exceed the Shorts bound is labelled as
  * a regular video rather than being dressed up as a Short.
  */
-export default async function ShortsPage() {
+export default async function ShortsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ pages?: string }>;
+}) {
   const user = await requireUser('/shorts');
-  const result = await buildShortsFeed(user.id, 0);
+  const sp = await searchParams;
+  const requested = Number(sp.pages ?? '1');
+  const pages = Number.isFinite(requested) ? Math.max(1, Math.min(MAX_PAGES, Math.floor(requested))) : 1;
 
+  // One gathering pass, then pages 0..pages-1 concatenated, so "Show more"
+  // appends instead of replacing.
+  const { pages: builtPages, notices } = await buildShortsFeedPages(user.id, pages);
   // The feed already returns only videos whose length is known and within the
   // Shorts bound, so no client-side split is needed.
-  const shorts = result.page.items.map(toCardData);
+  const shorts = builtPages.flatMap((p) => p.items).map(toCardData);
+  const last = builtPages[builtPages.length - 1];
+  const moreHref = `/shorts?pages=${Math.min(MAX_PAGES, pages + 1)}`;
 
   return (
     <div className="cc-page">
@@ -34,7 +48,14 @@ export default async function ShortsPage() {
         frame opens the normal watch page. Longer videos are kept on the main feed.
       </p>
 
-      <NoticeBanner notices={result.notices} />
+      <NoticeBanner notices={notices} />
+
+      {shorts.length > 0 ? (
+        <p className="cc-field__hint" style={{ margin: '0 0 12px' }} data-testid="shorts-count">
+          Showing {shorts.length} short{shorts.length === 1 ? '' : 's'}
+          {last.exhausted ? ' — that is everything CalmCove has.' : '.'}
+        </p>
+      ) : null}
 
       {shorts.length === 0 ? (
         <div className="cc-empty" data-testid="shorts-empty">
@@ -80,6 +101,19 @@ export default async function ShortsPage() {
 
         </>
       )}
+      {shorts.length > 0 ? (
+        <div style={{ marginTop: 28, textAlign: 'center' }}>
+          {last.exhausted ? (
+            <p className="cc-field__hint" style={{ margin: 0 }} data-testid="shorts-caught-up">
+              You have seen every short CalmCove found. Search for another topic to bring in more.
+            </p>
+          ) : (
+            <Link href={moreHref} className="cc-btn" data-testid="shorts-show-more">
+              Show more shorts
+            </Link>
+          )}
+        </div>
+      ) : null}
     </div>
   );
 }

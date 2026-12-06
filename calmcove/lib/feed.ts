@@ -10,7 +10,7 @@ import {
   searchVideoIds,
 } from './youtube/client';
 import type { NormalizedVideo } from './youtube/types';
-import { isShort } from './video-kind';
+import { SHORT_MAX_SECONDS, isShort } from './video-kind';
 
 export interface FeedNotice {
   kind: 'demo' | 'quota' | 'error' | 'info';
@@ -274,6 +274,24 @@ export async function gatherCandidates(
   });
 
   const cutoff = options.withinDays ? ctx.now.getTime() - options.withinDays * 86_400_000 : null;
+  // Shorts already in the local database — found by earlier searches, channel
+  // reads and the user's own browsing. Paging through these costs no quota, and
+  // without them the Shorts pool was only ever as large as one fresh API round
+  // (about ten videos) even though hundreds were already known locally.
+  if (scope === 'shorts') {
+    const cachedShorts = await prisma.video.findMany({
+      where: { durationSeconds: { lte: SHORT_MAX_SECONDS, gt: 0 } },
+      orderBy: { publishedAt: 'desc' },
+      take: 200,
+      include: { channel: true },
+    });
+    const already = new Set(candidates.map((c) => c.video.youtubeId));
+    for (const v of cachedShorts) {
+      if (already.has(v.youtubeId)) continue;
+      candidates.push({ video: toRankable(v), source: 'exploration' });
+    }
+  }
+
   const scoped = candidates.filter((c) => {
     if (scope === 'shorts' && !isShort(c.video)) return false;
     // Shorts live on the Shorts page; keep them out of the main feeds.
@@ -318,6 +336,36 @@ async function runFeed(
 
 export const buildHomeFeed = (userId: string, page = 0, topic?: string) =>
   runFeed(userId, 'home', page, { topic });
+
+/**
+ * Builds several pages from **one** gathering pass.
+ *
+ * Calling `runFeed` once per page re-ran every API read for each page, which
+ * made `?pages=6` slow enough to time out. Gathering once and building each page
+ * from the same scored pool is both faster and more consistent.
+ */
+async function runFeedPages(
+  userId: string,
+  scope: 'home' | 'subscriptions' | 'search' | 'channel' | 'shorts',
+  pageCount: number,
+  options: { query?: string; channelYoutubeId?: string; topic?: string } = {},
+): Promise<{ pages: FeedPage[]; notices: FeedNotice[]; demoMode: boolean; quota: FeedResult['quota'] }> {
+  const ctx = await buildUserContext(userId, { page: 0, pageSize: PAGE_SIZE });
+  const { candidates, notices } = await gatherCandidates(userId, ctx, scope, options);
+  const pages: FeedPage[] = [];
+  for (let p = 0; p < Math.max(1, pageCount); p += 1) {
+    pages.push(buildFeed({ candidates, context: { ...ctx, page: p } }));
+  }
+  return { pages, notices, demoMode: isDemoMode(), quota: await quotaSnapshot() };
+}
+
+/** Home feed for pages 0..pageCount-1, gathered once. */
+export const buildHomeFeedPages = (userId: string, pageCount: number, topic?: string) =>
+  runFeedPages(userId, 'home', pageCount, { topic });
+
+/** Shorts for pages 0..pageCount-1, gathered once. */
+export const buildShortsFeedPages = (userId: string, pageCount: number) =>
+  runFeedPages(userId, 'shorts', pageCount);
 export const buildSubscriptionsFeed = (userId: string, page = 0) => runFeed(userId, 'subscriptions', page);
 export const buildSearchFeed = (
   userId: string, query: string, page = 0, filters: SearchFilters = {},

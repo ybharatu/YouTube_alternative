@@ -416,6 +416,37 @@ Fixes:
 **Verified in the browser:** home 12 cards / 0 under 60 s, subscriptions 4 cards / 0 under
 60 s, Shorts page **10 frames** (previously zero).
 
+### Fix: Shorts could not be paged, and the pool was tiny
+
+A user asked whether they could see more or different shorts. Two causes:
+
+1. **No pagination.** The page called `buildShortsFeed(user.id, 0)` — always page zero, with no
+   "Show more". The pool was also built only from fresh API reads (subscriptions, two interest
+   searches, two charts), which yielded about ten shorts.
+2. **The database already held far more.** 359 videos were cached, **62 of them shorts**, from
+   earlier searches and channel reads — and none of them were eligible candidates, because
+   `gatherCandidates` only ever looked at freshly fetched ids.
+
+Fixes:
+
+- **Locally cached shorts are now part of the pool.** For `scope === 'shorts'` the feed adds up
+  to 200 cached videos whose length is within the Shorts bound. This costs **no quota** — they
+  were already discovered by the user's own activity.
+- **Paging** via `?pages=N`, with a "Show more shorts" button and an explicit end state
+  ("You have seen every short CalmCove found"). Bounded at 6 pages.
+- **One gathering pass per request.** Each page previously re-ran the entire gathering, so
+  `?pages=6` was slow enough to time out. `runFeedPages` now gathers once and builds every page
+  from the same scored pool; the home feed uses the same helper.
+
+**Verified in the browser:** `/shorts` 12, `?pages=3` 34, `?pages=6` **47 shorts** with the
+end state shown and the button hidden. Home still shows 0 shorts and pages correctly
+(12 → 24 → 36).
+
+**On "different" shorts:** the order is deterministic by design, so reloading shows the same
+list. More variety comes from either paging deeper or searching a new topic, which brings new
+videos into the pool. A "shuffle" would only reorder items of identical score, so it would not
+visibly change anything.
+
 ## Known problems and limitations
 
 - **Demo-mode ranking spread is modest.** The fixture catalogue uses real public video IDs
