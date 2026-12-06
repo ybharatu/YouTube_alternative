@@ -16,6 +16,7 @@ export interface CardData {
   relevance: number;
   calm: number;
   freshness: number;
+  quality: number;
   isExploration: boolean;
   source: string;
   factors: ScoreFactor[];
@@ -42,6 +43,7 @@ export function toCardData(item: ScoredVideo): CardData {
     relevance: item.relevance,
     calm: item.calm,
     freshness: item.freshness,
+    quality: item.quality,
     isExploration: item.isExploration,
     source: item.source,
     factors: item.factors,

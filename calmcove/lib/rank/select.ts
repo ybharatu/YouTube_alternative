@@ -2,12 +2,23 @@
  * Feed assembly: anti-rut caps, exploration reservation, deterministic ordering.
  *
  * Design notes (see docs/ranking-spec.md):
+ *
  * - The pool is consumed exactly once, in one deterministic pass, appending
  *   `pageSize` items per block. Caps ("max N per channel/topic per page") are
  *   reset at every block boundary, so they are per-page caps while pagination
  *   still never repeats an item.
- * - The one non-sorted behaviour is the exploration shuffle, driven by
- *   `settings.explorationSeed + blockIndex` through an explicit PRNG.
+ *
+ * - **A page is always in score order.** An earlier version shuffled the
+ *   exploration items and interleaved them at random positions, which let a
+ *   video with half the score of another appear above it — on the search page,
+ *   where every result is "exploration" for a user with no matching interests,
+ *   that meant the ranking was effectively ignored. The exploration *quota* is
+ *   still enforced (a share of each page is reserved for outside-the-bubble
+ *   videos), but the items are chosen and ordered by score.
+ *
+ * - `explorationSeed` now breaks ties between items with identical scores, so it
+ *   still produces a reproducible, seedable variation without ever overriding a
+ *   real score difference.
  */
 import { inferTopic, scoreCandidate, excludeReason } from './calm';
 import { SENSITIVE_CATEGORIES, SENSITIVE_TOPICS } from './lexicon';
@@ -35,18 +46,6 @@ export function mulberry32(seed: number): () => number {
   };
 }
 
-function shuffleDeterministic<T>(items: readonly T[], seed: number): T[] {
-  const rnd = mulberry32(seed);
-  const out = items.slice();
-  for (let i = out.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(rnd() * (i + 1));
-    const tmp = out[i];
-    out[i] = out[j];
-    out[j] = tmp;
-  }
-  return out;
-}
-
 const SOURCE_PRIORITY: Record<SourceKind, number> = {
   subscription: 0,
   interest: 1,
@@ -64,51 +63,32 @@ export function isSensitive(video: SensitiveProbe): boolean {
   return false;
 }
 
-/** Stable ordering: score desc, then newest, then id — never input order. */
-function compareScored(a: ScoredVideo, b: ScoredVideo): number {
+/**
+ * Stable per-item hash of the video id and the seed. Used only to order items
+ * whose scores are exactly equal, so changing `explorationSeed` varies the feed
+ * without ever overriding a genuine score difference.
+ */
+export function seededTiebreak(youtubeId: string, seed: number): number {
+  let h = (seed >>> 0) ^ 0x811c9dc5;
+  for (let i = 0; i < youtubeId.length; i += 1) {
+    h = Math.imul(h ^ youtubeId.charCodeAt(i), 0x01000193) >>> 0;
+  }
+  return h;
+}
+
+/**
+ * Total ordering: score desc, then newest, then the seeded tie-break, then id.
+ * Deterministic for identical inputs.
+ */
+export function compareScored(a: ScoredVideo, b: ScoredVideo, seed: number): number {
   if (b.score !== a.score) return b.score - a.score;
   const at = new Date(a.video.publishedAt).getTime();
   const bt = new Date(b.video.publishedAt).getTime();
   if (bt !== at) return bt - at;
+  const sa = seededTiebreak(a.video.youtubeId, seed);
+  const sb = seededTiebreak(b.video.youtubeId, seed);
+  if (sa !== sb) return sa - sb;
   return a.video.youtubeId.localeCompare(b.video.youtubeId);
-}
-
-/**
- * Places exploration items into reserved slots spread across the page.
- * Positions come from the same seeded PRNG, so ordering stays reproducible.
- */
-export function interleaveDeterministic(
-  main: ScoredVideo[],
-  explore: ScoredVideo[],
-  seed: number,
-): ScoredVideo[] {
-  if (explore.length === 0) return main.slice();
-  if (main.length === 0) return explore.slice();
-
-  const total = main.length + explore.length;
-  const rnd = mulberry32(seed ^ 0x9e3779b9);
-  const positions = new Set<number>();
-  let guard = 0;
-  while (positions.size < explore.length && guard < total * 20) {
-    positions.add(Math.floor(rnd() * total));
-    guard += 1;
-  }
-  let step = 0;
-  while (positions.size < explore.length && step < total * 2) {
-    positions.add(Math.min(total - 1, Math.floor(((step + 1) * total) / (explore.length + 1))));
-    step += 1;
-  }
-
-  const slots = new Set([...positions].sort((a, b) => a - b));
-  const out: ScoredVideo[] = [];
-  let mi = 0;
-  let ei = 0;
-  for (let i = 0; i < total; i += 1) {
-    if (slots.has(i) && ei < explore.length) out.push(explore[ei++]);
-    else if (mi < main.length) out.push(main[mi++]);
-    else if (ei < explore.length) out.push(explore[ei++]);
-  }
-  return out;
 }
 
 export interface BuildFeedInput {
@@ -117,8 +97,8 @@ export interface BuildFeedInput {
 }
 
 /**
- * Scores every candidate, removes hard exclusions, applies per-page caps and
- * the exploration reservation, and returns the requested page.
+ * Scores every candidate, removes hard exclusions, applies per-page caps and the
+ * exploration reservation, and returns the requested page in score order.
  */
 export function buildFeed(input: BuildFeedInput): BuildFeedResult {
   const { candidates, context: ctx } = input;
@@ -143,9 +123,10 @@ export function buildFeed(input: BuildFeedInput): BuildFeedResult {
   }
 
   // 3. Score, then order deterministically.
+  const compare = (a: ScoredVideo, b: ScoredVideo) => compareScored(a, b, settings.explorationSeed);
   const scored = kept
     .map((c) => scoreCandidate(c.video, c.source, c.sourceLabel, ctx))
-    .sort(compareScored);
+    .sort(compare);
 
   // 4. Split exploration from the user's familiar topics.
   const main: ScoredVideo[] = [];
@@ -186,42 +167,43 @@ export function buildFeed(input: BuildFeedInput): BuildFeedResult {
       used.add(s);
     };
 
-    const blockMain: ScoredVideo[] = [];
-    const blockExplore: ScoredVideo[] = [];
-    const shuffleSeed = settings.explorationSeed + b;
+    const block: ScoredVideo[] = [];
 
+    // 5a. The best of the user's familiar pool, up to the non-exploration share.
     for (const s of main) {
-      if (blockMain.length >= mainTarget) break;
+      if (block.length >= mainTarget) break;
       if (!canTake(s)) continue;
       take(s);
-      blockMain.push(s);
+      block.push(s);
     }
 
-    let shuffled = shuffleDeterministic(exploration, shuffleSeed);
-    for (const s of shuffled) {
-      if (blockExplore.length >= exploreTarget) break;
+    // 5b. The exploration quota, also taken in score order.
+    let exploreTaken = 0;
+    for (const s of exploration) {
+      if (exploreTaken >= exploreTarget) break;
       if (!canTake(s)) continue;
       take(s);
-      blockExplore.push(s);
+      block.push(s);
+      exploreTaken += 1;
     }
 
-    // Backfill when either pool runs dry, so a page is not needlessly short.
+    // 5c. Backfill from either pool so a page is not needlessly short.
     for (const s of main) {
-      if (blockMain.length + blockExplore.length >= pageSize) break;
+      if (block.length >= pageSize) break;
       if (!canTake(s)) continue;
       take(s);
-      blockMain.push(s);
+      block.push(s);
     }
-    shuffled = shuffleDeterministic(exploration.filter((s) => !used.has(s)), shuffleSeed);
-    for (const s of shuffled) {
-      if (blockMain.length + blockExplore.length >= pageSize) break;
+    for (const s of exploration) {
+      if (block.length >= pageSize) break;
       if (!canTake(s)) continue;
       take(s);
-      blockExplore.push(s);
+      block.push(s);
     }
 
-    const block = interleaveDeterministic(blockMain, blockExplore, shuffleSeed);
     if (block.length === 0) break;
+    // The page is always presented in score order, never in selection order.
+    block.sort(compare);
     blocks.push(block);
     produced += block.length;
   }

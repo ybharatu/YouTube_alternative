@@ -38,6 +38,7 @@ export function cardFromVideo(
     relevance: 0,
     calm: 0,
     freshness: 0,
+    quality: 0,
     isExploration: false,
     source,
     factors: [{

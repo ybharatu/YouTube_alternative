@@ -298,6 +298,13 @@ export interface YtChannelItem {
     thumbnails?: Record<string, { url?: string }>;
   };
   contentDetails?: { relatedPlaylists?: { uploads?: string } };
+  /** Channel authority signals. `subscriberCount` is absent when hidden. */
+  statistics?: {
+    subscriberCount?: string;
+    videoCount?: string;
+    viewCount?: string;
+    hiddenSubscriberCount?: boolean;
+  };
 }
 
 export async function fetchChannelsByIds(ids: readonly string[]): Promise<YtChannelItem[]> {
@@ -310,11 +317,11 @@ export async function fetchChannelsByIds(ids: readonly string[]): Promise<YtChan
   for (const batch of batches) {
     const items = await withCache(
       'channels.list',
-      { id: batch.join(','), part: 'snippet,contentDetails' },
+      { id: batch.join(','), part: 'snippet,contentDetails,statistics' },
       TTL_MS.channels,
       async () => {
         const res = await ytGet<YtChannelItem>('channels', {
-          part: 'snippet,contentDetails',
+          part: 'snippet,contentDetails,statistics',
           id: batch.join(','),
           maxResults: 50,
         }, QUOTA_COST.channels);

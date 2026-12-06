@@ -41,15 +41,70 @@ export function normalizeYtVideo(
 export function normalizeYtChannel(item: YtChannelItem): {
   youtubeId: string; title: string; description: string | null;
   thumbnailUrl: string | null; uploadsId: string | null;
+  subscriberCount: number | null; channelVideoCount: number | null; channelViewCount: bigint | null;
 } | null {
   if (!item.id || !item.snippet?.title) return null;
+  const stats = item.statistics ?? {};
+  // A channel can hide its subscriber count; leave it null rather than guessing.
+  const subscribers = stats.subscriberCount !== undefined && stats.hiddenSubscriberCount !== true
+    ? Number(stats.subscriberCount)
+    : null;
   return {
     youtubeId: item.id,
     title: item.snippet.title,
     description: item.snippet.description ?? null,
     thumbnailUrl: item.snippet.thumbnails?.default?.url ?? null,
     uploadsId: item.contentDetails?.relatedPlaylists?.uploads ?? null,
+    subscriberCount: subscribers !== null && Number.isFinite(subscribers) ? subscribers : null,
+    channelVideoCount: stats.videoCount ? Number(stats.videoCount) : null,
+    channelViewCount: stats.viewCount ? BigInt(stats.viewCount) : null,
   };
+}
+
+/**
+ * Fetches and stores channel statistics for the given channels, skipping any
+ * fetched within `maxAgeMs`. Costs 1 quota unit per 50 channels, so this is the
+ * cheapest part of building a feed.
+ */
+export async function ensureChannelStats(
+  channelYoutubeIds: readonly string[],
+  maxAgeMs = 24 * 60 * 60 * 1000,
+): Promise<number> {
+  const unique = [...new Set(channelYoutubeIds.filter(Boolean))];
+  if (unique.length === 0) return 0;
+
+  const rows = await prisma.youTubeChannel.findMany({
+    where: { youtubeId: { in: unique } },
+    select: { youtubeId: true, statsCachedAt: true },
+  });
+  const fresh = new Set(
+    rows
+      .filter((r) => r.statsCachedAt && Date.now() - r.statsCachedAt.getTime() < maxAgeMs)
+      .map((r) => r.youtubeId),
+  );
+  const stale = unique.filter((id) => !fresh.has(id));
+  if (stale.length === 0) return 0;
+
+  const { fetchChannelsByIds } = await import('./client');
+  const items = await fetchChannelsByIds(stale);
+  let updated = 0;
+  for (const item of items) {
+    const channel = normalizeYtChannel(item);
+    if (!channel) continue;
+    await prisma.youTubeChannel.upsert({
+      where: { youtubeId: channel.youtubeId },
+      create: { ...channel, statsCachedAt: new Date() },
+      update: {
+        subscriberCount: channel.subscriberCount,
+        channelVideoCount: channel.channelVideoCount,
+        channelViewCount: channel.channelViewCount,
+        uploadsId: channel.uploadsId,
+        statsCachedAt: new Date(),
+      },
+    });
+    updated += 1;
+  }
+  return updated;
 }
 
 /** Stores channels and videos, returning the local Video rows. */
@@ -147,6 +202,8 @@ export function toRankable(video: VideoWithChannel): RankableVideo {
     hasCaptions: video.hasCaptions,
     defaultLanguage: video.defaultLanguage,
     thumbnailUrl: video.thumbnailUrl,
+    channelSubscriberCount: video.channel?.subscriberCount ?? null,
+    channelVideoCount: video.channel?.channelVideoCount ?? null,
   };
 }
 
@@ -186,5 +243,16 @@ export async function ensureVideos(ids: readonly string[], maxAgeMs: number) {
       .filter((v): v is NormalizedVideo => v !== null);
     if (normalized.length > 0) await upsertVideos(normalized);
   }
-  return loadVideosByYoutubeIds(unique);
+
+  let rows = await loadVideosByYoutubeIds(unique);
+
+  // Channel authority feeds the quality score, so it is fetched for whatever we
+  // are about to return — including videos that were already cached. The rows
+  // are re-read afterwards, otherwise this request would see the old nulls.
+  const channelIds = rows
+    .map((r) => r.channel?.youtubeId)
+    .filter((id): id is string => Boolean(id));
+  const updated = await ensureChannelStats(channelIds).catch(() => 0);
+  if (updated > 0) rows = await loadVideosByYoutubeIds(unique);
+  return rows;
 }

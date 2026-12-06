@@ -8,6 +8,7 @@
  *
  * See docs/ranking-spec.md for the full specification and rationale.
  */
+import { computeQuality } from './quality';
 import {
   CLICKBAIT_PATTERNS,
   FEAR_WORDS,
@@ -383,7 +384,15 @@ export function round(n: number, places = 4): number {
   return Math.round(n * f) / f;
 }
 
-/** Scores one candidate. `final = relevance x calm x freshness`. */
+/**
+ * Scores one candidate.
+ *
+ *   final = relevance × calm × freshness × quality
+ *
+ * `calm` asks whether the video will leave you feeling okay; `quality` asks
+ * whether it is any good. Keeping them separate means a calm-but-empty video and
+ * a stressful-but-excellent one are both penalised for the right reason.
+ */
 export function scoreCandidate(
   video: RankableVideo,
   source: SourceKind,
@@ -396,8 +405,17 @@ export function scoreCandidate(
   );
   const { relevance, breakdown: relevanceBreakdown, factors: relFactors } = computeRelevance(video, source, ctx);
   const { freshness, ageHours, halfLifeHours } = computeFreshness(video, source, ctx.now);
+  const { quality, breakdown: qualityBreakdown, factors: qualityFactors } = computeQuality({
+    viewCount: video.viewCount,
+    likeCount: video.likeCount,
+    subscriberCount: video.channelSubscriberCount,
+    channelVideoCount: video.channelVideoCount,
+    channelTitle: video.channelTitle,
+    title: video.title,
+    description: video.description,
+  });
 
-  const score = relevance * calm * freshness;
+  const score = relevance * calm * freshness * quality;
   const factors: ScoreFactor[] = [
     ...calmFactors,
     ...relFactors,
@@ -406,6 +424,7 @@ export function scoreCandidate(
       label: `Freshness (${Math.round(ageHours)}h old, ${halfLifeHours}h half-life)`,
       delta: round(freshness - 1),
     },
+    ...qualityFactors,
   ];
 
   return {
@@ -416,9 +435,11 @@ export function scoreCandidate(
     relevance: round(relevance),
     calm: round(calm),
     freshness: round(freshness),
+    quality,
     factors,
     calmBreakdown,
     relevanceBreakdown,
+    qualityBreakdown,
     isExploration: isExplorationCandidate(video, ctx),
   };
 }

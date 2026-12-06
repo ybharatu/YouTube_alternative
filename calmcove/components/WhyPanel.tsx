@@ -3,6 +3,9 @@
 import { useState } from 'react';
 import type { ScoreFactor } from '@/lib/rank';
 
+/** Label for the score formula; kept here so the maths stays in one place. */
+const FORMULA_PREFIX = 'Final score = relevance × calm × freshness × quality';
+
 /**
  * "Why this video?" — shows the exact components behind a recommendation.
  * The numbers come straight from the ranking module, so the panel cannot drift
@@ -14,6 +17,7 @@ export function WhyPanel({
   relevance,
   calm,
   freshness,
+  quality,
   factors,
   isExploration,
 }: {
@@ -22,6 +26,7 @@ export function WhyPanel({
   relevance: number;
   calm: number;
   freshness: number;
+  quality: number;
   factors: ScoreFactor[];
   isExploration: boolean;
 }) {
@@ -43,7 +48,7 @@ export function WhyPanel({
         <div className="cc-panel" style={{ marginTop: 8 }} data-testid="why-panel">
           <p style={{ margin: '0 0 8px', fontWeight: 600 }}>{title}</p>
           <p style={{ margin: '0 0 10px', color: 'var(--cc-text-secondary)', fontSize: 12 }}>
-            Final score = relevance × calm × freshness = {pct(relevance)} × {pct(calm)} × {pct(freshness)} = {score.toFixed(4)}
+            {FORMULA_PREFIX} = {pct(relevance)} × {pct(calm)} × {pct(freshness)} × {pct(quality)} = {score.toFixed(4)}
           </p>
           {isExploration ? (
             <p style={{ margin: '0 0 10px', fontSize: 12, color: 'var(--cc-accent-strong)' }}>

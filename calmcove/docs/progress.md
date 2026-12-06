@@ -341,12 +341,66 @@ thumbnails — neither is implemented. See the limitations section.
 above, including the exact false-positive words, the severe cap, the neutralising phrases,
 the freshness floor and Devanagari tokenisation.
 
+### Fix: quality signals, and a ranking bug they exposed
+
+A user reported that "facts about goats" surfaced low-view videos from unfamiliar channels
+while National Geographic and David Attenborough were missing from "whale facts", and asked
+for channel weighting, view counts and the like/dislike ratio.
+
+**Dislikes are not available.** `videos.list` returns `viewCount, likeCount, favoriteCount,
+commentCount` — no `dislikeCount`. YouTube removed public dislike counts in December 2021.
+`scripts/quality-diagnose.ts` prints the returned field list, which is how this was verified
+rather than assumed. The like-to-view ratio is used instead.
+
+**New quality axis** (`lib/rank/quality.ts`), so the score is now
+`relevance × calm × freshness × quality`:
+
+| Signal | Weight | Source |
+| --- | --- | --- |
+| Channel authority | 0.42 | `subscriberCount` (log-scaled) + a curated educational-channel bonus |
+| Reach | 0.32 | `viewCount` (log-scaled) |
+| Engagement | 0.18 | `likeCount / viewCount`, saturating at 4 % |
+| Auto-generated penalty | <= 0.35 | declared AI generation, or a keyword-stuffed title |
+
+Channel statistics are now fetched (`channels.list` `part=statistics`), stored on
+`YouTubeChannel` with their own 24 h TTL, and cost 1 quota unit per 50 channels.
+
+**Measured effect** (live API, `scripts/quality-diagnose.ts`):
+
+| Query | Before | After |
+| --- | --- | --- |
+| whale facts | Nat Geo not in the visible top 12 | Nat Geo #5, Kurzgesagt #3, Casual Geographic #4 |
+| facts about goats | an 89.7 K-sub channel with 29 K views ranked above Be Smart (5.9 M) | the same video dropped to #5; an 8.1 K-sub, 1.8 K-view channel to #17 |
+
+**The bug this uncovered — pages were being shuffled, not ranked.** `buildFeed` shuffled the
+exploration pool and interleaved it at random positions. On the search page every result is
+"exploration" for a user whose interests do not match the query, so the ranking was
+effectively ignored: a video with score `0.085` was served above one with `0.175`. The
+exploration *quota* is still enforced, but items are now chosen and ordered by score, and
+`explorationSeed` breaks only exact score ties. This was almost certainly a large part of why
+the feed felt wrong beyond the specific examples.
+
+**Tests**: `tests/rank.quality.test.ts` adds 17 tests (76 total) covering every quality
+component, the caps, hidden statistics, and both ordering fixes.
+
+**Still true:** sensational but genuinely popular channels (for example Zack D. Films, 29.9 M
+subscribers, 3.4-7.9 % like ratios) still rank highly, because by every available measure they
+are popular and well liked. Distinguishing "sensational" from "good" is the calm lexicon's job,
+not the quality signal's, and the lexicon does not yet know words like "vomit" or "swallowed
+by". Tuning that is the obvious next step if those results still bother you.
+
 ## Known problems and limitations
 
 - **Demo-mode ranking spread is modest.** The fixture catalogue uses real public video IDs
   with their real titles, which are mostly music/animation/history. CalmCove therefore shows
   mild score variation in demo mode; the aggressive down-ranking of outrage and clickbait is
   demonstrated by `tests/rank.test.ts` and by live API mode.
+- **Quality is a proxy, not a verdict.** Subscriber count, views and likes measure reach and
+  approval; they cannot tell a well-made video from a popular shallow one. A sensational
+  channel with real engagement still scores well.
+- **Small genuine channels are disadvantaged.** A new or niche creator with 500 subscribers
+  scores `authority` around 0.36 even if the video is excellent. The educational-name bonus
+  softens this for known institutions only.
 - **Fixture metadata is authored locally** (topics/tags) and the real titles may drift.
   Fixture rows are flagged `isFixture` and the UI shows a demo banner.
 - **Reference spec gaps**: the signed-out reference home feed renders no videos at all, and

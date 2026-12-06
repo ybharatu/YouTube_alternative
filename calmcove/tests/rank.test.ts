@@ -405,7 +405,7 @@ describe('explainability', () => {
     expect(item.relevance).toBeGreaterThan(0);
     expect(item.calm).toBeGreaterThanOrEqual(0);
     expect(item.freshness).toBeGreaterThan(0);
-    expect(item.score).toBeCloseTo(item.relevance * item.calm * item.freshness, 4);
+    expect(item.score).toBeCloseTo(item.relevance * item.calm * item.freshness * item.quality, 4);
     expect(item.factors.length).toBeGreaterThan(0);
     expect(item.factors.map((f) => f.code)).toContain('clickbait');
     expect(item.calmBreakdown.clickbait).toBeLessThan(0);

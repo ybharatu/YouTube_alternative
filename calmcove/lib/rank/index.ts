@@ -21,7 +21,12 @@ export {
   words,
   MUTE_KINDS,
 } from './calm';
-export { buildFeed, interleaveDeterministic, isSensitive, mulberry32 } from './select';
+export { buildFeed, compareScored, isSensitive, mulberry32, seededTiebreak } from './select';
+export {
+  aiPenalty, authorityScore, computeQuality, engagementScore, popularityScore,
+  GOOD_LIKE_RATIO, TRUSTED_CHANNEL_MARKERS,
+} from './quality';
+export type { QualityBreakdown, QualityInput } from './quality';
 export type { BuildFeedInput } from './select';
 export { POSITIVE_WORDS, OUTRAGE_WORDS, FEAR_WORDS, SEVERE_WORDS, CLICKBAIT_PATTERNS, SENSITIVE_TOPICS, SENSITIVE_CATEGORIES } from './lexicon';
 export {

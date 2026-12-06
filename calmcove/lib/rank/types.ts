@@ -1,4 +1,5 @@
 import type { ContentLanguage, Script } from './lexicon.devanagari';
+import type { QualityBreakdown } from './quality';
 
 /** Shared types for CalmCove's calm-first ranking. Pure data, no framework. */
 
@@ -35,6 +36,9 @@ export interface RankableVideo {
   defaultLanguage?: string | null;
   /** Not used for scoring; carried through so cards can render a thumbnail. */
   thumbnailUrl?: string | null;
+  /** Channel size, an authority signal for the quality score. */
+  channelSubscriberCount?: number | null;
+  channelVideoCount?: number | null;
 }
 
 export interface Candidate {
@@ -150,14 +154,17 @@ export interface ScoredVideo {
   video: RankableVideo;
   source: SourceKind;
   sourceLabel?: string;
-  /** relevance × calm × freshness, all in 0..1. */
+  /** relevance × calm × freshness × quality, all in 0..1. */
   score: number;
   relevance: number;
   calm: number;
   freshness: number;
+  /** Is this worth watching, separate from whether it is calm? */
+  quality: number;
   factors: ScoreFactor[];
   calmBreakdown: CalmBreakdown;
   relevanceBreakdown: RelevanceBreakdown;
+  qualityBreakdown: QualityBreakdown;
   /** True when this candidate sits outside the user's recent/declared interests. */
   isExploration: boolean;
   /** Rank position within the returned page, 1-based. */

@@ -31,12 +31,16 @@ feed.
 ## 2. The score
 
 ```
-final = relevance × calm × freshness
+final = relevance × calm × freshness × quality
 ```
 
-All three factors are in `[0, 1]`, so `final` is too. Every factor and every sub-component
+All four factors are in `[0, 1]`, so `final` is too. Every factor and every sub-component
 is returned with the item so the UI can explain it (`components/WhyPanel.tsx`, the
 "Why this video?" panel).
+
+`calm` asks *will this leave me feeling okay?* and `quality` asks *is it any good?*
+Keeping them separate means a calm-but-empty slideshow and a stressful-but-excellent
+documentary are each penalised for the right reason. Quality is specified in §2.5.
 
 ### 2.1 `calm` — how soothing the metadata looks
 
@@ -179,6 +183,44 @@ limitation.
 The detected `script` and `language` are returned in `LanguageSignals`, so the
 "Why this video?" panel can show which phrases matched and in which language.
 
+### 2.5 `quality` — is this worth watching?
+
+Added after a user reported that a search for "facts about goats" surfaced low-view videos
+from unfamiliar channels while established natural-history channels were nowhere in sight.
+Everything here comes from fields the YouTube Data API actually returns.
+
+| Component | Weight | Source | Shape |
+| --- | --- | --- | --- |
+| `authority` | `0.42` | `channels.list` → `statistics.subscriberCount` | `log10(subs + 10) / 7.5`, capped at 1, plus `+0.12` for a curated educational/natural-history channel name |
+| `popularity` | `0.32` | `videos.list` → `statistics.viewCount` | `(log10(views + 10) − 2.5) / 5`, capped at 1 |
+| `engagement` | `0.18` | `likeCount / viewCount` | saturates at 4 % (`GOOD_LIKE_RATIO`) |
+| `aiPenalty` | — | title/description | `−0.25` for a declared AI video, `−0.10` for a title with ≥ 3 separators, capped at `−0.35` |
+| base | `0.08` | — | — |
+
+```
+quality = clamp(0.08 + 0.42·authority + 0.32·popularity + 0.18·engagement − aiPenalty, 0.05, 1)
+```
+
+Anchor points, measured from live searches: Nat Geo Animals `0.83`, Kurzgesagt `0.95`,
+Be Smart `0.78`, an 89.7 K-subscriber channel with 29 K views `0.57`, a 1.9 K-subscriber
+channel with a 0.30 % like ratio `0.43`, a 8.1 K-subscriber channel with 1.8 K views `0.38`.
+
+**On dislikes.** The API does **not** expose `dislikeCount`. `videos.list` returns
+`viewCount, likeCount, favoriteCount, commentCount` and nothing else — YouTube removed public
+dislike counts in December 2021. The like-to-view ratio is the engagement proxy instead, and
+that is the closest signal that exists. A channel that hides its like count scores `0`
+engagement rather than being penalised as if it had none.
+
+**On "AI slop".** Real detection needs the video itself. The penalty here is deliberately
+narrow: it fires on an outright AI declaration or a keyword-stuffed title, and nothing else.
+It is a small demotion, not a classifier, and it is reported in the explanation panel so a
+user can see why.
+
+**Channel statistics** are fetched once per 24 h per channel (`statsCachedAt`) and cost
+1 quota unit per 50 channels, so the whole signal is effectively free next to a search.
+A channel that hides its subscriber count scores `authority = 0` rather than being treated
+as a tiny channel.
+
 ## 3. Anti-rut rules
 
 These are what stop CalmCove becoming a filter bubble.
@@ -186,9 +228,9 @@ These are what stop CalmCove becoming a filter bubble.
 1. **Per-channel cap** (`perChannelCap`, default 2) — at most N videos from one channel on a page.
 2. **Per-topic cap** (`perTopicCap`, default 4) — at most N videos on one inferred topic on a page.
 3. **Exploration reservation** (`exploreShare`, default 0.18) — that share of every page is
-   reserved for videos outside the user's recent topics, declared interests and subscriptions.
-   Exploration items are interleaved at seeded positions spread through the page rather than
-   pushed to the bottom.
+   reserved for videos outside the user's recent topics, declared interests and subscriptions,
+   so a bubble cannot form. The reserved items are still **chosen and ordered by score**; the
+   quota controls page composition, never ordering.
 4. **Topic decay** — repeated watching of one topic lowers its relevance for a while (§2.2).
 5. **No infinite feed** — the page reports `exhausted` and the UI shows a clear
    "You're all caught up" end state. There is no autoplay-next and autoplay is off by default.
@@ -210,10 +252,16 @@ explicit `now`, so there is no hidden clock read. Ordering is total:
 score DESC → publishedAt DESC → youtubeId ASC
 ```
 
-The single non-sorted step is the exploration shuffle, which uses **mulberry32** seeded with
-`explorationSeed + blockIndex`. The same inputs therefore always produce byte-identical
-output; changing `explorationSeed` (Settings → exploration seed) changes which exploration
-items appear and where, and nothing else.
+A page is always sorted by score, so the ranking is never overridden. `explorationSeed`
+breaks ties between items whose scores are **exactly equal** (`seededTiebreak`, an FNV-style
+hash of the video id and the seed). Changing the seed therefore varies the feed without ever
+reordering items that genuinely differ in score.
+
+> This replaced an earlier design that shuffled the exploration pool and interleaved it at
+> random positions. On the search page, where every result is "exploration" for a user whose
+> interests do not match the query, that meant the ranking was effectively ignored: a video
+> with score `0.085` could appear above one with `0.175`. Exploration is now a *quota*, not a
+> shuffle.
 
 Tested by `tests/rank.test.ts` → "produces byte-identical output for identical inputs" and
 "mulberry32 is a reproducible PRNG".
@@ -289,6 +337,15 @@ CalmCove never uses view or like counts as a ranking input — popularity is not
 | Freshness floor | "keeps freshness above a floor for very old videos" |
 | Evergreen calm beats fresh fear-framing | "ranks an old calm documentary above a fresh fear-framed video" |
 | Devanagari tokenisation with matras | "does not split Devanagari words at their vowel signs" |
+| Channel authority rises with subscribers | `tests/rank.quality.test.ts` → "increases with subscriber count" |
+| Educational channels get a small bonus | "gives a small bonus to known educational and natural-history channels" |
+| Reach saturates with views | "increases with views and saturates" |
+| Engagement from the like ratio | "saturates at a good ratio" / "reports the ratio for the explanation panel" |
+| AI penalty fires and is capped | "penalises a declared AI video" / "never exceeds its cap" |
+| Quality in the final score | "multiplies into the score and is reported" |
+| Established channel beats a small low-view one | "puts a big established channel above a tiny low-view channel at equal calm" |
+| Keyword-stuffed video demoted | "demotes a keyword-stuffed low-view video below a plain one" |
+| A page is never shuffled out of order | `tests/rank.test.ts` → "reserves the configured share of a page for exploration" (exploration quota, score order preserved) |
 | Hindi outrage/clickbait beaten by calm Hindi | `tests/rank.i18n.test.ts` → "ranks a calm Hindi video above an outrage/clickbait Hindi video" |
 | Marathi outrage/clickbait beaten by calm Marathi | "ranks a calm Marathi video above an outrage Marathi video" |
 | Devanagari prefix matching, no mid-word false positive | "matches inflected words by token prefix" / "does not fire on a mid-word fragment" |

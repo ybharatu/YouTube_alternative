@@ -80,6 +80,12 @@ model YouTubeChannel {
   uploadsId    String?
   /// Topic label CalmCove assigns for anti-rut and sensitivity rules.
   topic        String?
+  /// Channel statistics, used as an authority signal in ranking.
+  subscriberCount   Int?
+  channelVideoCount Int?
+  channelViewCount  BigInt?
+  /// When the statistics above were last fetched (separate TTL from `cachedAt`).
+  statsCachedAt     DateTime?
   cachedAt     DateTime @default(now())
 
   videos        Video[]

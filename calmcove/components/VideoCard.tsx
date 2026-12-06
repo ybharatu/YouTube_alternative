@@ -77,6 +77,7 @@ export function VideoCard({
               relevance={card.relevance}
               calm={card.calm}
               freshness={card.freshness}
+              quality={card.quality}
               factors={card.factors}
               isExploration={card.isExploration}
             />
