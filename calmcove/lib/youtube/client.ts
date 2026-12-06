@@ -334,9 +334,19 @@ export async function fetchChannelsByIds(ids: readonly string[]): Promise<YtChan
 }
 
 /** Recent uploads for a channel, via its uploads playlist (1 unit, not 100). */
-export async function fetchChannelUploads(channelId: string, max = 15): Promise<string[]> {
-  const [channel] = await fetchChannelsByIds([channelId]);
-  const uploads = channel?.contentDetails?.relatedPlaylists?.uploads;
+export async function fetchChannelUploads(
+  channelId: string,
+  max = 15,
+  knownUploadsId?: string | null,
+): Promise<string[]> {
+  // The uploads playlist id is already stored on the channel row, so a cold feed
+  // does not need a `channels.list` round trip per channel just to rediscover it.
+  // That halves the number of sequential requests a cold feed makes.
+  let uploads = knownUploadsId ?? null;
+  if (!uploads) {
+    const [channel] = await fetchChannelsByIds([channelId]);
+    uploads = channel?.contentDetails?.relatedPlaylists?.uploads ?? null;
+  }
   if (!uploads) return [];
   const ids = await withCache(
     'playlistItems.list',

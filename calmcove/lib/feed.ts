@@ -205,13 +205,30 @@ export async function gatherCandidates(
         orderBy: { createdAt: 'desc' },
         take: MAX_SUBSCRIPTION_CHANNELS,
       });
-      for (const sub of subs) {
+      // Concurrently. Sequentially this was up to 8 channels x 2 round trips —
+      // around 16 serial requests to Google before the feed could be built, which
+      // is what made a cold load take several seconds.
+      const perChannel = await Promise.all(subs.map(async (sub) => {
         try {
-          const ids = await fetchChannelUploads(sub.channel.youtubeId, UPLOADS_PER_CHANNEL);
-          addIds(ids, 'subscription');
+          const ids = await fetchChannelUploads(
+            sub.channel.youtubeId,
+            UPLOADS_PER_CHANNEL,
+            sub.channel.uploadsId,
+          );
+          return { ids, err: null as unknown };
         } catch (err) {
-          notices.push({ kind: err instanceof QuotaExhaustedError ? 'quota' : 'error', message: describeError(err) });
-          if (err instanceof QuotaExhaustedError) break;
+          return { ids: [] as string[], err };
+        }
+      }));
+      for (const result of perChannel) {
+        if (result.err) {
+          notices.push({
+            kind: result.err instanceof QuotaExhaustedError ? 'quota' : 'error',
+            message: describeError(result.err),
+          });
+          if (result.err instanceof QuotaExhaustedError) break;
+        } else {
+          addIds(result.ids, 'subscription');
         }
       }
     }
@@ -221,7 +238,7 @@ export async function gatherCandidates(
       const interests = await prisma.interest.findMany({
         where: { userId }, orderBy: { weight: 'desc' }, take: MAX_INTEREST_SEARCHES,
       });
-      for (const interest of interests) {
+      const perInterest = await Promise.all(interests.map(async (interest) => {
         try {
           const ids = await searchVideoIds({
             query: interest.topic,
@@ -230,23 +247,45 @@ export async function gatherCandidates(
             // The Shorts page only wants short uploads, so ask for them directly.
             videoDuration: scope === 'shorts' ? 'short' : 'medium',
           });
-          addIds(ids, 'interest');
+          return { ids, err: null as unknown };
         } catch (err) {
-          notices.push({ kind: err instanceof QuotaExhaustedError ? 'quota' : 'error', message: describeError(err) });
-          if (err instanceof QuotaExhaustedError) break;
+          return { ids: [] as string[], err };
+        }
+      }));
+      for (const result of perInterest) {
+        if (result.err) {
+          notices.push({
+            kind: result.err instanceof QuotaExhaustedError ? 'quota' : 'error',
+            message: describeError(result.err),
+          });
+          if (result.err instanceof QuotaExhaustedError) break;
+        } else {
+          addIds(result.ids, 'interest');
         }
       }
     }
 
     // 3. Category charts: cheap (1 unit) and a good source of exploration.
     if (homeLike || scope === 'channel') {
-      for (const categoryId of CHART_CATEGORY_IDS.slice(0, homeLike ? 2 : 1)) {
-        try {
-          const ids = await fetchMostPopular({ videoCategoryId: categoryId, maxResults: 12 });
-          addIds(ids, 'chart');
-        } catch (err) {
-          notices.push({ kind: err instanceof QuotaExhaustedError ? 'quota' : 'error', message: describeError(err) });
-          if (err instanceof QuotaExhaustedError) break;
+      const perChart = await Promise.all(
+        CHART_CATEGORY_IDS.slice(0, homeLike ? 2 : 1).map(async (categoryId) => {
+          try {
+            const ids = await fetchMostPopular({ videoCategoryId: categoryId, maxResults: 12 });
+            return { ids, err: null as unknown };
+          } catch (err) {
+            return { ids: [] as string[], err };
+          }
+        }),
+      );
+      for (const result of perChart) {
+        if (result.err) {
+          notices.push({
+            kind: result.err instanceof QuotaExhaustedError ? 'quota' : 'error',
+            message: describeError(result.err),
+          });
+          if (result.err instanceof QuotaExhaustedError) break;
+        } else {
+          addIds(result.ids, 'chart');
         }
       }
     }

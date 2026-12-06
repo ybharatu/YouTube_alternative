@@ -547,6 +547,28 @@ bugs rather than tuning:
 now infers `music`, a `music` mute excludes it, and six such videos are capped to
 two per page.
 
+### Fix: slow first load
+
+A user reported the site sometimes taking a long time to load. Two causes, one of
+them a real inefficiency in the code.
+
+**Sequential API calls on a cold cache.** Gathering candidates awaited each
+subscribed channel one at a time, and `fetchChannelUploads` made **two** round
+trips per channel — `channels.list` to discover the uploads playlist, then
+`playlistItems.list`. With 8 subscriptions that is up to **16 serial requests to
+Google** before the feed can be built. Interest searches and charts were sequential
+too. All three now run concurrently via `Promise.all`, and `fetchChannelUploads`
+accepts the already-stored `uploadsId` so the `channels.list` trip is skipped
+entirely — roughly 16 serial requests become about 3 concurrent ones.
+
+**Auto-stop.** `fly.toml` sets `auto_stop_machines = "stop"`, so the first request
+after an idle period pays a machine boot on top of the cold cache. DEPLOY.md now
+explains how to keep the machine warm (`auto_stop_machines = false`,
+`min_machines_running = 1`) for $2.19/month, still inside the credit.
+
+**Measured locally** on the home feed: **3569 ms** to first byte with the API cache
+cleared, versus **676 ms** warm. `scripts/clear-cache.ts` reproduces the cold case.
+
 ## Known problems and limitations
 
 - **Demo-mode ranking spread is modest.** The fixture catalogue uses real public video IDs

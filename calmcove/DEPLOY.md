@@ -198,6 +198,24 @@ cause is `DATABASE_URL` not pointing at `/data`, or the volume not being attache
 `DATABASE_URL` is pointing somewhere outside `/data`. Only `/data` survives a
 deploy. Set it again with `fly secrets set` and redeploy.
 
+**The first visit after a quiet spell is slow.**
+That is the auto-stop setting in `fly.toml`: the machine sleeps when idle and has
+to boot on the next request. To keep it warm, set
+
+```toml
+auto_stop_machines = false
+min_machines_running = 1
+```
+
+and redeploy. That is $2.19/month running continuously, which is already inside
+the $5 credit. Fly also supports `auto_stop_machines = "suspend"`, which resumes
+faster than a full stop — check the current docs before relying on it.
+
+**Every page is dynamic, so a cold cache is slower than a warm one.**
+Measured locally: **3.6 s** to first byte with an empty API cache versus **0.7 s**
+warm. The caches expire on their own schedule (uploads 1 h, charts 6 h, searches
+12 h), so the first request after those windows does the most work.
+
 **Out-of-memory restarts.**
 The app measured ~84 MB RSS under real load, so this is unlikely at 256 MB. If it
 happens, raise it to 512 MB ($3.69/month) with `fly scale vm shared-cpu-1x --memory 512`.
