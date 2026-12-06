@@ -1,0 +1,25 @@
+# Never ship local state or secrets.
+node_modules
+.next
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+
+# Local database and any backups
+prisma/*.db
+prisma/*.db-journal
+prisma/*.db-wal
+
+# Not needed in the image
+docs
+scripts
+tests
+tools
+.reference-capture
+*.md
+!README.md
+.vscode
+.idea
+.DS_Store
