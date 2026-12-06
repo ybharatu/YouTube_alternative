@@ -50,11 +50,17 @@ export function ShortPlayer({
   const [playing, setPlaying] = useState(autoplay);
   const [failed, setFailed] = useState(false);
 
-  // The close button should return to the grid. If this page was opened directly
-  // (no history to go back to), fall back to the grid URL.
+  /*
+   * Closing has to work in **one** click, however many shorts were viewed.
+   *
+   * Next/Previous below use `replace`, not `push`, so the whole run of shorts
+   * occupies a single history entry: grid -> short -> (replaced) -> short ...
+   * Without that, every Next pushed an entry and closing unwound them one at a
+   * time, which is exactly the "I have to click X many times" bug.
+   */
   const close = useCallback(() => {
     if (typeof window !== 'undefined' && window.history.length > 1) router.back();
-    else router.push('/shorts');
+    else router.replace('/shorts');
   }, [router]);
 
   useEffect(() => {
@@ -104,8 +110,9 @@ export function ShortPlayer({
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') close();
-      if (e.key === 'ArrowRight' && next) router.push(next.href);
-      if (e.key === 'ArrowLeft' && prev) router.push(prev.href);
+      // `replace` for the same reason as the buttons: one history entry.
+      if (e.key === 'ArrowRight' && next) router.replace(next.href);
+      if (e.key === 'ArrowLeft' && prev) router.replace(prev.href);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -196,7 +203,7 @@ export function ShortPlayer({
         {/* Explicit neighbours. There is no wrap, so the list always ends. */}
         <div className="cc-short-full__nav">
           {prev ? (
-            <Link href={prev.href} className="cc-btn" data-testid="short-prev" prefetch={false}>
+            <Link href={prev.href} replace className="cc-btn" data-testid="short-prev" prefetch={false}>
               <PrevIcon /> Previous
             </Link>
           ) : (
@@ -205,7 +212,7 @@ export function ShortPlayer({
             </span>
           )}
           {next ? (
-            <Link href={next.href} className="cc-btn" data-testid="short-next" prefetch={false}>
+            <Link href={next.href} replace className="cc-btn" data-testid="short-next" prefetch={false}>
               Next <NextIcon />
             </Link>
           ) : (

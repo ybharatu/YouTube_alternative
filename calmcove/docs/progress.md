@@ -685,6 +685,39 @@ the menu listing one active account; `?add=1` adding `tester` so both appear;
 switching to `tester` and back to `demo` with no password field involved; and
 signing out of the active account leaving the other active and still signed in.
 
+### Browsing all of a channel's videos
+
+A user reported only ever seeing a few videos on a channel page, and asked for
+five at a time with a "show more" button. There were two separate causes.
+
+**The anti-rut caps were still applied on the channel's own page.** CalmCove caps
+a channel to 2 items per page so one channel cannot dominate a mixed feed. On
+`/channel/[id]` the viewer has explicitly asked for that channel, so the cap was
+exactly wrong. `withChannelCaps` lifts `perChannelCap`, `perTopicCap` **and**
+`newsAllowancePerDay` for the channel scope.
+
+That third one was the real surprise. Every video on TEDx Talks is category 29
+("Nonprofits & Activism"), which `SENSITIVE_CATEGORIES` treats as sensitive, so
+the news allowance of 2 per day silently capped the page at **two videos per
+request** — "show 5 more" produced 2. The allowance exists to stop distressing
+content flooding a mixed feed, not to hide a channel the viewer opened. (Worth
+noting: this was pre-existing behaviour, not something introduced by the recent
+category-topic change — category 29 was already in `SENSITIVE_CATEGORIES`.)
+
+**Only the newest 24 uploads were ever fetched.** `fetchChannelUploads` returns
+the first N and stops. Added `fetchChannelUploadsPage`, which walks the uploads
+playlist with `nextPageToken`. Fifty videos come back per quota unit, so walking
+to a channel's older videos is cheap.
+
+The page shows **5 per request** (`CHANNEL_PAGE_SIZE`), labelled "Show 5 more",
+up to 20 pages. It also gathers once (`buildChannelFeedPages`) instead of
+re-fetching per page, so paging no longer repeats the API work.
+
+**Verified on TEDx Talks (276,084 videos):** 5 cards on page 1, 10 on page 2, 20
+on page 4, 100 on page 20 with the "caught up" state and the button gone. "Show 5
+more" keeps the scroll position (291 → 291). Home (12), subscriptions and Shorts
+are unchanged.
+
 ## Known problems and limitations
 
 - **Demo-mode ranking spread is modest.** The fixture catalogue uses real public video IDs

@@ -334,6 +334,59 @@ export async function fetchChannelsByIds(ids: readonly string[]): Promise<YtChan
 }
 
 /** Recent uploads for a channel, via its uploads playlist (1 unit, not 100). */
+export interface ChannelUploadsPage {
+  ids: string[];
+  nextPageToken: string | null;
+  totalResults: number | null;
+}
+
+/**
+ * One page of a channel's uploads playlist.
+ *
+ * `fetchChannelUploads` only ever returns the first N, which is why a channel
+ * page could not browse past the newest handful. This walks the playlist with
+ * `nextPageToken` (50 videos per quota unit) and reports whether more exist.
+ */
+export async function fetchChannelUploadsPage(
+  channelId: string,
+  opts: { pageToken?: string | null; maxResults?: number; knownUploadsId?: string | null } = {},
+): Promise<ChannelUploadsPage> {
+  const max = Math.min(50, Math.max(1, opts.maxResults ?? 50));
+
+  let uploads = opts.knownUploadsId ?? null;
+  if (!uploads) {
+    const [channel] = await fetchChannelsByIds([channelId]);
+    uploads = channel?.contentDetails?.relatedPlaylists?.uploads ?? null;
+  }
+  if (!uploads) return { ids: [], nextPageToken: null, totalResults: null };
+
+  const playlistId = uploads;
+  return withCache(
+    'playlistItems.page',
+    { playlistId, pageToken: opts.pageToken ?? '', maxResults: max },
+    TTL_MS.playlistItems,
+    async () => {
+      const res = await ytGet<{ contentDetails?: { videoId?: string } }>(
+        'playlistItems',
+        {
+          part: 'contentDetails',
+          playlistId,
+          maxResults: max,
+          ...(opts.pageToken ? { pageToken: opts.pageToken } : {}),
+        },
+        QUOTA_COST.playlistItems,
+      );
+      return {
+        ids: (res.items ?? [])
+          .map((i) => i.contentDetails?.videoId)
+          .filter((v): v is string => Boolean(v)),
+        nextPageToken: res.nextPageToken ?? null,
+        totalResults: res.pageInfo?.totalResults ?? null,
+      };
+    },
+  );
+}
+
 export async function fetchChannelUploads(
   channelId: string,
   max = 15,

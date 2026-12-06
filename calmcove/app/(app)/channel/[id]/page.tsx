@@ -6,7 +6,7 @@ import { NoticeBanner } from '@/components/NoticeBanner';
 import { requireUser } from '@/lib/auth';
 import { toCardData } from '@/lib/card';
 import { prisma } from '@/lib/db';
-import { buildChannelFeed } from '@/lib/feed';
+import { buildChannelFeedPages, CHANNEL_PAGE_SIZE } from '@/lib/feed';
 import { formatDuration, formatRelative, initials } from '@/lib/format';
 import { getLibraryFlags, getSubscriptionState } from '@/lib/library';
 import { getSettings } from '@/lib/user-context';
@@ -15,7 +15,12 @@ import { ShortsIcon, SubscriptionsIcon } from '@/components/icons';
 
 export const dynamic = 'force-dynamic';
 
-const MAX_PAGES = 5;
+/**
+ * Browsing a channel is deliberately open-ended: five more per click, up to 20
+ * pages. Each YouTube call returns 50 uploads for one quota unit, so this is
+ * cheap even at the limit.
+ */
+const MAX_PAGES = 20;
 /** CalmCove treats anything at or under this as a Short. */
 const SHORT_MAX_SECONDS = 60;
 
@@ -41,12 +46,9 @@ export default async function ChannelPage({
 
   const user = await requireUser(`/channel/${id}`);
 
-  // Ensure the channel row exists (and gather candidates) before reading metadata.
-  const results = [];
-  for (let p = 0; p < pages; p += 1) {
-     
-    results.push(await buildChannelFeed(user.id, id, p));
-  }
+  // One gathering pass, then pages 0..pages-1 concatenated, so "show more"
+  // appends rather than replacing — and does not re-hit the API.
+  const { pages: builtPages, notices } = await buildChannelFeedPages(user.id, id, pages);
 
   const channel = await prisma.youTubeChannel.findUnique({ where: { youtubeId: id } });
   if (!channel) notFound();
@@ -62,9 +64,8 @@ export default async function ChannelPage({
     }),
   ]);
 
-  const cards = results.flatMap((r) => r.page.items).map(toCardData);
-  const last = results[results.length - 1];
-  const notices = results.flatMap((r) => r.notices);
+  const cards = builtPages.flatMap((p) => p.items).map(toCardData);
+  const last = builtPages[builtPages.length - 1];
   const moreHref = `/channel/${id}?tab=videos&page=${Math.min(MAX_PAGES, pages + 1)}`;
   const tabs = TABS.map((t) => ({ ...t, href: `/channel/${id}?tab=${t.id}` }));
 
@@ -143,10 +144,10 @@ export default async function ChannelPage({
           />
           {cards.length > 0 ? (
             <div style={{ marginTop: 32, textAlign: 'center' }}>
-              {last.page.exhausted ? (
+              {last.exhausted || pages >= MAX_PAGES ? (
                 <CaughtUp />
               ) : (
-                <ShowMoreLink href={moreHref} />
+                <ShowMoreLink href={moreHref} label={`Show ${CHANNEL_PAGE_SIZE} more`} />
               )}
             </div>
           ) : null}

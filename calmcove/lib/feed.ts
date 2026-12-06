@@ -6,7 +6,8 @@ import { FIXTURE_CHANNELS, fixtureVideos } from './youtube/fixtures';
 import { toRankable, upsertVideos, ensureVideos, normalizeYtVideo } from './youtube/ingest';
 import {
   ApiDisabledError, InvalidApiKeyError, MissingApiKeyError, NetworkError, QuotaExhaustedError,
-  YouTubeError, fetchChannelUploads, fetchMostPopular, fetchVideosByIds, isDemoMode, readQuota,
+  YouTubeError, fetchChannelUploads, fetchChannelUploadsPage, fetchMostPopular, fetchVideosByIds,
+  isDemoMode, readQuota,
   searchVideoIds,
 } from './youtube/client';
 import type { NormalizedVideo } from './youtube/types';
@@ -25,6 +26,35 @@ export interface FeedResult {
 }
 
 export const PAGE_SIZE = 12;
+
+/**
+ * A channel page shows fewer per page and lets you keep asking for more.
+ *
+ * The cap is the opposite of the feed's anti-rut rules: on a mixed feed one
+ * channel must not dominate, but on that channel's own page the viewer has
+ * explicitly asked for it, so the per-channel and per-topic caps are lifted.
+ */
+export const CHANNEL_PAGE_SIZE = 5;
+
+/**
+ * Lifts the anti-rut caps for a channel's own page.
+ *
+ * This includes the sensitive-content allowance. Every video on a channel such as
+ * TEDx Talks is category 29 ("Nonprofits & Activism"), which CalmCove treats as
+ * sensitive, so the default allowance of 2 per day silently capped that page at
+ * **two videos per request** — "show 5 more" produced 2. The allowance exists to
+ * stop distressing content flooding a mixed feed, not to hide a channel the
+ * viewer deliberately opened.
+ */
+function withChannelCaps<T extends object>(ctx: T): T {
+  const settings = (ctx as { settings?: object }).settings ?? {};
+  // The cast is because `settings` is a precise type here and a widened literal
+  // object there; the three keys set are all real fields of it.
+  return {
+    ...ctx,
+    settings: { ...settings, perChannelCap: 1000, perTopicCap: 1000, newsAllowancePerDay: 1000 },
+  } as T;
+}
 
 /** Search filters that map onto real YouTube Data API search parameters. */
 export type DurationFilter = 'any' | 'short' | 'medium' | 'long';
@@ -107,6 +137,8 @@ export async function gatherCandidates(
   options: {
     query?: string; channelYoutubeId?: string; topic?: string;
     withinDays?: number; duration?: DurationFilter;
+    /** Channel scope only: how many of the channel's uploads to gather. */
+    channelCount?: number;
   } = {},
 ): Promise<{ candidates: Candidate[]; notices: FeedNotice[] }> {
   const notices: FeedNotice[] = [];
@@ -293,7 +325,21 @@ export async function gatherCandidates(
     // 4. Channel scope: that channel's uploads only.
     if (scope === 'channel' && options.channelYoutubeId) {
       try {
-        const ids = await fetchChannelUploads(options.channelYoutubeId, 24);
+        // Walk the uploads playlist until we have enough videos for the pages
+        // requested. 50 come back per quota unit, so a couple of calls covers
+        // most channels.
+        const need = Math.max(CHANNEL_PAGE_SIZE, options.channelCount ?? CHANNEL_PAGE_SIZE);
+        const ids: string[] = [];
+        let token: string | null = null;
+        for (let call = 0; call < 8; call += 1) {
+          const result = await fetchChannelUploadsPage(options.channelYoutubeId, {
+            pageToken: token,
+            maxResults: 50,
+          });
+          ids.push(...result.ids);
+          token = result.nextPageToken;
+          if (!token || ids.length >= need) break;
+        }
         addIds(ids, 'interest');
       } catch (err) {
         notices.push({ kind: err instanceof QuotaExhaustedError ? 'quota' : 'error', message: describeError(err) });
@@ -372,7 +418,10 @@ async function runFeed(
     withinDays?: number; duration?: DurationFilter;
   } = {},
 ): Promise<FeedResult> {
-  const ctx = await buildUserContext(userId, { page, pageSize: PAGE_SIZE });
+  const pageSize = scope === 'channel' ? CHANNEL_PAGE_SIZE : PAGE_SIZE;
+  const baseCtx = await buildUserContext(userId, { page, pageSize });
+  // Lifted for the channel scope: see CHANNEL_PAGE_SIZE.
+  const ctx = scope === 'channel' ? withChannelCaps(baseCtx) : baseCtx;
   const { candidates, notices } = await gatherCandidates(userId, ctx, scope, options);
   const result = buildFeed({ candidates, context: ctx });
   return {
@@ -411,6 +460,34 @@ async function runFeedPages(
 /** Home feed for pages 0..pageCount-1, gathered once. */
 export const buildHomeFeedPages = (userId: string, pageCount: number, topic?: string) =>
   runFeedPages(userId, 'home', pageCount, { topic });
+
+/**
+ * A channel's uploads for pages 0..pageCount-1, gathered once.
+ *
+ * Gathering once matters here: the page used to call `buildChannelFeed` per page,
+ * so "show more" re-ran the whole upload fetch every time.
+ */
+export async function buildChannelFeedPages(
+  userId: string,
+  channelYoutubeId: string,
+  pageCount: number,
+) {
+  const pages = Math.max(1, pageCount);
+  const baseCtx = await buildUserContext(userId, { page: 0, pageSize: CHANNEL_PAGE_SIZE });
+  // Anti-rut caps lifted: this is the channel's own page.
+  const ctx = withChannelCaps(baseCtx);
+
+  const { candidates, notices } = await gatherCandidates(userId, ctx, 'channel', {
+    channelYoutubeId,
+    channelCount: pages * CHANNEL_PAGE_SIZE,
+  });
+
+  const built: FeedPage[] = [];
+  for (let p = 0; p < pages; p += 1) {
+    built.push(buildFeed({ candidates, context: { ...ctx, page: p } }));
+  }
+  return { pages: built, notices, demoMode: isDemoMode(), quota: await quotaSnapshot() };
+}
 
 /**
  * Shorts for pages 0..pageCount-1, gathered once, starting at `startBlock`.
