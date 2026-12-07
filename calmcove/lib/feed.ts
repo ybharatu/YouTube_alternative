@@ -367,17 +367,46 @@ export async function gatherCandidates(
     }
   }
 
-  if (wanted.length === 0) {
-    return { candidates: [], notices };
+  /*
+   * Shorts already in the local database — found by earlier searches, channel
+   * reads and the user's own browsing. Paging through these costs no quota, and
+   * without them the Shorts pool was only ever as large as one fresh API round
+   * (about ten videos) even though hundreds were already known locally.
+   *
+   * This deliberately runs BEFORE the API results are consulted, and there is no
+   * "nothing gathered, give up" early return any more. That return used to sit
+   * above this block, so when every API source failed — quota exhausted, network
+   * down — `/shorts` rendered its empty state while the database held hundreds of
+   * known shorts. Demo mode never had that hole because it always had fixtures.
+   */
+  const localShorts: Candidate[] = [];
+  if (scope === 'shorts') {
+    const cachedShorts = await prisma.video.findMany({
+      where: {
+        durationSeconds: { lte: SHORT_MAX_SECONDS, gt: 0 },
+        // Fixtures belong to demo mode. They share this table, so without this a
+        // database that once ran without an API key leaks "Me at the zoo" and
+        // "Keyboard Cat!" into production as ordinary shorts.
+        isFixture: false,
+      },
+      orderBy: { publishedAt: 'desc' },
+      take: 200,
+      include: { channel: true },
+    });
+    for (const v of cachedShorts) {
+      localShorts.push({ video: toRankable(v), source: 'exploration' });
+    }
   }
 
   let rows: Awaited<ReturnType<typeof ensureVideos>> = [];
-  try {
-    rows = await ensureVideos(wanted, 6 * 60 * 60 * 1000);
-  } catch (err) {
-    notices.push({ kind: err instanceof QuotaExhaustedError ? 'quota' : 'error', message: describeError(err) });
-    // Fall back to whatever is already cached locally.
-    rows = await prisma.video.findMany({ where: { youtubeId: { in: wanted } }, include: { channel: true } });
+  if (wanted.length > 0) {
+    try {
+      rows = await ensureVideos(wanted, 6 * 60 * 60 * 1000);
+    } catch (err) {
+      notices.push({ kind: err instanceof QuotaExhaustedError ? 'quota' : 'error', message: describeError(err) });
+      // Fall back to whatever is already cached locally.
+      rows = await prisma.video.findMany({ where: { youtubeId: { in: wanted } }, include: { channel: true } });
+    }
   }
 
   const candidates: Candidate[] = rows.map((v) => {
@@ -388,25 +417,12 @@ export async function gatherCandidates(
     return { video: rankable, source };
   });
 
-  const cutoff = options.withinDays ? ctx.now.getTime() - options.withinDays * 86_400_000 : null;
-  // Shorts already in the local database — found by earlier searches, channel
-  // reads and the user's own browsing. Paging through these costs no quota, and
-  // without them the Shorts pool was only ever as large as one fresh API round
-  // (about ten videos) even though hundreds were already known locally.
-  if (scope === 'shorts') {
-    const cachedShorts = await prisma.video.findMany({
-      where: { durationSeconds: { lte: SHORT_MAX_SECONDS, gt: 0 } },
-      orderBy: { publishedAt: 'desc' },
-      take: 200,
-      include: { channel: true },
-    });
-    const already = new Set(candidates.map((c) => c.video.youtubeId));
-    for (const v of cachedShorts) {
-      if (already.has(v.youtubeId)) continue;
-      candidates.push({ video: toRankable(v), source: 'exploration' });
-    }
+  const already = new Set(candidates.map((c) => c.video.youtubeId));
+  for (const local of localShorts) {
+    if (!already.has(local.video.youtubeId)) candidates.push(local);
   }
 
+  const cutoff = options.withinDays ? ctx.now.getTime() - options.withinDays * 86_400_000 : null;
   const scoped = candidates.filter((c) => inScope(c, scope, options, cutoff));
   return { candidates: scoped, notices };
 }

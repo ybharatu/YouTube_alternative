@@ -1287,3 +1287,65 @@ button {
   padding: 6px 14px;
   font-size: 13px;
 }
+
+/* ---------------------------------------------------- icon-only card actions */
+/*
+ * The feedback, "why", and save controls were five labelled pills under every
+ * card — a wall of text that pushed the title down and made the grid noisy. They
+ * are now one row of small round icon buttons. Each keeps a title and an
+ * aria-label, so the meaning is still announced and still on hover.
+ */
+.cc-iconpill {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--cc-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cc-text-secondary);
+  cursor: pointer;
+}
+
+.cc-iconpill:hover:not(:disabled) {
+  background: var(--cc-hover);
+  color: var(--cc-text);
+}
+
+.cc-iconpill[aria-pressed='true'] {
+  border-color: var(--cc-accent);
+  color: var(--cc-accent-strong, var(--cc-accent));
+  background: color-mix(in srgb, var(--cc-accent) 14%, transparent);
+}
+
+.cc-iconpill:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.cc-card__actions {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Gesture layer for the full-screen Shorts player. */
+.cc-short-full__gestures {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  /* Let the page still scroll vertically, but claim horizontal swipes. */
+  touch-action: pan-y;
+  cursor: pointer;
+}
+
+.cc-short-full__play,
+.cc-short-full__pause {
+  z-index: 2;
+}
+
+/* The feedback buttons join the card's single action row. */
+.cc-feedback {
+  display: contents;
+}

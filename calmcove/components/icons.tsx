@@ -101,3 +101,8 @@ export const NextIcon = (p: IconProps) => (
 export const PrevIcon = (p: IconProps) => (
   <Base {...p}><path d="m15 5-7 7 7 7" /></Base>
 );
+
+/* A tag, for "mute this topic". */
+export const TagIcon = (p: IconProps) => (
+  <Base {...p}><path d="M3 12V4h8l10 10-8 8z" /><path d="M7.5 7.5h.01" /></Base>
+);

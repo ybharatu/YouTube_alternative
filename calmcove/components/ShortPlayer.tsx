@@ -1,11 +1,13 @@
 'use client';
 
-import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { toggleSubscriptionAction } from '@/lib/actions';
 import { loadYouTubeApi, type YTPlayer } from '@/lib/youtube-iframe';
-import { CloseIcon, NextIcon, PauseIcon, PlayIcon, PrevIcon } from '@/components/icons';
+import { CloseIcon, PauseIcon, PlayIcon } from '@/components/icons';
+
+/** Horizontal distance, in pixels, that counts as a swipe rather than a tap. */
+const SWIPE_MIN_PX = 45;
 
 export interface ShortNeighbour {
   youtubeId: string;
@@ -140,6 +142,54 @@ export function ShortPlayer({
     else player.playVideo();
   };
 
+  /*
+   * Swipe navigation.
+   *
+   * The YouTube iframe is a separate document, so touches that land inside it
+   * never reach us. A transparent layer sits over the video to catch them: swipe
+   * left or right to move, tap to play or pause. That does mean YouTube's own
+   * in-iframe controls are unreachable here — which is the trade for gesture
+   * navigation, and matches how Shorts behaves anyway (no scrub bar).
+   */
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const handledByTouch = useRef(false);
+
+  const onTouchStart = (event: React.TouchEvent) => {
+    const touch = event.touches[0];
+    touchStart.current = { x: touch.clientX, y: touch.clientY };
+    handledByTouch.current = false;
+  };
+
+  const onTouchEnd = (event: React.TouchEvent) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start) return;
+
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    // A touch always produces a following synthetic click; swallow it.
+    handledByTouch.current = true;
+
+    if (Math.abs(dx) >= SWIPE_MIN_PX && Math.abs(dx) > Math.abs(dy)) {
+      if (dx < 0) {
+        if (next) router.replace(next.href);
+      } else if (prev) {
+        router.replace(prev.href);
+      }
+      return;
+    }
+    toggle();
+  };
+
+  const onGestureClick = () => {
+    if (handledByTouch.current) {
+      handledByTouch.current = false;
+      return;
+    }
+    toggle();
+  };
+
   return (
     <div className="cc-short-full" data-testid="short-fullscreen">
       <div className="cc-short-full__bar">
@@ -168,6 +218,16 @@ export function ShortPlayer({
           <div className="cc-short-full__host">
             <div ref={hostRef} />
           </div>
+          {/* Sits above the iframe so swipes and taps reach us at all. */}
+          {ready && !failed ? (
+            <div
+              className="cc-short-full__gestures"
+              onTouchStart={onTouchStart}
+              onTouchEnd={onTouchEnd}
+              onClick={onGestureClick}
+              data-testid="short-gestures"
+            />
+          ) : null}
           {!ready && !failed ? <span className="cc-field__hint">Loading player…</span> : null}
           {failed ? (
             <p className="cc-field__hint" style={{ padding: 16, textAlign: 'center' }}>
@@ -227,31 +287,15 @@ export function ShortPlayer({
           ) : null}
         </div>
 
-        {/* Explicit neighbours. There is no wrap, so the list always ends. */}
-        <div className="cc-short-full__nav">
-          {prev ? (
-            <Link href={prev.href} replace className="cc-btn" data-testid="short-prev" prefetch={false}>
-              <PrevIcon /> Previous
-            </Link>
-          ) : (
-            <span className="cc-btn cc-btn--disabled" aria-disabled="true" data-testid="short-prev-none">
-              <PrevIcon /> Previous
-            </span>
-          )}
-          {next ? (
-            <Link href={next.href} replace className="cc-btn" data-testid="short-next" prefetch={false}>
-              Next <NextIcon />
-            </Link>
-          ) : (
-            <span className="cc-btn cc-btn--disabled" aria-disabled="true" data-testid="short-next-none">
-              Next <NextIcon />
-            </span>
-          )}
-        </div>
-        <p className="cc-field__hint" style={{ margin: '10px 0 0' }}>
+        {/*
+          Swiping is the gesture, so there are no Previous/Next buttons. The arrow
+          keys still work, and the hint names both so the interaction is
+          discoverable rather than something you have to guess.
+        */}
+        <p className="cc-field__hint" style={{ margin: '14px 0 0' }} data-testid="short-hint">
           {next
-            ? 'Nothing else plays on its own, and this set ends rather than looping.'
-            : 'This is the last one in this set.'}
+            ? 'Swipe left for the next short, or use the arrow keys.'
+            : 'This is the last short in this set.'}
         </p>
       </div>
     </div>

@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import type { ScoreFactor } from '@/lib/rank';
+import { InfoIcon } from '@/components/icons';
 
 /** Label for the score formula; kept here so the maths stays in one place. */
 const FORMULA_PREFIX = 'Final score = relevance × calm × freshness × quality';
@@ -37,12 +38,14 @@ export function WhyPanel({
     <div>
       <button
         type="button"
-        className="cc-pill"
+        className="cc-iconpill"
         aria-expanded={open}
+        aria-label="Why this video?"
+        title="Why this video?"
         onClick={() => setOpen((v) => !v)}
         data-testid="why-toggle"
       >
-        Why this video?
+        <InfoIcon size={15} />
       </button>
       {open ? (
         <div className="cc-panel" style={{ marginTop: 8 }} data-testid="why-panel">

@@ -2,13 +2,26 @@
 
 import { useState, useTransition } from 'react';
 import { setFeedbackAction } from '@/lib/actions';
+import { CloseIcon, HeartHandIcon, StressIcon, TagIcon, UserIcon } from '@/components/icons';
 
-const BUTTONS: Array<{ kind: 'calming' | 'stressful' | 'not_now' | 'block_channel' | 'block_topic'; label: string; title: string }> = [
-  { kind: 'calming', label: 'Felt calming', title: 'Tell CalmCove this left you feeling calm' },
-  { kind: 'stressful', label: 'Too stressful', title: 'Down-rank videos like this' },
-  { kind: 'not_now', label: 'Not now', title: 'Hide this video and move on' },
-  { kind: 'block_channel', label: "Don't recommend this channel", title: 'Mute this channel everywhere' },
-  { kind: 'block_topic', label: 'Mute this topic', title: 'Mute this topic everywhere' },
+/*
+ * Icon-only by design: five labelled buttons under every card was a wall of text.
+ * The visible word was never the whole story anyway — each button already had a
+ * longer `title` — so the icon carries the meaning and the tooltip and
+ * `aria-label` carry the detail. The label is kept in the data rather than
+ * dropped, because it is what screen readers and the tooltip announce.
+ */
+const BUTTONS: Array<{
+  kind: 'calming' | 'stressful' | 'not_now' | 'block_channel' | 'block_topic';
+  label: string;
+  title: string;
+  Icon: (props: { size?: number }) => React.ReactElement;
+}> = [
+  { kind: 'calming', label: 'Felt calming', title: 'Felt calming — tell CalmCove this left you feeling calm', Icon: HeartHandIcon },
+  { kind: 'stressful', label: 'Too stressful', title: 'Too stressful — down-rank videos like this', Icon: StressIcon },
+  { kind: 'not_now', label: 'Not now', title: 'Not now — hide this video and move on', Icon: CloseIcon },
+  { kind: 'block_channel', label: "Don't recommend this channel", title: "Don't recommend this channel — mute it everywhere", Icon: UserIcon },
+  { kind: 'block_topic', label: 'Mute this topic', title: 'Mute this topic everywhere', Icon: TagIcon },
 ];
 
 /**
@@ -41,26 +54,29 @@ export function FeedbackBar({
   const visible = compact ? BUTTONS.slice(0, 3) : BUTTONS;
 
   return (
-    <div className="cc-card__actions" data-testid="feedback-bar" data-pending={pending ? '1' : '0'}>
-      {visible.map((b) => {
-        const isActive = pressed.includes(b.kind);
-        const disabled = (b.kind === 'block_topic' && !topic);
+    // `display: contents` so these buttons lay out in the caller's action row
+    // rather than in a row of their own — the card was rendering two stacked
+    // rows of icons, which is the clutter this was meant to remove.
+    <div className="cc-feedback" data-testid="feedback-bar" data-pending={pending ? '1' : '0'}>
+      {visible.map(({ kind, label, title, Icon }) => {
+        const isActive = pressed.includes(kind);
+        const disabled = kind === 'block_topic' && !topic;
         return (
           <button
-            key={b.kind}
+            key={kind}
             type="button"
-            className="cc-pill"
-            title={disabled ? 'This video has no topic label' : b.title}
+            className="cc-iconpill"
+            title={disabled ? 'This video has no topic label' : title}
+            aria-label={label}
             aria-pressed={isActive}
             disabled={disabled}
-            onClick={() => toggle(b.kind)}
+            data-testid={`feedback-${kind}`}
+            onClick={() => toggle(kind)}
           >
-            {b.label}
-            {isActive ? ' ✓' : ''}
+            <Icon size={15} />
           </button>
         );
       })}
-      {compact ? null : <span className="cc-field__hint">Feedback changes what CalmCove shows you next.</span>}
     </div>
   );
 }

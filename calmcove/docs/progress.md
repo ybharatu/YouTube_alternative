@@ -825,6 +825,56 @@ every rendered video was checked against the channel's real uploads playlist —
 back strictly newest-first (2026-12-06, 12-05, 12-04, 12-03, 12-02). Home and Shorts
 are unchanged.
 
+### Icon-only card actions, and swipe navigation in Shorts
+
+**Card actions.** Five labelled pills under every card ("Felt calming", "Too
+stressful", "Not now", "Why this video?", "Save") were a wall of text. They are now
+one row of small round icon buttons. Each keeps its `title` and gains an
+`aria-label`, so nothing is lost for hover or screen readers.
+
+They were initially still rendering as two stacked rows: `FeedbackBar` and the
+why/save row were separate containers. `FeedbackBar`'s wrapper is now
+`display: contents`, so its buttons lay out in the caller's row. Verified by
+measuring button positions — 5 buttons, **1 distinct row**.
+
+**Shorts swipe.** The Previous/Next buttons are gone. A transparent layer now sits
+over the video: **swipe left or right** to move, **tap** to play or pause, with the
+arrow keys still working. This is the one thing that genuinely needs the layer —
+the YouTube iframe is a separate document, so touches inside it never reach the
+page. The trade is that YouTube's own in-iframe controls are unreachable here,
+which is how Shorts behaves anyway. There is no wrap: the set still ends.
+
+Verified: 1/12 → swipe left → 2/12 → swipe left → 3/12 → swipe right → 2/12.
+
+### Sweep of `lib/feed.ts` for demo/live divergence
+
+A subagent audited the file for the bug class behind two earlier production-only
+defects (duplicated logic drifting between the demo and live branches). It found
+**no remaining filter drift** — the shared `inScope` helper genuinely unified that,
+and both branches pass equivalent arguments. It found two real defects, both now
+fixed:
+
+1. **The "nothing gathered" early return sat above the cached-Shorts pool.** When
+   every API source failed — quota exhausted, network down — the live branch
+   returned before reaching its own local-cache fallback, so `/shorts` showed its
+   empty state while the database held hundreds of known shorts. Demo mode never
+   had the hole because fixtures were always available. The local pool is now
+   gathered first and the early return is gone.
+2. **That pool had no `isFixture: false` filter.** Fixtures share the video table,
+   so a database that once ran without an API key leaked "Me at the zoo" and
+   "Keyboard Cat!" into production as ordinary shorts.
+
+**Verified:** with `YOUTUBE_QUOTA_DAILY=1` and a cold API cache, `/shorts` serves
+**12 of 74 cached shorts** instead of the empty state.
+
+Reported but **not** changed, because it looks like deliberate policy rather than
+drift: `MAX_SUBSCRIPTION_CHANNELS = 8` is applied only in the live branch, so a user
+with more than 8 subscriptions never sees uploads from the older ones — a quota
+trade-off, but an asymmetry worth confirming. The audit also noted `buildChannelFeed`
+now has **no callers** anywhere in the repo, and that `runFeedPages` does not lift
+the channel caps the way `runFeed` and `buildChannelFeedPages` do (unreachable today,
+a trap if reused).
+
 ## Known problems and limitations
 
 - **Demo-mode ranking spread is modest.** The fixture catalogue uses real public video IDs

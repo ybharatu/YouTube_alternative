@@ -4,7 +4,7 @@ import type { CardData } from '@/lib/card';
 import { formatCount, formatDuration, formatRelative, initials } from '@/lib/format';
 import { FeedbackBar } from './FeedbackBar';
 import { WhyPanel } from './WhyPanel';
-import { SaveIcon, WaveIcon } from './icons';
+import { LikeIcon, SaveIcon, WaveIcon } from './icons';
 
 export interface CardViewSettings {
   hideViewCounts: boolean;
@@ -68,9 +68,9 @@ export function VideoCard({
             {card.isExploration ? ' · new to you' : ''}
           </p>
 
-          <FeedbackBar youtubeId={card.youtubeId} active={feedback} topic={card.topic} compact />
-
+          {/* One row: feedback, why, save — all icon-only. */}
           <div className="cc-card__actions">
+            <FeedbackBar youtubeId={card.youtubeId} active={feedback} topic={card.topic} compact />
             <WhyPanel
               title={card.title}
               score={card.score}
@@ -83,11 +83,28 @@ export function VideoCard({
             />
             <form action={toggleWatchLaterAction} style={{ display: 'inline' }}>
               <input type="hidden" name="youtubeId" value={card.youtubeId} />
-              <button type="submit" className="cc-pill" aria-pressed={saved} title="Save to Watch later">
-                <SaveIcon size={14} /> {saved ? 'Saved' : 'Save'}
+              <button
+                type="submit"
+                className="cc-iconpill"
+                aria-pressed={saved}
+                aria-label={saved ? 'Saved to Watch later' : 'Save to Watch later'}
+                title={saved ? 'Saved to Watch later' : 'Save to Watch later'}
+                data-testid="card-save"
+              >
+                <SaveIcon size={15} />
               </button>
             </form>
-            {liked ? <span className="cc-pill" aria-pressed="true">♥ Liked</span> : null}
+            {liked ? (
+              <span
+                className="cc-iconpill"
+                aria-pressed="true"
+                aria-label="Liked"
+                title="You liked this"
+                data-testid="card-liked"
+              >
+                <LikeIcon size={15} />
+              </span>
+            ) : null}
           </div>
         </div>
       </div>
