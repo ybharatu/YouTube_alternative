@@ -875,6 +875,65 @@ now has **no callers** anywhere in the repo, and that `runFeedPages` does not li
 the channel caps the way `runFeed` and `buildChannelFeedPages` do (unreachable today,
 a trap if reused).
 
+### Channel avatars were stored as video thumbnails
+
+A user asked whether showing real channel icons instead of initials would cost more
+YouTube quota. The answer is **no** — but checking turned up a real data bug.
+
+**No extra quota.** A channel's avatar arrives inside the `channels.list` response
+we already fetch (`part=snippet` includes `thumbnails`), and `channels.list` costs
+**1 unit per 50 channels** regardless of which parts are requested. We already call
+it for the subscriber counts behind the authority signal, cached 24 hours. The
+image bytes then come from Google's CDN (`yt3.ggpht.com`) as a plain browser image
+load — not an API request, so no Data API quota, and no Fly bandwidth either, exactly
+like the video thumbnails already on every card.
+
+**But the stored values were wrong.** 280 of 289 channels had a `thumbnailUrl`, and
+every one sampled was `i.ytimg.com/vi/...` — a *video* frame, not an avatar. Two
+causes:
+
+1. `normalizeYtVideo` read `snippet.thumbnails.default.url` from a `videos.list`
+   response and labelled it `channelThumbnailUrl`. `videos.list` returns video
+   thumbnails; it never returns the channel's avatar. That is a `channels.list`-only
+   field.
+2. `ensureChannelStats`'s update block did not include `thumbnailUrl`, so the real
+   avatar was written once when the channel row was created and then overwritten by
+   `upsertVideos` on the next video cache — permanently, since nothing ever wrote it
+   back.
+
+Fixed both: the video path now sets `channelThumbnailUrl: null`, and the stats
+update writes `thumbnailUrl` from `channels.list`. `scripts/refresh-channel-avatars.ts`
+repaired the rows already written — **284 channels now hold real avatars, 0 video
+frames**. (It calls the API directly rather than importing `lib/youtube/client.ts`,
+which is `server-only` and cannot load in a plain Node script.)
+
+The UI still shows initials. Real avatars are now a one-line change, but that is a
+design call rather than a quota one: initials are arguably calmer, and a grid of
+faces is more visual noise than a calm-first feed wants.
+
+### Real channel avatars
+
+Added at the user's request. Cards, the watch page channel row and channel pages now
+show the channel's real avatar instead of initials, falling back to initials when
+there is no URL or the image fails.
+
+**No extra quota.** The URL comes from `channels.list`, which we already call for the
+subscriber counts behind the authority signal — 1 unit per 50 channels, cached 24
+hours, and the `part=snippet` response includes `thumbnails`. The bytes load from
+YouTube's CDN, so they are a browser request, not an API call.
+
+`components/ChannelAvatar.tsx` is a client component for exactly one reason: it needs
+`onError` to fall back to initials. The URLs are stable CDN links, but a broken-image
+glyph inside a 32px circle reads as a bug rather than a missing picture.
+
+The avatar is threaded through `RankableVideo` → `CardData` → the components as
+display-only data. It is never used for scoring, and `toRankable` carries it
+alongside the existing channel stats.
+
+**Verified:** the home feed renders **12 avatars, all from `yt3.ggpht.com`, all
+loaded**, at 32x32; the watch page and channel pages likewise (1 and 5 avatars).
+Zero initials fallbacks, which is expected now that all 284 stored avatars are real.
+
 ## Known problems and limitations
 
 - **Demo-mode ranking spread is modest.** The fixture catalogue uses real public video IDs

@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { toggleWatchLaterAction } from '@/lib/actions';
 import type { CardData } from '@/lib/card';
-import { formatCount, formatDuration, formatRelative, initials } from '@/lib/format';
+import { formatCount, formatDuration, formatRelative } from '@/lib/format';
+import { ChannelAvatar } from './ChannelAvatar';
 import { FeedbackBar } from './FeedbackBar';
 import { WhyPanel } from './WhyPanel';
 import { LikeIcon, SaveIcon, WaveIcon } from './icons';
@@ -54,8 +55,8 @@ export function VideoCard({
       </Link>
 
       <div className="cc-card__row">
-        <Link href={`/channel/${card.channelYoutubeId}`} className="cc-card__avatar" aria-hidden="true" tabIndex={-1}>
-          {initials(card.channelTitle)}
+        <Link href={`/channel/${card.channelYoutubeId}`} className="cc-card__avatar" tabIndex={-1}>
+          <ChannelAvatar src={card.channelThumbnailUrl} name={card.channelTitle} />
         </Link>
         <div style={{ minWidth: 0 }}>
           <h3 className="cc-card__title">

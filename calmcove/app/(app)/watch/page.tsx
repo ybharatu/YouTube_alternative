@@ -1,3 +1,4 @@
+import { ChannelAvatar } from '@/components/ChannelAvatar';
 import Link from 'next/link';
 import { Comments } from '@/components/Comments';
 import { NoticeBanner } from '@/components/NoticeBanner';
@@ -7,7 +8,7 @@ import { requireUser } from '@/lib/auth';
 import { toCardData } from '@/lib/card';
 import { prisma } from '@/lib/db';
 import { buildUpNext, getVideoForWatch } from '@/lib/feed';
-import { formatRelative, formatViews, initials } from '@/lib/format';
+import { formatRelative, formatViews } from '@/lib/format';
 import { getLibraryFlags } from '@/lib/library';
 import { getSettings } from '@/lib/user-context';
 import { toggleLikeAction, toggleSubscriptionAction, toggleWatchLaterAction } from '@/lib/actions';
@@ -76,8 +77,12 @@ export default async function WatchPage({
         />
 
         <div className="cc-channel-row">
-          <Link href={`/channel/${video.channel?.youtubeId ?? ''}`} className="cc-card__avatar" style={{ width: 40, height: 40 }}>
-            {initials(video.channel?.title ?? 'Unknown')}
+          <Link href={`/channel/${video.channel?.youtubeId ?? ''}`} className="cc-card__avatar">
+            <ChannelAvatar
+              src={video.channel?.thumbnailUrl}
+              name={video.channel?.title ?? 'Unknown'}
+              size={40}
+            />
           </Link>
           <div style={{ minWidth: 0, flex: '1 1 200px' }}>
             <Link href={`/channel/${video.channel?.youtubeId ?? ''}`} style={{ fontWeight: 600, display: 'block' }}>

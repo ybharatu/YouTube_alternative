@@ -8,6 +8,8 @@ export interface CardData {
   durationSeconds: number | null;
   channelYoutubeId: string;
   channelTitle: string;
+  /** Channel avatar, or null to fall back to initials. */
+  channelThumbnailUrl: string | null;
   viewCount: number | null;
   publishedAt: string;
   topic: string | null;
@@ -35,6 +37,7 @@ export function toCardData(item: ScoredVideo): CardData {
     durationSeconds: item.video.durationSeconds ?? null,
     channelYoutubeId: item.video.channelYoutubeId,
     channelTitle: item.video.channelTitle,
+    channelThumbnailUrl: item.video.channelThumbnailUrl ?? null,
     viewCount: item.video.viewCount ?? null,
     publishedAt: published.toISOString(),
     topic: item.video.topic,

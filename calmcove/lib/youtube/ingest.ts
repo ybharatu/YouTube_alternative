@@ -32,7 +32,12 @@ export function normalizeYtVideo(
     defaultLanguage: snippet.defaultAudioLanguage ?? snippet.defaultLanguage ?? null,
     hasCaptions: item.contentDetails?.caption === 'true',
     isFixture: false,
-    channelThumbnailUrl: snippet.thumbnails?.default?.url ?? null,
+    // Deliberately null. `videos.list` returns *video* thumbnails, never the
+    // channel's avatar — that only comes from `channels.list`. Reading
+    // `snippet.thumbnails` here labelled a video frame as the channel's picture,
+    // and `upsertVideos` then overwrote the real avatar with it. The channel
+    // avatar is set from `normalizeYtChannel` instead, which is the correct source.
+    channelThumbnailUrl: null,
     uploadsId: null,
     topic: null,
   };
@@ -99,6 +104,10 @@ export async function ensureChannelStats(
         channelVideoCount: channel.channelVideoCount,
         channelViewCount: channel.channelViewCount,
         uploadsId: channel.uploadsId,
+        // `channels.list` is the only source of a channel's avatar. Without it
+        // here the value was written once at create and then clobbered by
+        // `upsertVideos` with a video frame, permanently.
+        ...(channel.thumbnailUrl ? { thumbnailUrl: channel.thumbnailUrl } : {}),
         statsCachedAt: new Date(),
       },
     });
@@ -191,6 +200,7 @@ export function toRankable(video: VideoWithChannel): RankableVideo {
     tags,
     channelYoutubeId: video.channel?.youtubeId ?? 'unknown',
     channelTitle: video.channel?.title ?? 'Unknown channel',
+    channelThumbnailUrl: video.channel?.thumbnailUrl ?? null,
     topic: video.topic,
     categoryId: video.categoryId,
     categoryName: video.categoryName,

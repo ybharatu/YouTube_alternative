@@ -24,6 +24,8 @@ export interface RankableVideo {
   tags: string[];
   channelYoutubeId: string;
   channelTitle: string;
+  /** Channel avatar from `channels.list`. Display only; never used for scoring. */
+  channelThumbnailUrl?: string | null;
   topic: string | null;
   categoryId: string | null;
   categoryName: string | null;

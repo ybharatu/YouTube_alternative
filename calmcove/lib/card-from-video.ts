@@ -18,7 +18,7 @@ export function cardFromVideo(
     viewCount: bigint | number | null;
     topic: string | null;
     categoryName: string | null;
-    channel: { youtubeId: string; title: string } | null;
+    channel: { youtubeId: string; title: string; thumbnailUrl: string | null } | null;
   },
   source = 'library',
 ): CardData {
@@ -30,6 +30,7 @@ export function cardFromVideo(
     durationSeconds: video.durationSeconds ?? null,
     channelYoutubeId: video.channel?.youtubeId ?? '',
     channelTitle: video.channel?.title ?? 'Unknown channel',
+    channelThumbnailUrl: video.channel?.thumbnailUrl ?? null,
     viewCount: video.viewCount === null ? null : Number(video.viewCount),
     publishedAt: published.toISOString(),
     topic: video.topic ?? null,
