@@ -1034,55 +1034,36 @@ button {
 
 /* ------------------------------------------------- full-screen Shorts player */
 /*
- * A fixed overlay above the masthead and the mobile bottom nav, so a Short can
- * fill the screen. Closing returns to the grid via history, which Next restores
- * from its client cache — the same shorts the viewer was looking at.
+ * True full-screen: the video fills the viewport and the chrome sits on top of it
+ * with a scrim. The earlier layout stacked the bar and footer *around* the video,
+ * which reserved ~300px and left the frame about 306px wide on a phone — the
+ * "tiny version". Now the frame is the whole screen and nothing is reserved.
  */
 .cc-short-full {
   position: fixed;
   inset: 0;
   z-index: 80;
-  background: #0b0f0e;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 16px 20px;
-  overflow-y: auto;
-}
-
-.cc-short-full__bar {
-  width: 100%;
-  max-width: 560px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex: none;
-}
-
-.cc-short-full__count {
-  font-size: 13px;
-  color: var(--cc-text-dim);
-  font-variant-numeric: tabular-nums;
+  background: #000;
+  overflow: hidden;
 }
 
 .cc-short-full__stage {
-  position: relative;
-  width: 100%;
-  max-width: 560px;
+  position: absolute;
+  inset: 0;
   display: flex;
+  align-items: center;
   justify-content: center;
-  flex: none;
 }
 
-/* Sized by remaining height so the frame never pushes the controls off-screen. */
+/*
+ * Fills the viewport, but never wider than a 9:16 video would be — past that the
+ * extra width would only be pillarboxing. The player letterboxes inside.
+ */
 .cc-short-full__frame {
   position: relative;
-  aspect-ratio: 9 / 16;
-  width: min(100%, calc((100dvh - 300px) * 9 / 16));
-  min-width: 200px;
-  border-radius: 14px;
-  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  max-width: calc(100dvh * 9 / 16);
   background: #000;
   display: flex;
   align-items: center;
@@ -1098,9 +1079,66 @@ button {
   border: 0;
 }
 
+/* Sits above the iframe so swipes and taps reach us at all. */
+.cc-short-full__gestures {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  touch-action: pan-y;
+  cursor: pointer;
+}
+
+.cc-short-full__bar,
+.cc-short-full__foot {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: calc(100dvh * 9 / 16);
+  z-index: 3;
+}
+
+.cc-short-full__bar {
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px 26px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), transparent);
+}
+
+.cc-short-full__count {
+  font-size: 13px;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.cc-short-full__foot {
+  bottom: 0;
+  padding: 34px 18px 20px;
+  text-align: left;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.78), transparent);
+}
+
+.cc-short-full__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.cc-short-full__foot .cc-field__hint {
+  color: rgba(255, 255, 255, 0.82);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
 .cc-short-full__play,
 .cc-short-full__pause {
   position: absolute;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1128,164 +1166,6 @@ button {
 .cc-short-full__play:hover,
 .cc-short-full__pause:hover {
   background: rgba(0, 0, 0, 0.7);
-}
-
-.cc-short-full__foot {
-  width: 100%;
-  max-width: 560px;
-  text-align: center;
-  flex: none;
-}
-
-.cc-short-full__title {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.35;
-}
-
-.cc-short-full__nav {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-  margin-top: 14px;
-}
-
-.cc-short-full__nav .cc-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.cc-btn--disabled {
-  opacity: 0.4;
-  pointer-events: none;
-}
-
-/* Tapping anywhere behind the open drawer closes it. Mobile only. */
-.cc-guide-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 44;
-  background: rgba(0, 0, 0, 0.55);
-}
-
-/* ------------------------------------------------------------ account switcher */
-.cc-account {
-  position: relative;
-}
-
-.cc-account__panel {
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  z-index: 60;
-  width: min(320px, calc(100vw - 24px));
-  padding: 8px;
-  border: 1px solid var(--cc-border);
-  border-radius: 12px;
-  background: var(--cc-surface);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
-}
-
-.cc-account__heading {
-  margin: 4px 8px 8px;
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--cc-text-dim);
-}
-
-.cc-account__row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px;
-  border-radius: 10px;
-}
-
-.cc-account__row[data-active='true'] {
-  background: var(--cc-surface-2, rgba(255, 255, 255, 0.04));
-}
-
-.cc-account__who {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  flex: 1;
-}
-
-.cc-account__who strong {
-  font-size: 14px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.cc-account__who .cc-field__hint {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.cc-account__active {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 12px;
-  color: var(--cc-accent);
-}
-
-.cc-avatar--sm {
-  width: 28px;
-  height: 28px;
-  font-size: 12px;
-  cursor: default;
-}
-
-.cc-account__actions {
-  margin-top: 8px;
-  padding-top: 8px;
-  border-top: 1px solid var(--cc-border);
-  display: flex;
-  flex-direction: column;
-}
-
-.cc-account__action {
-  display: block;
-  width: 100%;
-  text-align: left;
-  padding: 9px 8px;
-  border: 0;
-  border-radius: 8px;
-  background: none;
-  color: var(--cc-text);
-  font: inherit;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-.cc-account__action:hover {
-  background: var(--cc-surface-2, rgba(255, 255, 255, 0.06));
-}
-
-.cc-account__action--danger {
-  color: var(--cc-danger, #ff8a8a);
-}
-
-/* Channel row and subscribe button inside the full-screen Shorts player. */
-.cc-short-full__channel {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 8px;
-}
-
-.cc-short-full__channel .cc-btn {
-  padding: 6px 14px;
-  font-size: 13px;
 }
 
 /* ---------------------------------------------------- icon-only card actions */
@@ -1367,4 +1247,18 @@ button {
   object-fit: cover;
   border-radius: inherit;
   display: block;
+}
+
+/* Channel row and subscribe button inside the full-screen Shorts player. */
+.cc-short-full__channel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.cc-short-full__channel .cc-btn {
+  padding: 6px 14px;
+  font-size: 13px;
 }

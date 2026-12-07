@@ -87,7 +87,7 @@ const CHART_CATEGORY_IDS = (process.env.CALMCOVE_CHART_CATEGORIES?.trim() || '27
   .map((id) => id.trim())
   .filter(Boolean);
 
-const MAX_SUBSCRIPTION_CHANNELS = 8;
+const MAX_SUBSCRIPTION_CHANNELS = 16;
 const MAX_INTEREST_SEARCHES = 2;
 const UPLOADS_PER_CHANNEL = 6;
 
@@ -121,6 +121,11 @@ async function ensureFixtures(now = new Date()) {
 
 type FeedScope = 'home' | 'subscriptions' | 'search' | 'channel' | 'shorts';
 
+/** Surfaces where the same video turning up again is the actual complaint. */
+const NO_REPEAT_SCOPES: ReadonlySet<FeedScope> = new Set<FeedScope>([
+  'home', 'subscriptions', 'shorts',
+]);
+
 /**
  * Whether a candidate belongs in this scope at all.
  *
@@ -135,8 +140,20 @@ function inScope(
   scope: FeedScope,
   options: { channelYoutubeId?: string; topic?: string; duration?: DurationFilter },
   cutoffMs: number | null,
+  watched: ReadonlySet<string> = new Set(),
 ): boolean {
   const { video } = candidate;
+
+  /*
+   * Already watched: keep it out of the feeds.
+   *
+   * It used to be a score penalty, so a watched video kept resurfacing lower
+   * down — which is the repetition this is meant to stop. Search and a channel
+   * page are deliberate lookups, so they still show everything; the window is
+   * bounded upstream (the 120 most recent watches), so a video is rediscoverable
+   * rather than gone for good.
+   */
+  if (NO_REPEAT_SCOPES.has(scope) && watched.has(video.youtubeId)) return false;
   if (scope === 'shorts' && !isShort(video)) return false;
   // Shorts live on the Shorts page; keep them out of the main feeds.
   if ((scope === 'home' || scope === 'subscriptions') && isShort(video)) return false;
@@ -207,7 +224,8 @@ export async function gatherCandidates(
     const cutoff = options.withinDays
       ? ctx.now.getTime() - options.withinDays * 86_400_000
       : null;
-    const scoped = candidates.filter((c) => inScope(c, scope, options, cutoff));
+    const watched = new Set(ctx.recentlyWatchedVideoIds);
+    const scoped = candidates.filter((c) => inScope(c, scope, options, cutoff, watched));
     return { candidates: scoped.slice(0, 60), notices };
   }
 
@@ -216,6 +234,7 @@ export async function gatherCandidates(
   const sourceById = new Map<string, Candidate['source']>();
   const subscribed = new Set(ctx.subscribedChannelIds);
   const interestTopics = new Set(ctx.interests.map((i) => i.topic));
+  const watched = new Set(ctx.recentlyWatchedVideoIds);
 
   const addIds = (ids: readonly string[], source: Candidate['source']) => {
     for (const id of ids) {
@@ -423,7 +442,7 @@ export async function gatherCandidates(
   }
 
   const cutoff = options.withinDays ? ctx.now.getTime() - options.withinDays * 86_400_000 : null;
-  const scoped = candidates.filter((c) => inScope(c, scope, options, cutoff));
+  const scoped = candidates.filter((c) => inScope(c, scope, options, cutoff, watched));
   return { candidates: scoped, notices };
 }
 

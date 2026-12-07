@@ -934,6 +934,41 @@ alongside the existing channel stats.
 loaded**, at 32x32; the watch page and channel pages likewise (1 and 5 avatars).
 Zero initials fallbacks, which is expected now that all 284 stored avatars are real.
 
+### Full-screen Shorts, no repeat videos, 16 channels
+
+Three requests.
+
+**Shorts genuinely fill the screen.** The player was already a fixed overlay, but
+the bar and footer were laid out *around* the video, reserving about 300px — so the
+frame came out 306x544 on a 390x844 phone, which is the "tiny version". The chrome
+is now absolutely positioned over the video with a gradient scrim, and the frame
+fills the viewport: **390x844, up from 306x544**. The frame is capped at
+`100dvh * 9 / 16` so a wide desktop does not pillarbox pointlessly.
+
+**Watched videos no longer come back.** They were only *penalised* (a 0.7 relevance
+reduction), so a watched video kept resurfacing lower down the feed — which is
+exactly the repetition being complained about. They are now excluded outright from
+home, subscriptions and Shorts. Search and channel pages still show everything,
+because those are deliberate lookups. The window is the 120 most recent watches
+(bounded upstream in `buildUserContext`), so a video is rediscoverable rather than
+gone forever.
+
+Both `inScope` call sites pass the watched set, so the demo branch and the live
+branch behave identically — the failure mode behind two earlier production-only bugs.
+
+**`MAX_SUBSCRIPTION_CHANNELS` raised 8 → 16.** Costs one `playlistItems` unit per
+extra channel per feed build (cached 1 hour).
+
+**Verified:** the frame measures 390x844 and fills both axes at phone width, with
+close, counter, subscribe and the swipe hint all present; and with 33 videos in watch
+history, **0 already-watched videos appear** on home (12 shown), Shorts (12) or
+subscriptions (4).
+
+**Known and left alone:** the video title and channel name appear twice — once from
+YouTube's own embed overlay, once in our footer. That overlay is inside the iframe
+and `showinfo` was deprecated by YouTube, so it is not removable through the API. It
+fades once playback starts.
+
 ## Known problems and limitations
 
 - **Demo-mode ranking spread is modest.** The fixture catalogue uses real public video IDs
