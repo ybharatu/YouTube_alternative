@@ -119,6 +119,35 @@ async function ensureFixtures(now = new Date()) {
   fixturesSeededFor = stamp;
 }
 
+type FeedScope = 'home' | 'subscriptions' | 'search' | 'channel' | 'shorts';
+
+/**
+ * Whether a candidate belongs in this scope at all.
+ *
+ * Shared by the demo and live paths **on purpose**. They used to carry separate
+ * copies of this logic, and the copies drifted: the demo path filtered a channel
+ * page down to that channel, the live path did not. The result was unrelated
+ * videos — pulled in from the category charts — appearing on channel pages in
+ * production only, which is exactly the kind of bug that is invisible in demo mode.
+ */
+function inScope(
+  candidate: Candidate,
+  scope: FeedScope,
+  options: { channelYoutubeId?: string; topic?: string; duration?: DurationFilter },
+  cutoffMs: number | null,
+): boolean {
+  const { video } = candidate;
+  if (scope === 'shorts' && !isShort(video)) return false;
+  // Shorts live on the Shorts page; keep them out of the main feeds.
+  if ((scope === 'home' || scope === 'subscriptions') && isShort(video)) return false;
+  // A channel page shows that channel only.
+  if (scope === 'channel' && video.channelYoutubeId !== options.channelYoutubeId) return false;
+  if (options.topic && inferTopic(video) !== options.topic) return false;
+  if (options.duration && !matchesDuration(video.durationSeconds, options.duration)) return false;
+  if (cutoffMs !== null && new Date(video.publishedAt).getTime() < cutoffMs) return false;
+  return true;
+}
+
 function candidateSourceFor(
   video: { channelYoutubeId: string; topic: string | null },
   subscribed: ReadonlySet<string>,
@@ -133,7 +162,7 @@ function candidateSourceFor(
 export async function gatherCandidates(
   userId: string,
   ctx: Awaited<ReturnType<typeof buildUserContext>>,
-  scope: 'home' | 'subscriptions' | 'search' | 'channel' | 'shorts',
+  scope: FeedScope,
   options: {
     query?: string; channelYoutubeId?: string; topic?: string;
     withinDays?: number; duration?: DurationFilter;
@@ -178,18 +207,7 @@ export async function gatherCandidates(
     const cutoff = options.withinDays
       ? ctx.now.getTime() - options.withinDays * 86_400_000
       : null;
-    const scoped = candidates.filter((c) => {
-      if (scope === 'shorts' && !isShort(c.video)) return false;
-      // Shorts live on the Shorts page; keep them out of the main feeds.
-      if ((scope === 'home' || scope === 'subscriptions') && isShort(c.video)) return false;
-      if (options.topic && inferTopic(c.video) !== options.topic) return false;
-      if (options.duration && !matchesDuration(c.video.durationSeconds, options.duration)) return false;
-      if (cutoff !== null) {
-        const published = new Date(c.video.publishedAt).getTime();
-        if (published < cutoff) return false;
-      }
-      return true;
-    });
+    const scoped = candidates.filter((c) => inScope(c, scope, options, cutoff));
     return { candidates: scoped.slice(0, 60), notices };
   }
 
@@ -298,7 +316,9 @@ export async function gatherCandidates(
     }
 
     // 3. Category charts: cheap (1 unit) and a good source of exploration.
-    if (homeLike || scope === 'channel') {
+    //    Not for a channel's own page — charts are the *site*'s popular videos,
+    //    so they were mixing unrelated channels into the list.
+    if (homeLike) {
       const perChart = await Promise.all(
         CHART_CATEGORY_IDS.slice(0, homeLike ? 2 : 1).map(async (categoryId) => {
           try {
@@ -387,15 +407,7 @@ export async function gatherCandidates(
     }
   }
 
-  const scoped = candidates.filter((c) => {
-    if (scope === 'shorts' && !isShort(c.video)) return false;
-    // Shorts live on the Shorts page; keep them out of the main feeds.
-    if ((scope === 'home' || scope === 'subscriptions') && isShort(c.video)) return false;
-    if (options.topic && inferTopic(c.video) !== options.topic) return false;
-    if (options.duration && !matchesDuration(c.video.durationSeconds, options.duration)) return false;
-    if (cutoff !== null && new Date(c.video.publishedAt).getTime() < cutoff) return false;
-    return true;
-  });
+  const scoped = candidates.filter((c) => inScope(c, scope, options, cutoff));
   return { candidates: scoped, notices };
 }
 
@@ -411,7 +423,7 @@ async function quotaSnapshot() {
 
 async function runFeed(
   userId: string,
-  scope: 'home' | 'subscriptions' | 'search' | 'channel' | 'shorts',
+  scope: FeedScope,
   page: number,
   options: {
     query?: string; channelYoutubeId?: string; topic?: string;
@@ -444,7 +456,7 @@ export const buildHomeFeed = (userId: string, page = 0, topic?: string) =>
  */
 async function runFeedPages(
   userId: string,
-  scope: 'home' | 'subscriptions' | 'search' | 'channel' | 'shorts',
+  scope: FeedScope,
   pageCount: number,
   options: { query?: string; channelYoutubeId?: string; topic?: string } = {},
 ): Promise<{ pages: FeedPage[]; notices: FeedNotice[]; demoMode: boolean; quota: FeedResult['quota'] }> {
@@ -482,9 +494,32 @@ export async function buildChannelFeedPages(
     channelCount: pages * CHANNEL_PAGE_SIZE,
   });
 
+  /*
+   * Newest first, like a channel page should be.
+   *
+   * `buildFeed` orders by calm score, which is right for a mixed feed but wrong
+   * here: paging through a channel is chronologically meaningful, and score order
+   * made "show 5 more" jump around the timeline. One large request collects
+   * everything that survives the hard filters (mutes, "not now"), then the list is
+   * sorted by publication date and sliced.
+   */
+  const collected = buildFeed({ candidates, context: { ...ctx, page: 0, pageSize: 500 } });
+  const byNewest = [...collected.items].sort((a, b) => {
+    const delta = new Date(b.video.publishedAt).getTime() - new Date(a.video.publishedAt).getTime();
+    // Stable tie-break so the order never wobbles between requests.
+    return delta !== 0 ? delta : a.video.youtubeId.localeCompare(b.video.youtubeId);
+  });
+
   const built: FeedPage[] = [];
   for (let p = 0; p < pages; p += 1) {
-    built.push(buildFeed({ candidates, context: { ...ctx, page: p } }));
+    const items = byNewest.slice(p * CHANNEL_PAGE_SIZE, (p + 1) * CHANNEL_PAGE_SIZE);
+    built.push({
+      items,
+      exhausted: (p + 1) * CHANNEL_PAGE_SIZE >= byNewest.length,
+      page: p,
+      pageSize: CHANNEL_PAGE_SIZE,
+      excluded: collected.excluded,
+    });
   }
   return { pages: built, notices, demoMode: isDemoMode(), quota: await quotaSnapshot() };
 }

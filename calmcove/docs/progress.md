@@ -791,6 +791,40 @@ added all three interests, and "zztest-gambling, ZZTEST-Gambling, zztest-clickba
 added exactly **two** mutes — the case-variant duplicate was dropped. Test entries
 were removed afterwards. 9 new tests, 101 total.
 
+### Fix: unrelated videos on a channel page, and the wrong order
+
+A user reported that `officialnerdcubed`'s channel page showed videos out of order
+and included "a random Indian video". Both were real.
+
+**Unrelated videos — a scope filter that only existed on one code path.**
+`gatherCandidates` has a demo branch and a live branch, and each carried its own
+copy of the scope filter. They drifted: the demo copy filtered a channel page down
+to that channel, the live copy did not. Worse, the channel scope also ran the
+**category charts** branch, so Education and Science & Technology chart videos were
+gathered as candidates and never filtered out — which is where the unrelated video
+came from. Invisible in demo mode, only reproducible against the live API.
+
+Fixed on three levels:
+
+1. The charts branch no longer runs for the channel scope at all. Charts are the
+   *site's* popular videos; they have no business on one channel's page, and the
+   call cost a quota unit for nothing.
+2. Both paths now share a single `inScope` helper, so they cannot drift again.
+   That duplication is the actual root cause.
+3. The channel guard remains inside `inScope` as the correctness backstop.
+
+**Out of order.** `buildFeed` orders by calm score. That is right for a mixed feed
+and wrong for a channel page, where paging is chronologically meaningful — score
+order made "show 5 more" jump around the timeline. `buildChannelFeedPages` now
+collects everything that survives the hard filters and sorts by `publishedAt`
+descending, with a stable id tie-break so the order never wobbles between requests.
+
+**Verified against the live API** for `UCKab3hYnOoTZZbEUQBMx-ww` (OfficialNerdCubed):
+every rendered video was checked against the channel's real uploads playlist —
+**0 unrelated videos** at pages 1, 2, 3, 5, 8 and 15 (75 cards), and the dates came
+back strictly newest-first (2026-12-06, 12-05, 12-04, 12-03, 12-02). Home and Shorts
+are unchanged.
+
 ## Known problems and limitations
 
 - **Demo-mode ranking spread is modest.** The fixture catalogue uses real public video IDs
